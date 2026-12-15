@@ -1,0 +1,31 @@
+{
+ "cross_split_duplicates": [
+  {
+   "sha256": "fae2085830a4c703c36348b3ccc2a5ddfd741c86f12dbef48d4a8a31726ae773",
+   "where": [
+    [
+     "gate",
+     "NORMAL2-IM-0096-0001.jpeg"
+    ],
+    [
+     "heldout",
+     "NORMAL2-IM-0095-0001.jpeg"
+    ]
+   ]
+  }
+ ],
+ "auroc_fp32": {
+  "gate": {
+   "all": 0.9878100940975192,
+   "n_all": 279,
+   "deduped": 0.9877002751254248,
+   "n_deduped": 278
+  },
+  "heldout": {
+   "all": 0.9947438065132691,
+   "n_all": 345,
+   "deduped": 0.9947003668976764,
+   "n_deduped": 344
+  }
+ }
+}

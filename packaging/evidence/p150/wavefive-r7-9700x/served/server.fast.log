@@ -1,0 +1,25 @@
+INFO:     Started server process [82877]
+INFO:     Waiting for application startup.
+~/ports/rad-dino-p150/code/tt_rad_dino/api.py:184: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  enc = TtEncoder(profile, device_id, path)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:20103 (Press CTRL+C to quit)
+INFO:     127.0.0.1:38220 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38222 - "GET /info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38226 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38230 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38236 - "POST /predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:38248 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38252 - "GET /info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38264 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38280 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38294 - "POST /predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:38296 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38312 - "GET /info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38316 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38332 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38348 - "POST /predict HTTP/1.1" 400 Bad Request
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [82877]

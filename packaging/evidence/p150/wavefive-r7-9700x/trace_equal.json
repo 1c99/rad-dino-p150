@@ -1,0 +1,33 @@
+{
+ "blocks": 12,
+ "profile": "fast",
+ "dispatch": "worker",
+ "grid": "11x10",
+ "simulator": false,
+ "num_command_queues": 1,
+ "shape": [
+  1,
+  1370,
+  768
+ ],
+ "bitwise_equal": {
+  "cxr_normal": true,
+  "cxr_pneumonia": true
+ },
+ "max_abs_diff": {
+  "cxr_normal": 0.0,
+  "cxr_pneumonia": 0.0
+ },
+ "negative_control": {
+  "traced_pneumonia_equals_eager_normal": false,
+  "max_abs_diff": 7.484375
+ },
+ "wall_s": {
+  "eager_cxr_normal": 0.037,
+  "eager_cxr_pneumonia": 0.016,
+  "capture": 0.007,
+  "traced_cxr_normal": 0.016,
+  "traced_cxr_pneumonia": 0.016
+ },
+ "wall_label": "measured"
+}

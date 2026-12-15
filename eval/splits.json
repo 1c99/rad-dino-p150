@@ -1,0 +1,7361 @@
+{
+"dataset": {
+"repo": "hf-vision/chest-xray-pneumonia",
+"revision": "c1a67c18df1a52ec332ffc00418f4eaa61a9f2bc",
+"license": "CC BY 4.0"
+},
+"rule": "gate chooses device precision; heldout is never used to choose it; probe_train fits the probe only",
+"assignment": "probe_train: first 300/class of Kermany train by sha256(filename); gate/heldout: Kermany test by parity of sha256(patient id)",
+"splits": {
+"probe_train": [
+{
+"split": "train",
+"filename": "IM-0739-0001.jpeg",
+"label": 0,
+"sha256": "eb49fa75ba489d705f03b575698bcb1df3751313d59824adaf7404f2d89f795b"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0988-0001.jpeg",
+"label": 0,
+"sha256": "e86d1d80a153d5e856f49daa0f686e42477c9a029f59dccc7383319682312e06"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0427-0001.jpeg",
+"label": 0,
+"sha256": "a20aff783b0840bd80576666d20d559556d5ef08e6720b7858e5c02e8e657d7d"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0892-0001.jpeg",
+"label": 0,
+"sha256": "4c70044412ccc437441f392a24969025f512ba0d5db798eb56aea118ac7a6376"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1189-0001.jpeg",
+"label": 0,
+"sha256": "fffea76776f7142d89b871efec729ba031446d4bda26f12fc5335e7c0294915c"
+},
+{
+"split": "train",
+"filename": "IM-0460-0001.jpeg",
+"label": 0,
+"sha256": "660faece55360760b1f55f34975b5a591f76338bd2b71bfd15a49f59a200c717"
+},
+{
+"split": "train",
+"filename": "IM-0693-0001.jpeg",
+"label": 0,
+"sha256": "220f2c25208b70e6a90011bb317ef06ae50c1ae3e072932ffdb8d1ddf4694f4f"
+},
+{
+"split": "train",
+"filename": "IM-0632-0001.jpeg",
+"label": 0,
+"sha256": "24c615fb6461255e747e5ba0bf8b95a256e768816a29088f18e32739549b0a82"
+},
+{
+"split": "train",
+"filename": "IM-0176-0001.jpeg",
+"label": 0,
+"sha256": "2fcbf1c55b7c2feafa44f0d458c3a380697c825c62bf942bbba67bc95c518ba4"
+},
+{
+"split": "train",
+"filename": "IM-0517-0001-0001.jpeg",
+"label": 0,
+"sha256": "b0ec53e8c40f2a5caea27896aa499e8dc58fbbdebffd55e85d244066993cc354"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0987-0001.jpeg",
+"label": 0,
+"sha256": "8b7d8b063dfbb50a182abfe396122b81bda0641199d4928a8cda44647f44f57c"
+},
+{
+"split": "train",
+"filename": "IM-0571-0001.jpeg",
+"label": 0,
+"sha256": "b13c08aa858c722c4bc29568e07bf374129517418bee62a79857c8b2d52ccc9b"
+},
+{
+"split": "train",
+"filename": "IM-0235-0001.jpeg",
+"label": 0,
+"sha256": "3256c233f4476c8eadc1634ef3d7a4d461749100050ef5f6b89381b99589e929"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1326-0001.jpeg",
+"label": 0,
+"sha256": "8be34d64518583952887b381887884a1eebedf66688cdac604c29362b8d8249f"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0525-0001.jpeg",
+"label": 0,
+"sha256": "e46854d107e238a38e159b6c381db8c12f3a076ee43c395aef43810cb49f6b1a"
+},
+{
+"split": "train",
+"filename": "IM-0552-0001.jpeg",
+"label": 0,
+"sha256": "6671f180daaf54c42b106f4c1da7aee60b7eeea8ddf4b59f44e385846ad537de"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1039-0001.jpeg",
+"label": 0,
+"sha256": "2fd4b23657749392e640689579993ed58ec5b6b908701642fec34b922e92ea1d"
+},
+{
+"split": "train",
+"filename": "IM-0539-0001-0002.jpeg",
+"label": 0,
+"sha256": "3acc51f884aef145f94aee359e01c767e4b32e63b4f6e491742cc281a833530d"
+},
+{
+"split": "train",
+"filename": "IM-0306-0001.jpeg",
+"label": 0,
+"sha256": "d21d04b3203628c5f005b15f6bf15a3b080cb5a1e5bb6390e143367b10cd4491"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1280-0001.jpeg",
+"label": 0,
+"sha256": "8e6b7951e2647011751cc87225880d7557a29b11a33fed637e92f455f72ec034"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1240-0001.jpeg",
+"label": 0,
+"sha256": "32a70e6446e9ebf84456293df9dc920a398c6081a1b5a50f26c913f5bc0be2e7"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1053-0001.jpeg",
+"label": 0,
+"sha256": "15e1025a30f3617f5c0782f3b3aded3835ab2ee08007590fec7d97c07ee46aff"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0954-0001.jpeg",
+"label": 0,
+"sha256": "1fba93989e45fce158d07d7e2c924d6edeca11778e706b19dfba5543f1f3b3cf"
+},
+{
+"split": "train",
+"filename": "IM-0608-0001-0002.jpeg",
+"label": 0,
+"sha256": "3ebea284df521c8f9248f19236b24610519afbbe1e48eef27b65a896c0544ba6"
+},
+{
+"split": "train",
+"filename": "IM-0203-0001.jpeg",
+"label": 0,
+"sha256": "cff1238a229380fc30220b46bbaa5e545442cfffeb77ee366ae535a34700aa5f"
+},
+{
+"split": "train",
+"filename": "IM-0660-0001.jpeg",
+"label": 0,
+"sha256": "34e9d119122e679a057a19a9db9a97aeb9be57f1941cf1a8dbb685b52c9596a6"
+},
+{
+"split": "train",
+"filename": "IM-0323-0001.jpeg",
+"label": 0,
+"sha256": "dbf7146e0dece5aade4518a9ca9eb979ad151e731edb63882e3117e80ae0ba8a"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1108-0001.jpeg",
+"label": 0,
+"sha256": "996c9bdeb743f9f4c67f190c6cf2e488bb0349edf00b81c82e45135173aa4303"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1126-0001.jpeg",
+"label": 0,
+"sha256": "12a15b45a41f98f3eef020f4e26935174266dc93820a7f2f5b0c51d88222c1de"
+},
+{
+"split": "train",
+"filename": "IM-0241-0001.jpeg",
+"label": 0,
+"sha256": "6cabd993c74b500d494a9221f8e6aefcd39aedc9b4946fd1062e329307dcef93"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1346-0001.jpeg",
+"label": 0,
+"sha256": "98179d3972d9f8e56a662d7333e8f8e5f60f72c3a4b16933c4fe4d6a4abfdb4a"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0589-0001.jpeg",
+"label": 0,
+"sha256": "5fe5bffed340e5f5935de1b3bff26e8ee48e668d0283b966b7f2c68a0c722564"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1244-0001.jpeg",
+"label": 0,
+"sha256": "d1437dd6f504eb87dee0733c03cd14e1a8a8e147a4b9b7019058b967d74c9e90"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1132-0001.jpeg",
+"label": 0,
+"sha256": "ea3b405f9cc0815720ec562a9754878a7b3cd41dacf96199abb662b320879d3c"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1157-0001.jpeg",
+"label": 0,
+"sha256": "a5668e352bb1fde322c97b3eeeca9f0e385403e469490be508ab9a640a615708"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1170-0001.jpeg",
+"label": 0,
+"sha256": "914d42a42d2828869a03c8a18d2b420b9706ecd5566eea05959e28376f9484b5"
+},
+{
+"split": "train",
+"filename": "IM-0183-0001.jpeg",
+"label": 0,
+"sha256": "2addede6ccd064df914c1f06c5a3255c6f7112529e37149a5884a4b1b76cde6c"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0855-0001.jpeg",
+"label": 0,
+"sha256": "c8f3430b33c714bbf9c310d653adf2852186d8c3abdb1a40024fce4bfa75f87f"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0781-0001.jpeg",
+"label": 0,
+"sha256": "71ba4114fa33cf70ef590667f9a2c52f080f895d0e9df18ebc2b43deb02b8c4d"
+},
+{
+"split": "train",
+"filename": "IM-0416-0001.jpeg",
+"label": 0,
+"sha256": "3c4e7eb4ec56f960596b6b273a12904deaddb3f3a7885b8931cb639a894853e7"
+},
+{
+"split": "train",
+"filename": "IM-0675-0001.jpeg",
+"label": 0,
+"sha256": "b6aa837ecb19ef705164b245452d7772d8261786f91fc86f335ae8f2521f08e6"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1254-0001.jpeg",
+"label": 0,
+"sha256": "dbad1579f11a21d07edfc179cd6db4904103345c7e3ad193c069aa05a737a02e"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1272-0001.jpeg",
+"label": 0,
+"sha256": "cbacbe719cf75f5c15c878664901d44d2da9c6769094f0460cf0336b6a077df7"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1269-0001.jpeg",
+"label": 0,
+"sha256": "9a5184d4849a6a080f9ba7851f4b170367c592768c17ebc53a6e292360670c9d"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0671-0001.jpeg",
+"label": 0,
+"sha256": "6b0abeea5c78ccd37549776cccdf01fc9c0f186e93ab4e162efabf6ca802c230"
+},
+{
+"split": "train",
+"filename": "IM-0332-0001.jpeg",
+"label": 0,
+"sha256": "f833f38e15bef3747d24c706fca71c0f9790eab78e305540c22a5198771b1c63"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0919-0001.jpeg",
+"label": 0,
+"sha256": "53d46343564c0fb9a5f0c64f794145d1a3ec7f80f2a758673bfe67069b324cd3"
+},
+{
+"split": "train",
+"filename": "IM-0629-0001-0003.jpeg",
+"label": 0,
+"sha256": "496ff2677a65d14b0d84edeb494de5b5c0530f2312af0857558f440dc11e0f88"
+},
+{
+"split": "train",
+"filename": "IM-0501-0001-0001.jpeg",
+"label": 0,
+"sha256": "c703b47ee9c7f84b9a8b115570d85abce51da998dd12b11c9a393c861b197514"
+},
+{
+"split": "train",
+"filename": "IM-0712-0001.jpeg",
+"label": 0,
+"sha256": "5d6d78855fdc1d63a23c42454ba103d1f83aaf93badb6d04da9223241eaf97a8"
+},
+{
+"split": "train",
+"filename": "IM-0189-0001.jpeg",
+"label": 0,
+"sha256": "7ddfff727038547ab3c57301d67ca6c4e946ec7fc4202d1547590537f4b1d2bf"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1198-0001.jpeg",
+"label": 0,
+"sha256": "1bd6d71ba315d2cec9b2fdd2ba018927aa49760757f5c6e79e212a543d71a801"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0395-0001-0001.jpeg",
+"label": 0,
+"sha256": "bf759bb26d19bd5e2196b41cf25b59456c686723c7e0bcfb55f314610bc6b933"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0474-0001.jpeg",
+"label": 0,
+"sha256": "052a7a3eae991277aae0844784cd68c207a90719b3a72c4d7499fea02d67d8db"
+},
+{
+"split": "train",
+"filename": "IM-0509-0001.jpeg",
+"label": 0,
+"sha256": "51084c39f7e05ac5c0a1185e598f999f0e1a97fe6d47077c00296f85977807d7"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0839-0001.jpeg",
+"label": 0,
+"sha256": "891efab351f8b3183deb16241bb2211f37dc43df423857f6308841615ed9b9ac"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1209-0001.jpeg",
+"label": 0,
+"sha256": "30447c15e60dd41d3a257c6f8b41dcef8e960f43e80c1043634d44a790754871"
+},
+{
+"split": "train",
+"filename": "IM-0293-0001.jpeg",
+"label": 0,
+"sha256": "768bab389548e252d143686231fe70c629390ee223bc8becedc242068582bb72"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0633-0001.jpeg",
+"label": 0,
+"sha256": "1e6adb3b7a6ce14c46e58914e8d0b2a54dce39d85ac833012f76897c087c78d7"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0564-0001.jpeg",
+"label": 0,
+"sha256": "bb41d5b5220f6615d9d0ee30d978e23fe723f32beda27ce3bf5d1aa8f5eecd31"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1048-0001.jpeg",
+"label": 0,
+"sha256": "d2bf46d5f8fdf0a5fdf955062ea2e66b65d0d62ab4dae43c3fd584238517889a"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0749-0001.jpeg",
+"label": 0,
+"sha256": "35973f5abfc125ab92ec942ec3d56b4eff948fe46ce6f3fd00ae44043933f0d7"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0950-0001.jpeg",
+"label": 0,
+"sha256": "8ce13f0a76a997a3866254ba3193de3fe2c574a8a2177f36f838e12b824c50bb"
+},
+{
+"split": "train",
+"filename": "IM-0314-0001.jpeg",
+"label": 0,
+"sha256": "d0a74d3305776ec484e882afec4389ae839fc593d4357b7fd8e97f77af74cf3f"
+},
+{
+"split": "train",
+"filename": "IM-0717-0001.jpeg",
+"label": 0,
+"sha256": "021033ddf650264bb5f92fe2cc38bb9750b2d5ea1e5c3fc87b41262a86018f81"
+},
+{
+"split": "train",
+"filename": "IM-0487-0001.jpeg",
+"label": 0,
+"sha256": "97639504fe4201f8f6bbfd3ecb981d62c936fec94fe19d1ccc841efcfb3e95df"
+},
+{
+"split": "train",
+"filename": "IM-0278-0001.jpeg",
+"label": 0,
+"sha256": "878bed40e1bbb7883ffc19efd1b844620a9535eed878490ea67c6c00b0622a1a"
+},
+{
+"split": "train",
+"filename": "IM-0125-0001.jpeg",
+"label": 0,
+"sha256": "22c9ea7cc8b235db38e9dfb16b6c682885dba83dfd75531542d2d01c3bb0371b"
+},
+{
+"split": "train",
+"filename": "IM-0728-0001.jpeg",
+"label": 0,
+"sha256": "a9a08c12bf5fd703f545b781b4e8f62bf9c0073d357846831b4636aaeca7d47b"
+},
+{
+"split": "train",
+"filename": "IM-0394-0001.jpeg",
+"label": 0,
+"sha256": "40e287a10868b4f2c1428c1a72c9bdeaf3ae3ae542203e9294cf56f46f2b13fe"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1116-0001-0001.jpeg",
+"label": 0,
+"sha256": "4c09be48d86dbcf069416550464bf0007c8783585c6a239b38d00a936199fc27"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1084-0001.jpeg",
+"label": 0,
+"sha256": "75be429c5cdae717d4b9cef638a975ccac55e9b5d36f364525e32059476eea4d"
+},
+{
+"split": "train",
+"filename": "IM-0431-0001.jpeg",
+"label": 0,
+"sha256": "ba55f24095dd1e044903ac5456163d0c1f4b1fe0f03d9b2072cf7b662e891383"
+},
+{
+"split": "train",
+"filename": "IM-0657-0001.jpeg",
+"label": 0,
+"sha256": "bd60b3b388724858fd10998015efeeab5946c5fcfc8819b5432695e58308ca45"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0447-0001.jpeg",
+"label": 0,
+"sha256": "98c3ac0d924dff06feec1fd65e223a10efb635086b5067f3413a797511d6dd26"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1237-0001.jpeg",
+"label": 0,
+"sha256": "84c64c4be264837a10784d8a4c4b828ecbebac75ed94aae2a6aa116cbb3a6dd8"
+},
+{
+"split": "train",
+"filename": "IM-0595-0001.jpeg",
+"label": 0,
+"sha256": "04fc435a5d709afa9ff36cfdab0e06a939f1861facf270728b76401c204c29d2"
+},
+{
+"split": "train",
+"filename": "IM-0429-0001.jpeg",
+"label": 0,
+"sha256": "2bebc6296ea5a7a095178430db10c376301cab5f0fd2925b043699676560eeb0"
+},
+{
+"split": "train",
+"filename": "IM-0223-0001.jpeg",
+"label": 0,
+"sha256": "d2793eacfeb2ee9f5c19562a903289e5fb978cf91952ddc3a9165ed7a6220e9a"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0967-0001.jpeg",
+"label": 0,
+"sha256": "69bfb3d3a45f70061fd9505692c9c7776b0efcd89ce0b0594e76f09ea88eb7d8"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0384-0001.jpeg",
+"label": 0,
+"sha256": "082de1e214c34af770ce6d71c72cfbbfb3816e9770b84defc03a63082af12344"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0393-0001.jpeg",
+"label": 0,
+"sha256": "293c6eb840cb8d2001bca6b55767e907a5500744087dcef16b8551382c94b520"
+},
+{
+"split": "train",
+"filename": "IM-0140-0001.jpeg",
+"label": 0,
+"sha256": "8dc03ab59fae781a1b126e68212739a29321b1eec21850f755828d4af30613ae"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0535-0001.jpeg",
+"label": 0,
+"sha256": "6ced4f5f92cadd4d7705bb85c0fc47d550606ff7a5d3d07d445f0581be6eba0b"
+},
+{
+"split": "train",
+"filename": "IM-0583-0001.jpeg",
+"label": 0,
+"sha256": "1046584f3528be40910a3b16609959317a2b3aa88dcbb1f53bd6647b170da4f9"
+},
+{
+"split": "train",
+"filename": "IM-0385-0001.jpeg",
+"label": 0,
+"sha256": "8d934b666eaba1326fa68912889f659bd80c315b72366eecec8adc5ed05ecde0"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0874-0001.jpeg",
+"label": 0,
+"sha256": "87593bafc3ebbf75c6a525dbf4572a8f390cf1127b4d448449bc8c2bef5d5f91"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0829-0001.jpeg",
+"label": 0,
+"sha256": "3dd7511828b888201a06452ccb9130355d2a494671d422fecccf81a23ff93e07"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1094-0001-0001.jpeg",
+"label": 0,
+"sha256": "971ed469d35cf8ac702a2a99a4f305bb9bba0980694477f0617461ed8c298c86"
+},
+{
+"split": "train",
+"filename": "IM-0627-0001.jpeg",
+"label": 0,
+"sha256": "e2430c5da73120b4442fbbcc0e2df9a317178b2ceaf214153c3c7addfdcb7a02"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1113-0001.jpeg",
+"label": 0,
+"sha256": "84e582191d428c23e2c8cef8e7ba6d5c682f541c71b6696a26b1b86904eb3ab3"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0727-0001.jpeg",
+"label": 0,
+"sha256": "a2d5d675a6e5e4e7957ec620af4aee5c1d4b1ffed81ed6e397c0de937f4e7701"
+},
+{
+"split": "train",
+"filename": "IM-0658-0001.jpeg",
+"label": 0,
+"sha256": "5f1a7bcf2e2066347066882a61c68ac5aa1de38e774ce0ed7404f07d673e8a02"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0553-0001.jpeg",
+"label": 0,
+"sha256": "2000b433db2a29ade3f2b8c9e50b3ba3400b9194dcf5b801a26d9dbc4acd82a7"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0854-0001.jpeg",
+"label": 0,
+"sha256": "56cf4a0d0c7b605ce283c6baa8fceed1b1d8320a52a457d7be32bd9f42c0b99f"
+},
+{
+"split": "train",
+"filename": "IM-0488-0001.jpeg",
+"label": 0,
+"sha256": "5bece24713779695256439acc1b3b02104b7a0858dc46404159a9d1dd715ed8e"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0945-0001.jpeg",
+"label": 0,
+"sha256": "64f13e91734c48eb399b39c1346aab321e085ce604ba397979e0fb57157e9ca9"
+},
+{
+"split": "train",
+"filename": "IM-0645-0001.jpeg",
+"label": 0,
+"sha256": "67572205c324b3e0dffd2420ea115f48e411b92463c09951d64bec5c886ac1bb"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1185-0001.jpeg",
+"label": 0,
+"sha256": "370c0c832cc120ad253b11902d0f71090679d75b6c97a7aa7bed1653c6cff95b"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1028-0001.jpeg",
+"label": 0,
+"sha256": "ca5915d97167c598125c1fe0eea7e6a7be6432707f50f5d79f4ff4a0889317d8"
+},
+{
+"split": "train",
+"filename": "IM-0666-0001-0001.jpeg",
+"label": 0,
+"sha256": "0a4310ea2afe8aa81718cfe374d9084bc30ca9e3b4aaa2527ec92a6ec7c5a35e"
+},
+{
+"split": "train",
+"filename": "IM-0533-0001-0001.jpeg",
+"label": 0,
+"sha256": "4f1085601243294d96ad47f8c3925028e3f329cd6b8100f20e0557a90e3d5450"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1023-0001.jpeg",
+"label": 0,
+"sha256": "e488217c47689ef31823a7f1b0e19d20f6ac259d8f2ab7094a811cb59bacd9f2"
+},
+{
+"split": "train",
+"filename": "IM-0391-0001.jpeg",
+"label": 0,
+"sha256": "bc668dba6f734694ce5391cfeac95cee47935bc44a9e318944578442cd72c529"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0664-0001.jpeg",
+"label": 0,
+"sha256": "d00e53ba67712bada31ba319e9bb80cd311aee83e2ec492c04b452110f002f5e"
+},
+{
+"split": "train",
+"filename": "IM-0341-0001.jpeg",
+"label": 0,
+"sha256": "6829c462d8051ba278eaa29ee3c1c80f10a10fd1befaeb9a95ab7c2eec536ca5"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0777-0001.jpeg",
+"label": 0,
+"sha256": "ac5bda7b4d75da916801a09b838a871659fa3a304b4bff4ff300c6da9437a24f"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1206-0001.jpeg",
+"label": 0,
+"sha256": "19a66b71178ee6be86357da9af2058ed1073805eae4a72c0968652eac23d839c"
+},
+{
+"split": "train",
+"filename": "IM-0732-0001.jpeg",
+"label": 0,
+"sha256": "e1d24b780d1ade2f078a21fdce52f3f3ea74f7989fce0a71f2cd2ae30453a049"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1183-0001.jpeg",
+"label": 0,
+"sha256": "4c092b142899ca4e383a6c3dd4112f21aa2f2c8e85fe55d780e0cb5b89299865"
+},
+{
+"split": "train",
+"filename": "IM-0311-0001.jpeg",
+"label": 0,
+"sha256": "451dde6a1178c50474687f141421fbd1caae6f9ebb119856df5c8b3079a7a322"
+},
+{
+"split": "train",
+"filename": "IM-0305-0001.jpeg",
+"label": 0,
+"sha256": "13bbb88a6508b77c5f87f1f9c86e8ca7eabf6baee40ae9c03dc5c57cec3f3e2e"
+},
+{
+"split": "train",
+"filename": "IM-0465-0001.jpeg",
+"label": 0,
+"sha256": "39c43091458475f68d2f70704fc3d70405a341604c2f61bdfda1084c0b53196e"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1190-0001.jpeg",
+"label": 0,
+"sha256": "cd2fde0c6b6cf4e532ac496a00a852211c9de8e9ccc42d4142d0083aa932b30f"
+},
+{
+"split": "train",
+"filename": "IM-0315-0001.jpeg",
+"label": 0,
+"sha256": "6f1ef91b5feaf9acf40bb9ee64cfcdc65706ef3e420d1f6e05094a10e35b108c"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1317-0001.jpeg",
+"label": 0,
+"sha256": "46e6044b9ded87259c1486879be66bc9bfbcc81752eaf5d69f4b8b8df52cf45a"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0627-0001.jpeg",
+"label": 0,
+"sha256": "5a3fc7cadc8dd6838db7d4fdf90c088f7269529c99c0abfdf2df28c1e7d52f55"
+},
+{
+"split": "train",
+"filename": "IM-0276-0001.jpeg",
+"label": 0,
+"sha256": "b738332b9768b28fca8cab6c9848613f7c65e25c7aaccdb1c9c01f01eaecb0af"
+},
+{
+"split": "train",
+"filename": "IM-0355-0001.jpeg",
+"label": 0,
+"sha256": "3282613b9eaf8bc96adebf99c88b5a22e2f49ff805ff0a89d747118ef745b6b5"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0842-0001.jpeg",
+"label": 0,
+"sha256": "00457a8bb2895cfe0466e810aed94939da43ce7ac0b96a7d0814a63409577e3a"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0555-0001-0001.jpeg",
+"label": 0,
+"sha256": "5ab14ce79ecc947180d6fa88821e53c326f90282b8ec16f8c489227b9448ad4b"
+},
+{
+"split": "train",
+"filename": "IM-0566-0001.jpeg",
+"label": 0,
+"sha256": "11fccf65a38671659499c6da6b635dfa24fb491ed3e412f73216438a15b1064c"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0554-0001.jpeg",
+"label": 0,
+"sha256": "4555f3a4b86e153e45892717e3a240ca5ec86db8aa5479568d07fdc3708f2377"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1175-0001.jpeg",
+"label": 0,
+"sha256": "e230b28f1f8f0feb51b323101a65007e124718ce92d98bc3f770b16067f6121e"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0946-0001.jpeg",
+"label": 0,
+"sha256": "10fc5a1b1a7d495efeb54bfd681c9b194d8776f27f483b0cc91225b7f709e990"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1177-0001.jpeg",
+"label": 0,
+"sha256": "4806cd56e94280f627ede0d3f07e4be9887a38e77c545dcf2500d9aeed624108"
+},
+{
+"split": "train",
+"filename": "IM-0666-0001-0002.jpeg",
+"label": 0,
+"sha256": "bb538b8e53a7646e69756dbc91f9bb3f1c6682eb33223acd480c579660b7dd2f"
+},
+{
+"split": "train",
+"filename": "IM-0727-0001.jpeg",
+"label": 0,
+"sha256": "1352d21daee4f8358fc5c62edefa42448b2c0d18aa1105bac2ba924ab51eb1cb"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0573-0001.jpeg",
+"label": 0,
+"sha256": "789a10c59a958d4eabd5f64aeada25295756f040d7ec2273e55ce499dd6e58a9"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0600-0001.jpeg",
+"label": 0,
+"sha256": "2712e9eed89b0b9c05401cff1e5e736d7930d9bf22104ee0a07f7ec07312eaa5"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1179-0001.jpeg",
+"label": 0,
+"sha256": "b3d53809381e341770fbc2b1c2a00c6d98586f19e78562b412d36b428aa91a63"
+},
+{
+"split": "train",
+"filename": "IM-0400-0001.jpeg",
+"label": 0,
+"sha256": "86c3d886745b9af25e0f2f9100adccff6f9c0b610498f75789ec4e912a9793cf"
+},
+{
+"split": "train",
+"filename": "IM-0754-0001.jpeg",
+"label": 0,
+"sha256": "2457b1b0aa72c5a01ee4be5f2d4998fc9e721698920d5cc68a4ef3adb82745ad"
+},
+{
+"split": "train",
+"filename": "IM-0339-0001.jpeg",
+"label": 0,
+"sha256": "fe48c0374fe5513bb024f482b5da6a1d5afb8e71035d2ba590c8fdb29de11332"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0948-0001.jpeg",
+"label": 0,
+"sha256": "e008287feddc12703a3e68816d801429124828eaef321a7df06cee6ce252dff6"
+},
+{
+"split": "train",
+"filename": "IM-0736-0001.jpeg",
+"label": 0,
+"sha256": "d71a505e3eaa9cfc0f245a18248191513de5371f0777228c2c4552c0cd067d20"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0811-0001.jpeg",
+"label": 0,
+"sha256": "10472021025de17118e8f4c6e5426043b2d062702a352cd34bc5465a1e0d5e20"
+},
+{
+"split": "train",
+"filename": "IM-0620-0001.jpeg",
+"label": 0,
+"sha256": "7b8ebee761e7fe14998ac85107d06459cad5f5f47d28c2770193478d313be604"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1264-0001.jpeg",
+"label": 0,
+"sha256": "3539ad45db3061d4e3064b0064386ef79f7844f1f3371385e2a2ddf50f338d13"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1236-0001.jpeg",
+"label": 0,
+"sha256": "460b8f387c463395022a6cd1c8685e56320ba87d61b4d8194a98a6c26535704a"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1046-0001.jpeg",
+"label": 0,
+"sha256": "75377109ab2d520460a28d37d97e683ed676e623483ec5d4fce200edab12badf"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1228-0001.jpeg",
+"label": 0,
+"sha256": "89cf591504dbc733c4d2e8a0e8b6ed0b97ce1d0739ffcf3a64b2683d59d66b53"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0429-0001.jpeg",
+"label": 0,
+"sha256": "6357346a4e98eb1fed4992d3f9e8191e8f588b5eb50c1de513ecb006657e0db4"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0399-0001.jpeg",
+"label": 0,
+"sha256": "5d281b8ff1dbb01d6614c2b6915704602c416a07f0c7bef25593008878777def"
+},
+{
+"split": "train",
+"filename": "IM-0671-0001.jpeg",
+"label": 0,
+"sha256": "a3912c13e31a0be607c9eb30a7068e8128c50c5cf57184150e672ad98456ca93"
+},
+{
+"split": "train",
+"filename": "IM-0565-0001.jpeg",
+"label": 0,
+"sha256": "032c37e0dbd836cc69e61134fffa64f40788271832cc4c0c236fb3e3a6d58cf1"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1152-0001.jpeg",
+"label": 0,
+"sha256": "a3f302e68fe36ccc00285c3ded58d8e43333fcb814edb52131bd13129ca9db96"
+},
+{
+"split": "train",
+"filename": "IM-0365-0001.jpeg",
+"label": 0,
+"sha256": "ec5f2687b7951863fc2c33d71758dfe9b2d6b6be088d152b952632f834d146ee"
+},
+{
+"split": "train",
+"filename": "IM-0213-0001.jpeg",
+"label": 0,
+"sha256": "c75326d89eafb6e0d2d0236f6406984d61b8469fb6f0ca5d426780dded2ab3a2"
+},
+{
+"split": "train",
+"filename": "IM-0694-0001.jpeg",
+"label": 0,
+"sha256": "3472e4d030ea8cfffaa56462f59049a2545e895f669e0ec17d1ef7636d68c287"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1024-0001.jpeg",
+"label": 0,
+"sha256": "c0264db3cedfb4a12947e41e58426dcaa6775d490ae5600147192cbf8df2f530"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1148-0001.jpeg",
+"label": 0,
+"sha256": "feabdff26fe013d7b436eb8bfe4f4e6e8a003698b31ee5fe89d47db4943ebee6"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0913-0001.jpeg",
+"label": 0,
+"sha256": "a97d81036f171e570f56a8fdbdcdc6e055a8baecc3381087112e38daa5629cbb"
+},
+{
+"split": "train",
+"filename": "IM-0172-0001.jpeg",
+"label": 0,
+"sha256": "3f2a81d5bf8adaca26f2f97963b26ada06115d8aaf00ca56ed56fe07e34a0ab8"
+},
+{
+"split": "train",
+"filename": "IM-0682-0001.jpeg",
+"label": 0,
+"sha256": "d3a1a73930815a0408b89eb6653186cb08acfd4bc3bb3003dff9e58e357192ea"
+},
+{
+"split": "train",
+"filename": "IM-0709-0001.jpeg",
+"label": 0,
+"sha256": "07b4c42735433dbb5f8fa4ee0db979448fabd3e6bcaeb37f43fd55113cbc7374"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0451-0001.jpeg",
+"label": 0,
+"sha256": "b670f35cbc2392fa20d556f90a09535a8ed3fa401e1f83930c504dfab38e4ade"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1295-0001.jpeg",
+"label": 0,
+"sha256": "915cbb33e9fc31ed28e1db98e14964941574ba32cacd945c00298cda69492a72"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0793-0001.jpeg",
+"label": 0,
+"sha256": "f97d6320248284d70fde639232ef33714148a1632a6a0fd3e4d9382cfc15148b"
+},
+{
+"split": "train",
+"filename": "IM-0722-0001.jpeg",
+"label": 0,
+"sha256": "0fcb0e17abf46e03f322d733d2f24948ddd6e29f57b5a526c93e783c6386a45b"
+},
+{
+"split": "train",
+"filename": "IM-0626-0001-0001.jpeg",
+"label": 0,
+"sha256": "6c59958f1f4008727869bb813fedc30bdd3663e10a1e8a970482703f71db5f56"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0395-0001-0002.jpeg",
+"label": 0,
+"sha256": "c9ab7c29b74e2659805a12f7a3a409344bf7be427bf6970fc11d5572fec4bf6c"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0956-0001.jpeg",
+"label": 0,
+"sha256": "55bfbe1e1fbec7c2a2203610151311dfa51135171f895de8afad7d48335cb830"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1135-0001.jpeg",
+"label": 0,
+"sha256": "d1eb3313d86474a3e5ee60168713b44cb315084794af2e10806801f37b03c1fc"
+},
+{
+"split": "train",
+"filename": "IM-0224-0001.jpeg",
+"label": 0,
+"sha256": "b8c29684d3c5743fea9452d98eff56f15df166e8e080ab15479b28ceb53f9c37"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0433-0001.jpeg",
+"label": 0,
+"sha256": "0b5fa9574e5ffa9004120b67850a20724857bfbd303e6c67f9dca5abba9d5789"
+},
+{
+"split": "train",
+"filename": "IM-0206-0001.jpeg",
+"label": 0,
+"sha256": "b530f27695a6a254e436da3e06a2229a6604f927bebc5953968fa747090bb907"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0626-0001.jpeg",
+"label": 0,
+"sha256": "5535bab14b0d9f738254fdadcf19cdad30e09c52b8df4ddcf845621d00a95a52"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1152-0001-0001.jpeg",
+"label": 0,
+"sha256": "717937e3d6d91663130654974e1299937d6347843e709d50485afb8f57967055"
+},
+{
+"split": "train",
+"filename": "IM-0641-0001.jpeg",
+"label": 0,
+"sha256": "4e69a9b606930a6c278cc7559403b29f553e772096ced7e386e37cb14aa8f0fe"
+},
+{
+"split": "train",
+"filename": "IM-0297-0001.jpeg",
+"label": 0,
+"sha256": "24bf494ee99f6ca5fcc1ac024cd8181d30e286d488019b783cde54adc3ecb0ab"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1277-0001.jpeg",
+"label": 0,
+"sha256": "5321fd98fc37647e3082e35618142a684ca25a05484b9e46e97dfbf6153808a8"
+},
+{
+"split": "train",
+"filename": "IM-0698-0001.jpeg",
+"label": 0,
+"sha256": "bab09e5f0977f647498886751df8a01bd5d8c0021d1458b98104cd86c1700807"
+},
+{
+"split": "train",
+"filename": "IM-0459-0001.jpeg",
+"label": 0,
+"sha256": "112195a14e73197166b6ee2213f7de171a6a2f75b4f2846211986a0507cf4f13"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0849-0001.jpeg",
+"label": 0,
+"sha256": "077d7fe7ecd10541a06eea7bb69a898df97c8892d250f0fa2510c7b3746c16fb"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1231-0001.jpeg",
+"label": 0,
+"sha256": "1e2228ca074c5a56f387f21ba7151f1158fb76d9bd4d749dcf1985e8920f7c9a"
+},
+{
+"split": "train",
+"filename": "IM-0678-0001.jpeg",
+"label": 0,
+"sha256": "22961a0623889417b760a7fc75e8ff99f7144c10baa140c0d98c9cdcc647f032"
+},
+{
+"split": "train",
+"filename": "IM-0629-0001-0002.jpeg",
+"label": 0,
+"sha256": "4c57b6d174dd2a53b538b1b45f35855158811417b142af389e810fa9df7423c1"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0647-0001.jpeg",
+"label": 0,
+"sha256": "8d6da7c68f94cc39971af91a3cc8fb5730e2d9911a38a8a57ec8a6d404e5252f"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0587-0001-0001.jpeg",
+"label": 0,
+"sha256": "3853a4552e0bc9aea1f45b2e7ee27be5954cdf9a0365d7972663b62b5495d9ae"
+},
+{
+"split": "train",
+"filename": "IM-0445-0001.jpeg",
+"label": 0,
+"sha256": "0ef422c557d3906089df0476cd639073cb531aacf25cbe48c34092ae8b8fd431"
+},
+{
+"split": "train",
+"filename": "IM-0651-0001.jpeg",
+"label": 0,
+"sha256": "fed1e2897a5cabf801a62f37038d5bb6b795cc747302fba00051e910cbf936b0"
+},
+{
+"split": "train",
+"filename": "IM-0129-0001.jpeg",
+"label": 0,
+"sha256": "ac419d9294d2b37410ee8d8de50e5d5e149421bce8b87bea4ba5b2499e12566e"
+},
+{
+"split": "train",
+"filename": "IM-0555-0001.jpeg",
+"label": 0,
+"sha256": "90e39da1fd1051b3978e749c69c130488986b87a312a675273ed26c4a5daea3c"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0512-0001.jpeg",
+"label": 0,
+"sha256": "bce41fb508f5645bbbce33d7f40974a1220d490cc34a63960d0f2d054ba5b826"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0499-0001.jpeg",
+"label": 0,
+"sha256": "57b953fa39985507c4d668b91708eb9d41bb49176671ec979da28ce51c1deea4"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0611-0001.jpeg",
+"label": 0,
+"sha256": "77a9eaa89eda84e4f1281c8b6aadd3938ed0d448932d048bd0474463d6ae3b2b"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0694-0001.jpeg",
+"label": 0,
+"sha256": "271e69a7f892d6c2dab30b07d0f9de3938b14b6d047974602da142af8a1524cd"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1025-0001.jpeg",
+"label": 0,
+"sha256": "daa4be3f7b3516d0dd9e0b9555a8c4aa8f360d064021b0a032cadafbaa228e59"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0563-0001.jpeg",
+"label": 0,
+"sha256": "e893a97b0e7b9c7d166a239bab7e78c0c418c416368c92ca918056513fbd6273"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0478-0001.jpeg",
+"label": 0,
+"sha256": "97441a3bc45ea27d3e01c9b55eac2e18dec3697a45211be3474a618cc6e7d92c"
+},
+{
+"split": "train",
+"filename": "IM-0209-0001.jpeg",
+"label": 0,
+"sha256": "37806d92cd478e44467bf90ae69736169ba6de66f03401665962d5bdb823fd81"
+},
+{
+"split": "train",
+"filename": "IM-0738-0001.jpeg",
+"label": 0,
+"sha256": "f64726c6c12b2644f1225195b75ccdca25f6e26479ff420bb2014006a42287d9"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0863-0001.jpeg",
+"label": 0,
+"sha256": "d9988814f54f5aa6151619a3175a3dc6a54129f24c8c49d52c7f4830903ef2b5"
+},
+{
+"split": "train",
+"filename": "IM-0696-0001.jpeg",
+"label": 0,
+"sha256": "2cf29f8d8d29fb768e03c24f17abb7f1d0c4eea67727e7c5450391255e1baf89"
+},
+{
+"split": "train",
+"filename": "IM-0502-0001.jpeg",
+"label": 0,
+"sha256": "1b3ed9c43d43e8b1e3823d0b449e4732c6ec963dddd00be62654e3d446b253b7"
+},
+{
+"split": "train",
+"filename": "IM-0289-0001.jpeg",
+"label": 0,
+"sha256": "6fb6cf28378499be844dc936fb531405d9a7059deb6666db129d612f7ff019e7"
+},
+{
+"split": "train",
+"filename": "IM-0199-0001.jpeg",
+"label": 0,
+"sha256": "8292a074523692d1001eed323c11f3905b046b401ce83b606f8093632c736714"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0428-0001.jpeg",
+"label": 0,
+"sha256": "825f1fa878adc5e37fdafa7528160dcd76edd405317b25fecfa703d57c768ce1"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1321-0001.jpeg",
+"label": 0,
+"sha256": "1fee1696f46fe40d800e7f08f5805d880850e9a1637b5adb7ffa2910acb51ca7"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0653-0001.jpeg",
+"label": 0,
+"sha256": "d65d3bfd456814dbf7afb375008adb81d41998f7978a2d28d4e836615999137f"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0655-0001.jpeg",
+"label": 0,
+"sha256": "45c7f0f76cfef50416a4ba92d3ebf07331f779e5f5b6574cacef04928c2f33f7"
+},
+{
+"split": "train",
+"filename": "IM-0618-0001.jpeg",
+"label": 0,
+"sha256": "b1f7f9fbec50075ad2027d2a5afc7cab706c1751dbb53fb7a7230b37d9eb3bed"
+},
+{
+"split": "train",
+"filename": "IM-0561-0001.jpeg",
+"label": 0,
+"sha256": "ebc9cf514e6d325d807ba86e3ccece4cf513aa5f1caf05bea3007280b3ce77e0"
+},
+{
+"split": "train",
+"filename": "IM-0261-0001.jpeg",
+"label": 0,
+"sha256": "0dc9114b7d9b19ff913f4ee932b794917fef9086d5eb2984e59e46e18ea79a4f"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0587-0001.jpeg",
+"label": 0,
+"sha256": "e8c3aafefcab04fc3216af171d22d521974d00d16aa3bd832d1188665449f669"
+},
+{
+"split": "train",
+"filename": "IM-0649-0001.jpeg",
+"label": 0,
+"sha256": "a28f292ae4bd2fb938b6c5f5154bb4d08a063bd2274dffc8ee1ed7f55d2b8455"
+},
+{
+"split": "train",
+"filename": "IM-0269-0001.jpeg",
+"label": 0,
+"sha256": "494936d64cfda9a5c1a4660c48ed340d3abc1f0233619cc461161d4458150a1a"
+},
+{
+"split": "train",
+"filename": "IM-0428-0001.jpeg",
+"label": 0,
+"sha256": "824f26008020efe5ba2fbc2041eb71f40a02c37baf0dbac5543cac00dd30f2d6"
+},
+{
+"split": "train",
+"filename": "IM-0554-0001.jpeg",
+"label": 0,
+"sha256": "e7de9bc40fadf532eae9dae9d2b99112c34528aa787fa9424e21e3391c273f82"
+},
+{
+"split": "train",
+"filename": "IM-0264-0001.jpeg",
+"label": 0,
+"sha256": "ed84d75328f1eb80c6554e3c6ba8dcd573e733914b2934bfce399ae6e8f38ec4"
+},
+{
+"split": "train",
+"filename": "IM-0115-0001.jpeg",
+"label": 0,
+"sha256": "de2079fb45d4bb0e4c6a48481e7b6ee31ab7601e83b43cd07820168b93de1d13"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0999-0001.jpeg",
+"label": 0,
+"sha256": "18cf861805152f8393fd384e0c26b1b4bf5e8aa38bbe92e238e4907f907b531b"
+},
+{
+"split": "train",
+"filename": "IM-0424-0001.jpeg",
+"label": 0,
+"sha256": "4aacbc415a4283b218064b9d94facfb07ab32705a8403b5a72ccc0415ae29108"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1155-0001.jpeg",
+"label": 0,
+"sha256": "f578f74da1e67922e3416f15e1d4c30152db01d261add6e63bc2a2900019a7d5"
+},
+{
+"split": "train",
+"filename": "IM-0750-0001.jpeg",
+"label": 0,
+"sha256": "87d497648a453a74637344d1699064e929e2e1adf867d1479823be232b0266f5"
+},
+{
+"split": "train",
+"filename": "IM-0249-0001.jpeg",
+"label": 0,
+"sha256": "5b636b2959cc5b0028bf1680b1e979dfbf0b2739b36b3d58697111aa5e17acf7"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0869-0001.jpeg",
+"label": 0,
+"sha256": "c58f0971409dbba0010b34aa2bb35f6ee060188a0bffeeb31ea0ebd290f4b35a"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0522-0001.jpeg",
+"label": 0,
+"sha256": "300e19d512cb2bb25a2ad97268ba969f485a76c7b2c48f48d6d947ec894d85a2"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0645-0001.jpeg",
+"label": 0,
+"sha256": "c4138ef109093ac54e1442ba2c6e6b70daec657ae10852e43b7d4c7ba05efce0"
+},
+{
+"split": "train",
+"filename": "IM-0560-0001.jpeg",
+"label": 0,
+"sha256": "dcc30abc38034cb99a503c1395e4dd7a18129e5547fbe10410e2c8ede47177f7"
+},
+{
+"split": "train",
+"filename": "IM-0674-0001.jpeg",
+"label": 0,
+"sha256": "930d4a62fc9cf3bf3984c523173ba5d707feeaccac07e21e07e21afb53394736"
+},
+{
+"split": "train",
+"filename": "IM-0737-0001.jpeg",
+"label": 0,
+"sha256": "32a87bb327c7002cc4001a9bb39d45a56b8bf4f0a73ba5e48b0c4d4bfefd190d"
+},
+{
+"split": "train",
+"filename": "IM-0495-0001.jpeg",
+"label": 0,
+"sha256": "b1a1e0959c049b3196871251a6160058aa85d5fa874528c39bb97d03614ec455"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1345-0001-0002.jpeg",
+"label": 0,
+"sha256": "01c9ada74f1e65f85e10e8c872811aab44a4eff566987fd6cf5052997cf3e53e"
+},
+{
+"split": "train",
+"filename": "IM-0741-0001.jpeg",
+"label": 0,
+"sha256": "86aa6295336393e80d0f298616e7ccfff203e4184b11f412e7c4855da15cf6a7"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0895-0001.jpeg",
+"label": 0,
+"sha256": "2a545a0ceda22dd51909410b3db95f9b4382c8fbb3ea8183bb750e9cd998dc88"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1058-0001.jpeg",
+"label": 0,
+"sha256": "7925bd0c24151971f11d93b90674d7d0c86e9b0080aafd3bc83e3dffc4385e7f"
+},
+{
+"split": "train",
+"filename": "IM-0237-0001.jpeg",
+"label": 0,
+"sha256": "0184fbced673c06187942d8cf85d505f2027d7413ac236e1aea31db2029dae18"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1327-0001.jpeg",
+"label": 0,
+"sha256": "f386a1efb35336ed1c1544519c0e1b69217210c9f292f7b3af992630f3f94c76"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0567-0001.jpeg",
+"label": 0,
+"sha256": "19183f05ee5f9b84e1b29849e4d3be9543e6c8133feefb035820c3f7ea9eb4e5"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0877-0001.jpeg",
+"label": 0,
+"sha256": "af9756ca456035db9d6aa004b7a491033c17182729d8d92afcf8d828d7fa9ae4"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1033-0001.jpeg",
+"label": 0,
+"sha256": "735f98d0d02f105ce2080b44f25837f433df164ebf202d203daa808eed6d4564"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1128-0001.jpeg",
+"label": 0,
+"sha256": "6096d28d6ea4715767ad9c914261d0e4684d14b36c31b00789a5a40ffa9a15d4"
+},
+{
+"split": "train",
+"filename": "IM-0680-0001.jpeg",
+"label": 0,
+"sha256": "083594c32be1179dc9c3cd4d2e38983996906a4608b7196ba594e05f7077a2f3"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0493-0001.jpeg",
+"label": 0,
+"sha256": "4450a6a2047931ac116b7d985f648c230ba17c4ac886dad2e62b7f5e5a49992a"
+},
+{
+"split": "train",
+"filename": "IM-0273-0001.jpeg",
+"label": 0,
+"sha256": "13d56f6b9d7f02f55923c1587352ac356819bd1fa9324d068fef98066873caa9"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0490-0001.jpeg",
+"label": 0,
+"sha256": "aefcada1227c36c70f0daa6dac16c7ae1254f51f52191066f83e863bcc8157fe"
+},
+{
+"split": "train",
+"filename": "IM-0152-0001.jpeg",
+"label": 0,
+"sha256": "0e98bfd6c42f089515196fdbc84dae3aa7aa09875c3a6a245482616f21b5543d"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0539-0001.jpeg",
+"label": 0,
+"sha256": "55ba064ca8fc9b6c945c9cf46354e827277d8dd54d4062eb24bcc1071661732f"
+},
+{
+"split": "train",
+"filename": "IM-0553-0001-0003.jpeg",
+"label": 0,
+"sha256": "21f3e6ee55a797ec77a191fcddf262ef78f4c2060b22617a62a40d28a8071ab1"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0702-0001.jpeg",
+"label": 0,
+"sha256": "c1b747bf909bd5e2fe1fbc5edc8f381137c3f69aeffbac8da0c56a8df36d25eb"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0464-0001.jpeg",
+"label": 0,
+"sha256": "2eeb767f7b43f7ec1a5ffbb99b4ec4336ce096ac5e538ea255fefcc920a85efd"
+},
+{
+"split": "train",
+"filename": "IM-0162-0001.jpeg",
+"label": 0,
+"sha256": "3b1584b06472532f0064569c2e920326db7e48a8ce72a31af33f79500fbc39b0"
+},
+{
+"split": "train",
+"filename": "IM-0596-0001.jpeg",
+"label": 0,
+"sha256": "b7bde2f3372d15932aa9c5c847c577ce3c41e4bbcdea32844d16065a47124705"
+},
+{
+"split": "train",
+"filename": "IM-0647-0001.jpeg",
+"label": 0,
+"sha256": "b2b79f11518d2eb35b1f1c25d3e7a0bc13e9f9efd5302417b2b895bc28d0d3c5"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1096-0001.jpeg",
+"label": 0,
+"sha256": "2a0e84140a5ee346ca53f20bf33931485a774ad35f0d86e1d92403a612e16d57"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0649-0001.jpeg",
+"label": 0,
+"sha256": "7e03c65b6e6a91fec6699bb02a2c155774ce353f21adf4ec1e720ae8a0dbcfef"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0812-0001.jpeg",
+"label": 0,
+"sha256": "073385b0d78f1f6099553991165fcea5e9594d6a9fc00b07699167c1b8b005ac"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0592-0001.jpeg",
+"label": 0,
+"sha256": "6bfcb5bd9cb291c2113613f6db5e286840df7d241c9e18a261c96e314cd21583"
+},
+{
+"split": "train",
+"filename": "IM-0730-0001.jpeg",
+"label": 0,
+"sha256": "09f17dbd7c20fe86146e167972a8277e387e6519a0be294e078a5220e6192488"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0578-0001.jpeg",
+"label": 0,
+"sha256": "b7aebfcb449003052c5681ef37f01786e5a3ea4765f1f1bd0f6e072e6090a931"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1134-0001.jpeg",
+"label": 0,
+"sha256": "8385855ea7610552a17d5c158919c328411b3911ff2554f276ee03e6a17edac4"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0941-0001.jpeg",
+"label": 0,
+"sha256": "0f31a699a86cd78df279d30549d5fb7a8c580915b9853047bbdaacb8e6b02f44"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0876-0001.jpeg",
+"label": 0,
+"sha256": "1375e253fa378b35cf91359cf9ead83a34b684b01381c29c93e35a6ca36ceeb1"
+},
+{
+"split": "train",
+"filename": "IM-0511-0001-0002.jpeg",
+"label": 0,
+"sha256": "7e5668515be51e8abb9c30a1d76e34a0a397d0d3ed550534e7161a354002725a"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1261-0001.jpeg",
+"label": 0,
+"sha256": "544432efb994c2d9a0f299fb4e51a4e6b667a8a71d88888603b4631e6289f9d8"
+},
+{
+"split": "train",
+"filename": "IM-0447-0001.jpeg",
+"label": 0,
+"sha256": "f3e7ed222ac8e3549c28c56abb23e0d2545e4359c8c64925d2a1083143b6daa0"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1296-0001.jpeg",
+"label": 0,
+"sha256": "a7978ab769ea118c3a8939ae614587b42389e2bc787229c24fcb52faa641ce69"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0635-0001.jpeg",
+"label": 0,
+"sha256": "d7e7a15acd935c06610069786a710065a2eb6141d0fe864175c82ed325473340"
+},
+{
+"split": "train",
+"filename": "IM-0545-0001.jpeg",
+"label": 0,
+"sha256": "1700b7437a2b1a29fd98bd2a719dc2d3322e7cb4ba6501f63ee1a3e54796dcf2"
+},
+{
+"split": "train",
+"filename": "IM-0622-0001-0001.jpeg",
+"label": 0,
+"sha256": "0405e796256e6a04024e12bf825e03a5e22e982aa4378a8d76a7b3b0282d0fc4"
+},
+{
+"split": "train",
+"filename": "IM-0608-0001-0001.jpeg",
+"label": 0,
+"sha256": "75f434866ef89ab9f897102ff599c7d564641e3da9f9d42d37fe392a2a24c78b"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1307-0001.jpeg",
+"label": 0,
+"sha256": "68dfcd16102766b82dadada3e5507c64adb9cb18e54aa26b45e5515c597c1f9d"
+},
+{
+"split": "train",
+"filename": "IM-0538-0001.jpeg",
+"label": 0,
+"sha256": "90e2e9fd769d01e6a236a84414b33c7d1897a9938496f64697ba9091aa8a8f2c"
+},
+{
+"split": "train",
+"filename": "IM-0679-0001.jpeg",
+"label": 0,
+"sha256": "e9eea0882f2d758573164595b8d2eb5c7a19d5814e0d3cc57ce2baf95577928e"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0918-0001.jpeg",
+"label": 0,
+"sha256": "4e0b5c26b1eb9481646bc0a18c632bc5a1fb21c6417a1b0311dc4a80d8ee8fc3"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0862-0001.jpeg",
+"label": 0,
+"sha256": "58106499442ea66a48801062ae73a895ab88095f83f9be42364940f4b6959f46"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0825-0001.jpeg",
+"label": 0,
+"sha256": "98f989d82fb22c4da0c95e746a50ae396fc4b46cab81546f93daa1ce2e3afab5"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0939-0001.jpeg",
+"label": 0,
+"sha256": "d51c884aa69ac4108d8a7ea2798e3570cdbf6b6eec41cde1bfc95ae18972f728"
+},
+{
+"split": "train",
+"filename": "IM-0539-0001.jpeg",
+"label": 0,
+"sha256": "6524b2162fbe8953fc95c88c992a46d5fd46ccfc08854a5752e694521d4907b3"
+},
+{
+"split": "train",
+"filename": "IM-0313-0001.jpeg",
+"label": 0,
+"sha256": "8fe905e7f06a8e69100925aa65832a51c544bf263f55206ca5d2417e4250e244"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0460-0001.jpeg",
+"label": 0,
+"sha256": "a5f69377799db50deec07cbd8e651bce75e87cf53000f3f0daa1941956106fac"
+},
+{
+"split": "train",
+"filename": "IM-0530-0001.jpeg",
+"label": 0,
+"sha256": "bca16194656cbc279b98ea03a8112c823d4bfa53c6135878ee266a099b68c062"
+},
+{
+"split": "train",
+"filename": "IM-0351-0001.jpeg",
+"label": 0,
+"sha256": "d901845a7e5141c024273f1a11d6fb38c0bbaa1a627418c468f32c12f4f3e015"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1197-0001.jpeg",
+"label": 0,
+"sha256": "643fb01ba77eca00208b0fa1c2e72632062fa3805c3e5425ef479ccbe3bbb2ff"
+},
+{
+"split": "train",
+"filename": "IM-0631-0001.jpeg",
+"label": 0,
+"sha256": "a1bbf2a518216afb6d17b7d6d5359ed6aa395c9184da578d022b0fc79c155253"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0516-0001.jpeg",
+"label": 0,
+"sha256": "13cab632542b94201ab8858f6a87267dd54cbb723178dc8afbf6d6f4e890665c"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0774-0001.jpeg",
+"label": 0,
+"sha256": "1c75c3e09d29240faf464e9d5a540af916619c83a971e30319df71d4356c98c0"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0403-0001.jpeg",
+"label": 0,
+"sha256": "7dd57ae04cc345e05ea0fe634f1e229b208a818d531a53c19498698d9defefc8"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1322-0001.jpeg",
+"label": 0,
+"sha256": "f852a8751294f0724a1a26aa7b6ac2ee28f837a04d2f510cd59f6fa5a7e37824"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1329-0001.jpeg",
+"label": 0,
+"sha256": "a1fff4f31e9829d3030287f70aeb2449a30c838ce47b3a3b45aef67412178141"
+},
+{
+"split": "train",
+"filename": "IM-0555-0001-0001.jpeg",
+"label": 0,
+"sha256": "e33c2160249fbdb672bb74d2951a5143125fc71eb4f4cf361596cf9bbdbf5d19"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1168-0001.jpeg",
+"label": 0,
+"sha256": "b81aebc6a564a90ecd3dbe93d60b30dcd3a8b59b888fc2b0c4ca7b6a5743c53e"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0955-0001.jpeg",
+"label": 0,
+"sha256": "2c525ad50cff012200589b49ec2c820655d06d9b1d8a7069a974d8baf3612375"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0416-0001-0002.jpeg",
+"label": 0,
+"sha256": "53dbe0ba422317bef744430bcc09d659b56734e63a061da675c999013d3c09e3"
+},
+{
+"split": "train",
+"filename": "IM-0553-0001-0002.jpeg",
+"label": 0,
+"sha256": "0b8b16b8dc06796581bf26b9edfbf9e7edee36c7ab4f0999c399ceac1487629e"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0971-0001-0001.jpeg",
+"label": 0,
+"sha256": "8a6e96050e72b790c6414df5e336fb6a84f44644635b77bcf29936dfe9b7e770"
+},
+{
+"split": "train",
+"filename": "IM-0656-0001-0002.jpeg",
+"label": 0,
+"sha256": "bcfa785a51519f248f236aeac3791f9e083b8f3342a196abc3449d9ecb9ba068"
+},
+{
+"split": "train",
+"filename": "IM-0288-0001.jpeg",
+"label": 0,
+"sha256": "a6002c3772e91d19c89139706ca8044fdd073f22de568e6e828fd04c0e330bb8"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0517-0001.jpeg",
+"label": 0,
+"sha256": "3ae074e83e181b18a4c4cc3fa8e0a128f90104378791c181365d01e81b6f67a6"
+},
+{
+"split": "train",
+"filename": "IM-0119-0001.jpeg",
+"label": 0,
+"sha256": "46c9ea6d3c6ef09eac134e3cb3294caaa63aa2b8c5327814ebfa3f2e81d24af0"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-1089-0001.jpeg",
+"label": 0,
+"sha256": "c7c787bdd8c9cf921656a89e4a65483abef5ca9dae4bbf31974be8e056ea1005"
+},
+{
+"split": "train",
+"filename": "IM-0613-0001.jpeg",
+"label": 0,
+"sha256": "afa87d33c18b7275573f937dc89432ed7c3ce4ab0e956c543a3ec468f8a19245"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0983-0001.jpeg",
+"label": 0,
+"sha256": "56d9cff3aea8509a8206fcf04549ce853cd9ddee183ecd5eaedd5c0c6de1119c"
+},
+{
+"split": "train",
+"filename": "NORMAL2-IM-0890-0001.jpeg",
+"label": 0,
+"sha256": "0128b4575da026fabba3ee8e2cbc7d48eb06cf4f21f37a088eb764bcb6cfa62f"
+},
+{
+"split": "train",
+"filename": "IM-0524-0001.jpeg",
+"label": 0,
+"sha256": "994817626aa1f932519c64c11615c8b44c36cd494e314a7955e87310fe244ac5"
+},
+{
+"split": "train",
+"filename": "IM-0210-0001.jpeg",
+"label": 0,
+"sha256": "b808779f85624a001d5358183eadeae29ee570e6a28d44fce196257c06780c06"
+},
+{
+"split": "train",
+"filename": "IM-0716-0001.jpeg",
+"label": 0,
+"sha256": "cdc5742052c82c58e8e53e45f31d2f6a95b1d5a3314f3f5d076fb3cc3e917a47"
+},
+{
+"split": "train",
+"filename": "IM-0404-0001.jpeg",
+"label": 0,
+"sha256": "7793e3b98979d674ba81eae4d7dca54d1578e74e5470dbbb4e6a7382cb28dfa9"
+},
+{
+"split": "train",
+"filename": "person1231_virus_2088.jpeg",
+"label": 1,
+"sha256": "3d6d05ff6dd760ed7b5b9a3efa4e09ba30274c5e1674fc8c1231174e1fcf6800"
+},
+{
+"split": "train",
+"filename": "person473_bacteria_2018.jpeg",
+"label": 1,
+"sha256": "3540e0f6f89ea1e9b10df9a6f484e28cea6119ad1db65c63e27994ed0ec729fb"
+},
+{
+"split": "train",
+"filename": "person1488_virus_2592.jpeg",
+"label": 1,
+"sha256": "e55f22d77629a281688220c0cb0c44805bb0b52fd425a3aa8a681ad8946df727"
+},
+{
+"split": "train",
+"filename": "person568_bacteria_2359.jpeg",
+"label": 1,
+"sha256": "e3c32043819e860356cb7b4aae6b194635123f6f6a7dd354c1df006ce791fb0b"
+},
+{
+"split": "train",
+"filename": "person1087_bacteria_3027.jpeg",
+"label": 1,
+"sha256": "66e6349d41744c60ff996150d82987df2e91ddf23c74c454e95b929eb849e588"
+},
+{
+"split": "train",
+"filename": "person453_virus_936.jpeg",
+"label": 1,
+"sha256": "50adac1f69a8d8461615c2ed6be0ab98bc70f8605b1b85d0dc9113ec2518a4a1"
+},
+{
+"split": "train",
+"filename": "person1186_virus_2022.jpeg",
+"label": 1,
+"sha256": "58c1cea12b7ca596203c2e4503a73b00f74b0ea52d72b1db83dd20c524a46738"
+},
+{
+"split": "train",
+"filename": "person106_virus_194.jpeg",
+"label": 1,
+"sha256": "73bf9a457ec4bd8f5e855cd522d7258a5e0e952848366373e04973ba0f282f3b"
+},
+{
+"split": "train",
+"filename": "person918_virus_1575.jpeg",
+"label": 1,
+"sha256": "980203dbd4290b61d56f4127ff6cd8101107f360fd06a1ad5257eaa373689490"
+},
+{
+"split": "train",
+"filename": "person1349_bacteria_3438.jpeg",
+"label": 1,
+"sha256": "6f342fb35975338c11fdf01c1ee04f1da09b190595c43d54e4feec9aea875957"
+},
+{
+"split": "train",
+"filename": "person101_virus_188.jpeg",
+"label": 1,
+"sha256": "b6d03c9f33297eb549f6a1ecc8c29854bc5e851425e0b7d0915a8a24858228bc"
+},
+{
+"split": "train",
+"filename": "person605_bacteria_2464.jpeg",
+"label": 1,
+"sha256": "15e78ba679bad5f0be992fdb6d4b3182fc62e8719d4e85c3086885be19fac30d"
+},
+{
+"split": "train",
+"filename": "person1507_bacteria_3945.jpeg",
+"label": 1,
+"sha256": "daa80d2dc71c07072ac24347bffb97aa96a0779c4a594d7454edc28258cad00c"
+},
+{
+"split": "train",
+"filename": "person797_virus_1429.jpeg",
+"label": 1,
+"sha256": "37485bebc7a1610a6e9fa6f5aa7e64ba07352bdd0b410b94cd3c2d813520360e"
+},
+{
+"split": "train",
+"filename": "person460_bacteria_1958.jpeg",
+"label": 1,
+"sha256": "a70320a2c9996e0dc18ba38a2b59e0d0e2e022ce6004a9cd48c2c6a9ee6813e8"
+},
+{
+"split": "train",
+"filename": "person937_bacteria_2862.jpeg",
+"label": 1,
+"sha256": "86492f65dcea494c0b0188ae1c165230f57411100d5a3decdc25f8a933b92f16"
+},
+{
+"split": "train",
+"filename": "person957_bacteria_2882.jpeg",
+"label": 1,
+"sha256": "13fd90f14fd280c7353eee00c6b72c3e0621df2ccf05a17f1decfde7f3c9bff2"
+},
+{
+"split": "train",
+"filename": "person1512_bacteria_3958.jpeg",
+"label": 1,
+"sha256": "4a3488f2fc2b36374a33f4298ee3efb5ca1089530b6bf1f249dfd28389c50873"
+},
+{
+"split": "train",
+"filename": "person632_bacteria_2521.jpeg",
+"label": 1,
+"sha256": "4b82301612600b7410e6e1ea4cd276d8bc9f7f664763a668801a20808d8ac400"
+},
+{
+"split": "train",
+"filename": "person966_bacteria_2891.jpeg",
+"label": 1,
+"sha256": "d2e178d981bf9d4594b640b7dcf027ffc643eea34eb39e3b196b3116a48e7064"
+},
+{
+"split": "train",
+"filename": "person890_bacteria_2814.jpeg",
+"label": 1,
+"sha256": "3322b46813fec1ec366d02ef010598b9889dc315cd67dbb603faf403546f129e"
+},
+{
+"split": "train",
+"filename": "person898_bacteria_2823.jpeg",
+"label": 1,
+"sha256": "bab5b14925ddaef4c6a2a031a2f8ca998135bc4aca27369141ed4d84ab0a9f1a"
+},
+{
+"split": "train",
+"filename": "person1502_bacteria_3924.jpeg",
+"label": 1,
+"sha256": "14fa9ce1202ebe9415edfd507625f8aff706034bcbfcfd440b9026dad1e2ed91"
+},
+{
+"split": "train",
+"filename": "person688_virus_1282.jpeg",
+"label": 1,
+"sha256": "f4714afae1b673b75ef83bef2ca941bd65b5d6c5c6820aaab15797a693751fbf"
+},
+{
+"split": "train",
+"filename": "person434_bacteria_1877.jpeg",
+"label": 1,
+"sha256": "c86751e57dc7db655437ea1be131ab63dd1feac259f8aa72f36cdd5de06d4cd5"
+},
+{
+"split": "train",
+"filename": "person1426_bacteria_3668.jpeg",
+"label": 1,
+"sha256": "34857d2d026e13157afed84f0ee708465de549d9fed7e9b7311bc7442d551d7a"
+},
+{
+"split": "train",
+"filename": "person1594_virus_2768.jpeg",
+"label": 1,
+"sha256": "5233b1676142f90159ad6eb82f65c880370ea810f237aebe6cd93cb52c14efba"
+},
+{
+"split": "train",
+"filename": "person1235_virus_2095.jpeg",
+"label": 1,
+"sha256": "581f84a6944de864b40db76bf10e3110ddd6e88aa71ea8d6455402189f5690a5"
+},
+{
+"split": "train",
+"filename": "person780_virus_1411.jpeg",
+"label": 1,
+"sha256": "9b4f4bcc86768b11e67660b1a69564285bed30a6e3bc9a67f3a327abf9c39e04"
+},
+{
+"split": "train",
+"filename": "person1198_bacteria_3148.jpeg",
+"label": 1,
+"sha256": "84850c567458b60c5b85a7edcf1892406fa4a14f158f836bc6c4c728dce9c856"
+},
+{
+"split": "train",
+"filename": "person279_bacteria_1315.jpeg",
+"label": 1,
+"sha256": "d140d93b826f62b5915b77b7bc9c6fb64cf1cb6353bca1116748c72ac4b4891a"
+},
+{
+"split": "train",
+"filename": "person346_bacteria_1590.jpeg",
+"label": 1,
+"sha256": "c3b27537eba660dcb0d3999bce075e8228ff2232c381ccc1df7f6e055e290d82"
+},
+{
+"split": "train",
+"filename": "person309_virus_632.jpeg",
+"label": 1,
+"sha256": "fc2b96656cdfcf497a19d11a5b0e1ef626361748ddc976d65da9dd7726d5720c"
+},
+{
+"split": "train",
+"filename": "person625_bacteria_2500.jpeg",
+"label": 1,
+"sha256": "7c17f4c8ff41f223379000b1b641f56223726864701a7b073c7cabeeb7e1e492"
+},
+{
+"split": "train",
+"filename": "person1687_bacteria_4468.jpeg",
+"label": 1,
+"sha256": "6a74854d9c868a1efc14aa3a9704eac58ae4f4f26d037b6a200cdd8f0a9c3fa6"
+},
+{
+"split": "train",
+"filename": "person1087_virus_1799.jpeg",
+"label": 1,
+"sha256": "22046ae8a7cd18ed01317a688f715ec98e122447b646ca67501d1b0bfb8e971f"
+},
+{
+"split": "train",
+"filename": "person538_bacteria_2268.jpeg",
+"label": 1,
+"sha256": "b3f4d15911f74af9d4a7020a7daf0d822ca27392618065da87aa8498b6f2029d"
+},
+{
+"split": "train",
+"filename": "person1009_virus_1694.jpeg",
+"label": 1,
+"sha256": "24c66ec4d057fea066ca20ccca444733fa27687409c84f8eefd61d70f1936da2"
+},
+{
+"split": "train",
+"filename": "person1582_bacteria_4137.jpeg",
+"label": 1,
+"sha256": "6e0987a0f1aa92c839e1916123720b1db3e03a78e3d1b70f48aca72c10cb5b3f"
+},
+{
+"split": "train",
+"filename": "person296_bacteria_1397.jpeg",
+"label": 1,
+"sha256": "d33f1dccc48d784539fea51fcaa66aa060ff0dffbb0e85b3023751d394e75bf7"
+},
+{
+"split": "train",
+"filename": "person1138_virus_1879.jpeg",
+"label": 1,
+"sha256": "c33caf5ba10e8433f1b62799105160620710e2c9a06c10782cd30cdbdaf7ea69"
+},
+{
+"split": "train",
+"filename": "person1306_bacteria_3275.jpeg",
+"label": 1,
+"sha256": "37083d9ad2c7c05f1d0f67a32e3a3535ec5ee5e56d66c6cfb07ac0b0ca1afa2c"
+},
+{
+"split": "train",
+"filename": "person623_bacteria_2495.jpeg",
+"label": 1,
+"sha256": "0532d3c3e365089b98127ecb6bc1febdf04705c47430842b659393f5ac4f15f8"
+},
+{
+"split": "train",
+"filename": "person1684_bacteria_4462.jpeg",
+"label": 1,
+"sha256": "77346b1f7d0d44e2d0a703d4e8fa7c7d58b713405f9f663170f7bc95c6998f07"
+},
+{
+"split": "train",
+"filename": "person1502_virus_2612.jpeg",
+"label": 1,
+"sha256": "e1eda174649a52072a9e5f4e66af2a975221b268c82c9382b0bf35c6340ee941"
+},
+{
+"split": "train",
+"filename": "person1082_virus_1794.jpeg",
+"label": 1,
+"sha256": "96871236a8b1afc18befd242488e649970e29f8662e9b6f8a5239b5d4f778b78"
+},
+{
+"split": "train",
+"filename": "person1320_bacteria_3348.jpeg",
+"label": 1,
+"sha256": "9f4d638b56ef312c407f02739b39abcde3cb2fd0dd84df1b7b3ba44743c96000"
+},
+{
+"split": "train",
+"filename": "person1343_bacteria_3415.jpeg",
+"label": 1,
+"sha256": "4a0522048535879c1fdb5d736708ebc13e473ac52b69a0c014cfe0db8e13d728"
+},
+{
+"split": "train",
+"filename": "person1213_virus_2058.jpeg",
+"label": 1,
+"sha256": "8be776d5c963038e28e7d9117a06409ab7bfae3be02547901725ad93fe2edb03"
+},
+{
+"split": "train",
+"filename": "person90_virus_170.jpeg",
+"label": 1,
+"sha256": "88e7e6ec04763ca2239c8eb3b2f45b10fdb915d19b61da10bfa2be0abe904cf5"
+},
+{
+"split": "train",
+"filename": "person295_bacteria_1390.jpeg",
+"label": 1,
+"sha256": "f62078debc085c01de3cf2e5df44f02e64285a1de5a95a4ed920729a1b2ce65a"
+},
+{
+"split": "train",
+"filename": "person949_bacteria_2874.jpeg",
+"label": 1,
+"sha256": "d75e0d6c2db979518401a031c8af82b42a1833b8cf95061d963d6a05bc579a99"
+},
+{
+"split": "train",
+"filename": "person1243_virus_2110.jpeg",
+"label": 1,
+"sha256": "da9441f2f6682b6fc155fcb1b04d4cb753f6dc3af4cdb0bb1bb926a6213a53c7"
+},
+{
+"split": "train",
+"filename": "person110_virus_207.jpeg",
+"label": 1,
+"sha256": "e9d9141a7802a19c5c25dc849d03d171569e581d7401d460235bc643b1b9c274"
+},
+{
+"split": "train",
+"filename": "person1582_bacteria_4142.jpeg",
+"label": 1,
+"sha256": "642cd7d30689ffafcdd31bc5c613ba40e15e0eae387934e1f2f33ca85dd0047d"
+},
+{
+"split": "train",
+"filename": "person500_bacteria_2111.jpeg",
+"label": 1,
+"sha256": "42f728c38b2f5965767d26f110e2351104e0f4e25dd7af7fb07fc083cc128639"
+},
+{
+"split": "train",
+"filename": "person1760_bacteria_4602.jpeg",
+"label": 1,
+"sha256": "e4c01977fe37b0d941e1fb3592d8521bcf35c64e9f99779b0cfd854eb0e8677d"
+},
+{
+"split": "train",
+"filename": "person1453_bacteria_3771.jpeg",
+"label": 1,
+"sha256": "f0d1eb7d5ed5d84160da95cf368ab3a5fe6fca8803676d20b896aee35b55a57b"
+},
+{
+"split": "train",
+"filename": "person569_bacteria_2363.jpeg",
+"label": 1,
+"sha256": "aef1915c0e767868b21dca2a357cc9e450368f6f39fef74d6f566e2340b9a206"
+},
+{
+"split": "train",
+"filename": "person97_virus_181.jpeg",
+"label": 1,
+"sha256": "290fe6ffe98e97de01fb8648015cd3d0fd215114e1b99765502b70ca07c895b8"
+},
+{
+"split": "train",
+"filename": "person849_bacteria_2770.jpeg",
+"label": 1,
+"sha256": "d796b5302d6457ee38fd65a751909eb08a34b425ce944122fd0b3a994a67b3ba"
+},
+{
+"split": "train",
+"filename": "person1339_bacteria_3402.jpeg",
+"label": 1,
+"sha256": "b955666bfc1848a1ca44795d0f4bbebf38bca50180ccad7d1de7dd373adacf2e"
+},
+{
+"split": "train",
+"filename": "person1099_virus_1819.jpeg",
+"label": 1,
+"sha256": "18499abf5c03067165e02de56170914d3d8ee4581a85848eff0dfb20317de67c"
+},
+{
+"split": "train",
+"filename": "person753_bacteria_2656.jpeg",
+"label": 1,
+"sha256": "9b605985571e6bbbdd4e1ed85a21ce450d51584519a581a8da839c6e8acac15e"
+},
+{
+"split": "train",
+"filename": "person267_bacteria_1250.jpeg",
+"label": 1,
+"sha256": "23b5ac02f480e322e4f7baf791f847b9f0bbd5822fdeacfd88160f428fa9e35f"
+},
+{
+"split": "train",
+"filename": "person1088_virus_1800.jpeg",
+"label": 1,
+"sha256": "cc6d262b2a798b36a854924276398eac0bf725624191d254d4e2ef995b890fb8"
+},
+{
+"split": "train",
+"filename": "person417_bacteria_1842.jpeg",
+"label": 1,
+"sha256": "a5077bd50694cb3716e7b83fa483b4c6191394a30b723f132967174a2907cc7b"
+},
+{
+"split": "train",
+"filename": "person438_bacteria_1893.jpeg",
+"label": 1,
+"sha256": "db028384ec523a220ea3a7d4a2fd71c228efdb463a037bb2ee9b5b0f67d2ad2c"
+},
+{
+"split": "train",
+"filename": "person1147_virus_1917.jpeg",
+"label": 1,
+"sha256": "9eb01ff683fecdc928ea68981fc134822314daa0fc1472408f259626a846265a"
+},
+{
+"split": "train",
+"filename": "person408_virus_815.jpeg",
+"label": 1,
+"sha256": "5b33427b662562af34ce9bf07e1d192874efbcb4857109e49ab38bace38af339"
+},
+{
+"split": "train",
+"filename": "person1048_bacteria_2982.jpeg",
+"label": 1,
+"sha256": "945c1064a09f3ec2b73aad76d8099e5796aa30805c312d32b4a6db7e1d340914"
+},
+{
+"split": "train",
+"filename": "person346_virus_708.jpeg",
+"label": 1,
+"sha256": "e3896534be82fe4ea3a68b7cda1b02f0575d9c27a2157942a12361ee9814bf4a"
+},
+{
+"split": "train",
+"filename": "person436_bacteria_1883.jpeg",
+"label": 1,
+"sha256": "dc44efc387289ad18c4ee8a61144a9b88eb600f5dd14b12e3bae9cd0f4b7f16a"
+},
+{
+"split": "train",
+"filename": "person1023_virus_1714.jpeg",
+"label": 1,
+"sha256": "eef2a4edfb25f372e8edb48dc298e6e666d56ade7510005d8ba9edf7ba4018d0"
+},
+{
+"split": "train",
+"filename": "person278_virus_575.jpeg",
+"label": 1,
+"sha256": "e67ed935436c22ff99f8b427b902485574f66883cea45eccf37c7fc4fdb1bc5c"
+},
+{
+"split": "train",
+"filename": "person1420_virus_2431.jpeg",
+"label": 1,
+"sha256": "195f854bf31261d9832fc1ae2427474a4127d4cb1a5058319066937e94b8d9b6"
+},
+{
+"split": "train",
+"filename": "person1338_bacteria_3395.jpeg",
+"label": 1,
+"sha256": "72e5ac0f1ec8247bd15f575cf56a388e9638eb023339151b3fc3f4191ea3dc95"
+},
+{
+"split": "train",
+"filename": "person128_virus_261.jpeg",
+"label": 1,
+"sha256": "4acda6ddd731ff98cdcded67ea63ffc228c5d272803aea9f57dda01df33f66f4"
+},
+{
+"split": "train",
+"filename": "person1449_bacteria_3743.jpeg",
+"label": 1,
+"sha256": "cd412fdd218e922714232c23882bbf5cdfc67e7677fdc5459ee75594dbecd756"
+},
+{
+"split": "train",
+"filename": "person877_bacteria_2800.jpeg",
+"label": 1,
+"sha256": "a2a31d7391fc4804f3291b5c40483b2ebb98b11dc3445851fbc513e8031d5e0f"
+},
+{
+"split": "train",
+"filename": "person43_bacteria_213.jpeg",
+"label": 1,
+"sha256": "7256cc15b74db4e3d89edb86d639eafefb4366a270bf64ba8a18554b50e612a2"
+},
+{
+"split": "train",
+"filename": "person59_bacteria_284.jpeg",
+"label": 1,
+"sha256": "fef3a2016447cfe95d6d0bd760ce20378f07714bea8458839f3680e676186034"
+},
+{
+"split": "train",
+"filename": "person1024_virus_1716.jpeg",
+"label": 1,
+"sha256": "57dac2bf86ede0e126547a6f9e3eefffde5b4563183fb4b23fd03ea40f592fdf"
+},
+{
+"split": "train",
+"filename": "person110_virus_205.jpeg",
+"label": 1,
+"sha256": "014c1f20ac7d6464cfa4b1a6135f3e56bd52ec3dc63537789d055e2a4559c9d3"
+},
+{
+"split": "train",
+"filename": "person425_bacteria_1860.jpeg",
+"label": 1,
+"sha256": "6e79a9cea552c1e33bc0787eb099d8ac61e6bf396a1d88088ad3046378823797"
+},
+{
+"split": "train",
+"filename": "person67_bacteria_328.jpeg",
+"label": 1,
+"sha256": "2089ee89faf0dee73091d4aebc992fb54cfe7ef16335861fd0162e67223d64ff"
+},
+{
+"split": "train",
+"filename": "person976_bacteria_2901.jpeg",
+"label": 1,
+"sha256": "0a8942e03dfec3d486d3000b7d563ed03623d7284e0217f0cdbbd04431d2eb07"
+},
+{
+"split": "train",
+"filename": "person487_bacteria_2060.jpeg",
+"label": 1,
+"sha256": "515230e2d68288bee71706c2d0145e5b1d221a24ced1941835e5ca5041555527"
+},
+{
+"split": "train",
+"filename": "person466_bacteria_1983.jpeg",
+"label": 1,
+"sha256": "3673eaa80416c88a27b0719750d2e67fff45ae46c3050bbfe91e6f8fefe3a9cb"
+},
+{
+"split": "train",
+"filename": "person1413_bacteria_3617.jpeg",
+"label": 1,
+"sha256": "d62e5f5f33d11835a77d2002d6e00622557b0e92f932417dbb0004a016a79618"
+},
+{
+"split": "train",
+"filename": "person1454_bacteria_3774.jpeg",
+"label": 1,
+"sha256": "e435aafc96ccbef70e238acb21d04c71020f0d567b73834d8d7b91eedb419081"
+},
+{
+"split": "train",
+"filename": "person5_bacteria_19.jpeg",
+"label": 1,
+"sha256": "1106a9be12ded0aacf262ef900654b0b58e257cf9894f01a149c44f909611456"
+},
+{
+"split": "train",
+"filename": "person1561_bacteria_4077.jpeg",
+"label": 1,
+"sha256": "bc257457519c799abeb92f88ed4b96263939605463c674a881fcc561d54cb81c"
+},
+{
+"split": "train",
+"filename": "person1141_virus_1886.jpeg",
+"label": 1,
+"sha256": "2d32196767456ec126256de2bedb125f25ae1514e890d69f7138f4ef6b544080"
+},
+{
+"split": "train",
+"filename": "person255_bacteria_1182.jpeg",
+"label": 1,
+"sha256": "be2c3d1e426e8afe8596714e022bc035777b4eb7e6409a14ee827708c40bca91"
+},
+{
+"split": "train",
+"filename": "person23_bacteria_81.jpeg",
+"label": 1,
+"sha256": "6f66fdccd3cd1745dfdd30c01c88ee53cafe9282fc668fd3fb8420d4b626d8f1"
+},
+{
+"split": "train",
+"filename": "person842_bacteria_2762.jpeg",
+"label": 1,
+"sha256": "f499e17defebc76b1ea749c8053e6c28dcd1637e40668c66900db3c979fed487"
+},
+{
+"split": "train",
+"filename": "person1331_virus_2299.jpeg",
+"label": 1,
+"sha256": "df8b43d2375e977f916d237097204b0fb77240f20c22a13da294224efb33ffec"
+},
+{
+"split": "train",
+"filename": "person1649_bacteria_4378.jpeg",
+"label": 1,
+"sha256": "e060bc43da94f04a18f555d3ab37a82cf956692329ec5854118c24a0c679f88f"
+},
+{
+"split": "train",
+"filename": "person849_virus_1494.jpeg",
+"label": 1,
+"sha256": "0596688a399d2dd844ad024187a051b3bb355c6935086029f0c51e98e8cebc89"
+},
+{
+"split": "train",
+"filename": "person1180_virus_2009.jpeg",
+"label": 1,
+"sha256": "1a6a466d7fc5b412fff86265d31deec9279764b8fd7fcfecaa9e7f48d1cdffbb"
+},
+{
+"split": "train",
+"filename": "person1446_bacteria_3737.jpeg",
+"label": 1,
+"sha256": "330cda26e27252f7303879c4428fc5aeee2eaae7d37c34c809d2356d5ce88bd6"
+},
+{
+"split": "train",
+"filename": "person278_virus_574.jpeg",
+"label": 1,
+"sha256": "7b090bf22473df974f81759fde1746cec22e0f6be2facacaf367ad78d7503e64"
+},
+{
+"split": "train",
+"filename": "person543_bacteria_2280.jpeg",
+"label": 1,
+"sha256": "e62e5056dd2f6de97112fb696710b9c0c10999e26bafb5518d255363d8c49c8b"
+},
+{
+"split": "train",
+"filename": "person644_bacteria_2536.jpeg",
+"label": 1,
+"sha256": "80a596b47d5e1fe6acc402b29a26e9da424c6108f6b5189b880dedfabe3dce3b"
+},
+{
+"split": "train",
+"filename": "person486_bacteria_2053.jpeg",
+"label": 1,
+"sha256": "43df68c3c7e617b82ee7bb7dbe4a02057441f8aeaa6c8adbcffc60f8132870ae"
+},
+{
+"split": "train",
+"filename": "person1309_virus_2254.jpeg",
+"label": 1,
+"sha256": "75633e55e860ff89baaf6c3418bda8bc5cf46cb774df5e3188e4c0f66805bc96"
+},
+{
+"split": "train",
+"filename": "person569_bacteria_2364.jpeg",
+"label": 1,
+"sha256": "e479e53650ba2b2c2660a04367a370b762d78312d7349f0470d453628620c425"
+},
+{
+"split": "train",
+"filename": "person569_bacteria_2362.jpeg",
+"label": 1,
+"sha256": "346488405ea4dabdc96a462d26b1dc41c54071c84ca80e9b3eecc3c7ee64fab4"
+},
+{
+"split": "train",
+"filename": "person1527_bacteria_3988.jpeg",
+"label": 1,
+"sha256": "d5db402ea520ebb6a089327ee5baf3e4ee729030a3efa5ac6cecfc8a58557c92"
+},
+{
+"split": "train",
+"filename": "person1127_virus_1854.jpeg",
+"label": 1,
+"sha256": "b32480421e333008252ee33183b68fd3d05f68c9b4ba72dd8cc7308b12a54094"
+},
+{
+"split": "train",
+"filename": "person26_bacteria_129.jpeg",
+"label": 1,
+"sha256": "92d1c1e3334b1dd8f1d5eea56681adeb38dc5b7c8dd17536fb0e47fc701c5ae1"
+},
+{
+"split": "train",
+"filename": "person1041_bacteria_2975.jpeg",
+"label": 1,
+"sha256": "7a780c8bd78657220a8573a6c3f2d20b3baafc05c0bad79314bc63f59054302e"
+},
+{
+"split": "train",
+"filename": "person641_bacteria_2533.jpeg",
+"label": 1,
+"sha256": "d5f934cd40ed584f32c424b1f2f3fb68028fa2ce8f78a1ccb3bfefa7a59f35f7"
+},
+{
+"split": "train",
+"filename": "person57_bacteria_271.jpeg",
+"label": 1,
+"sha256": "221dd351a89e03535c7784b3eec1533d0bee6693dde8626eb35cef01ad58bbee"
+},
+{
+"split": "train",
+"filename": "person598_virus_1151.jpeg",
+"label": 1,
+"sha256": "cc0d88290cac93ca3b38431c9727b4f978b994dacb971401fd795b8bce417650"
+},
+{
+"split": "train",
+"filename": "person463_bacteria_1971.jpeg",
+"label": 1,
+"sha256": "ccba90f31ae8eed17ba750ccb322644270a9b167c9bb08fd9e985051d90ebfa1"
+},
+{
+"split": "train",
+"filename": "person1535_bacteria_4015.jpeg",
+"label": 1,
+"sha256": "41bec0d2c9e7b2cbd9442211dca36858f5c6a9031ed9016c971b59e288df8bb5"
+},
+{
+"split": "train",
+"filename": "person1403_bacteria_3557.jpeg",
+"label": 1,
+"sha256": "706fcaf714556a59f40d9adfce72f12c2d2935ae4d7eb481354e8492593c9a15"
+},
+{
+"split": "train",
+"filename": "person373_bacteria_1707.jpeg",
+"label": 1,
+"sha256": "8c16dde43d77d615160aafbfee1cfd1a4b277ecd505293911d9105bf75de35a7"
+},
+{
+"split": "train",
+"filename": "person1399_bacteria_3549.jpeg",
+"label": 1,
+"sha256": "39722bca38993daff7bf079d3f7a036c7b1901050dac0a2dd535e5cddf95a949"
+},
+{
+"split": "train",
+"filename": "person255_bacteria_1160.jpeg",
+"label": 1,
+"sha256": "082c6e528d321dc991f92ddc8fd433c0264a3b5d75dd7044da4b64d6cbd7a578"
+},
+{
+"split": "train",
+"filename": "person1604_virus_2782.jpeg",
+"label": 1,
+"sha256": "cee5be6a502a23aa8b7b26893bdb75beb3104b2e9414799ddeac87b489910d53"
+},
+{
+"split": "train",
+"filename": "person1628_bacteria_4293.jpeg",
+"label": 1,
+"sha256": "e879f77ad0dcdedd89f743b2ce3ed54f4d5881cd59deee78d1f3ef7fc5fe9200"
+},
+{
+"split": "train",
+"filename": "person880_virus_1529.jpeg",
+"label": 1,
+"sha256": "7e8e2da262feb1fb19e75172ee01eab1c4754378f4c0f131a615a487543daa3a"
+},
+{
+"split": "train",
+"filename": "person1024_bacteria_2955.jpeg",
+"label": 1,
+"sha256": "63fce160a3d3c5b0f60bfb55fa42a6f9dbee99f097427d090cf768e3ffc0de87"
+},
+{
+"split": "train",
+"filename": "person943_bacteria_2868.jpeg",
+"label": 1,
+"sha256": "2c5658ec1f75b8773da04af82b747180d6678e238a2b0b8c8fc98f05d7be3407"
+},
+{
+"split": "train",
+"filename": "person1363_bacteria_3483.jpeg",
+"label": 1,
+"sha256": "e8e5c119b7bc9b83d1d5d68561efe520e0cb802ca573c6d39ff2c9c2dc48e828"
+},
+{
+"split": "train",
+"filename": "person56_bacteria_269.jpeg",
+"label": 1,
+"sha256": "80df56c878a5f6e442d4d623946ccd933989ff07486131165a0fab7dc40f6b8a"
+},
+{
+"split": "train",
+"filename": "person706_virus_1304.jpeg",
+"label": 1,
+"sha256": "7a63f4e636c47c15734c7d79a7184dd8675609aeef2cb4642f15ee6cd88d5e8f"
+},
+{
+"split": "train",
+"filename": "person291_bacteria_1376.jpeg",
+"label": 1,
+"sha256": "5f5777a1d79e87121c703543733fe9f2da6b498456d260513bd0454418a1cd32"
+},
+{
+"split": "train",
+"filename": "person870_virus_1516.jpeg",
+"label": 1,
+"sha256": "7a2fc6a0501e25f780e3252a0661c07b26929c892a63007774b1909ffef9f51b"
+},
+{
+"split": "train",
+"filename": "person420_bacteria_1848.jpeg",
+"label": 1,
+"sha256": "4c9b0198279b9d553ab3c34031528585e7016b692010deb811c9b0546ba9edea"
+},
+{
+"split": "train",
+"filename": "person281_bacteria_1323.jpeg",
+"label": 1,
+"sha256": "326dcc526876aaa6141eaf60a5c28254faa638d3be5692b6861775b280292fff"
+},
+{
+"split": "train",
+"filename": "person448_bacteria_1933.jpeg",
+"label": 1,
+"sha256": "c5896b690ca3f08370fdeb0c75bb765a7751260f38cd5aac2966874fd1ff0475"
+},
+{
+"split": "train",
+"filename": "person1395_bacteria_3544.jpeg",
+"label": 1,
+"sha256": "bcef587600490e072f397c91afc93cc24c3ed457336960d8f0446db3d24a0305"
+},
+{
+"split": "train",
+"filename": "person743_bacteria_2646.jpeg",
+"label": 1,
+"sha256": "8fb6a7ccdef804cd374da3256f3daed335fd20d8e541a1caf0b9b74cf5601eb2"
+},
+{
+"split": "train",
+"filename": "person393_bacteria_1789.jpeg",
+"label": 1,
+"sha256": "06d45d1f85df47b8e27f02db69a956e0a265197a140e5f7469ba08face211e77"
+},
+{
+"split": "train",
+"filename": "person32_bacteria_166.jpeg",
+"label": 1,
+"sha256": "025da303773acb3b4c859713f4ca73d0eedc242cc4212117d70edfa80f0224ff"
+},
+{
+"split": "train",
+"filename": "person387_bacteria_1770.jpeg",
+"label": 1,
+"sha256": "d47c060423a2538ab489e4f797079a8f73f154e3b6863ba3077e16161c97ceeb"
+},
+{
+"split": "train",
+"filename": "person382_bacteria_1739.jpeg",
+"label": 1,
+"sha256": "9b16639de579c734a09f1c604623c3f20086c8b55209ee0cc1e3914b3dfe66c9"
+},
+{
+"split": "train",
+"filename": "person486_virus_990.jpeg",
+"label": 1,
+"sha256": "fce611255160eb42ee573cf3cbf25e4e91b8ab25311260b02bc346c61b6fc8a8"
+},
+{
+"split": "train",
+"filename": "person623_virus_1197.jpeg",
+"label": 1,
+"sha256": "bee311f7f34181d896508098ee202d05a56cf92e3995ae60c268c4ec51590236"
+},
+{
+"split": "train",
+"filename": "person1383_bacteria_3521.jpeg",
+"label": 1,
+"sha256": "c06d03e7ab053083f7ae05dd4441650343ea6e76ae3d12096b20743cb73cc846"
+},
+{
+"split": "train",
+"filename": "person328_bacteria_1510.jpeg",
+"label": 1,
+"sha256": "5bde88c8dd909b2d3c32677a7bdc174076cb0d39919276348ff45a2725f2d7ef"
+},
+{
+"split": "train",
+"filename": "person942_virus_1611.jpeg",
+"label": 1,
+"sha256": "7d72f8e3d32ecc2e01e72f3775e2f134a5fa704843829e772d61d2272f7682a4"
+},
+{
+"split": "train",
+"filename": "person793_virus_1424.jpeg",
+"label": 1,
+"sha256": "0349565402092a40ef3496f5f5b5eddb1abcde69c50e0925efcc8aa772cdd544"
+},
+{
+"split": "train",
+"filename": "person1562_bacteria_4081.jpeg",
+"label": 1,
+"sha256": "dcd879ab886133eea0ecc311420bc3a812dd1112d11e7e4036dbcfc38977155e"
+},
+{
+"split": "train",
+"filename": "person1328_virus_2295.jpeg",
+"label": 1,
+"sha256": "a5dacedf796a6863248ffd745e62f40c1ea77cba531929a9e3bb13137fe037ec"
+},
+{
+"split": "train",
+"filename": "person373_bacteria_1708.jpeg",
+"label": 1,
+"sha256": "f72fe37827b5094cda808088fec41f5aabbfe022af6f8e46d79fcd8075725c9c"
+},
+{
+"split": "train",
+"filename": "person1582_bacteria_4136.jpeg",
+"label": 1,
+"sha256": "3c44421624b3a5d20e4ef3f41c2ba30ef032bf1a919b953cb0631a7d128da9b5"
+},
+{
+"split": "train",
+"filename": "person437_bacteria_1887.jpeg",
+"label": 1,
+"sha256": "7826132164a50d87c81fbd330f63b5a7ea6cde65362195c21b203a44c5f23014"
+},
+{
+"split": "train",
+"filename": "person1343_bacteria_3417.jpeg",
+"label": 1,
+"sha256": "0c537155ffb3b46b802a0992bf062680334828eee72ac5e9f35335b81b29b0ee"
+},
+{
+"split": "train",
+"filename": "person491_bacteria_2080.jpeg",
+"label": 1,
+"sha256": "4c26de0cdd546a08df5853236258a319b5f46a10fc1260afa88454309c697eb6"
+},
+{
+"split": "train",
+"filename": "person437_bacteria_1884.jpeg",
+"label": 1,
+"sha256": "05f9f40f53d5d6ab0ff86ebaa0e5ce50092b53469fb956c9f5fa77ea7cf10246"
+},
+{
+"split": "train",
+"filename": "person433_bacteria_1875.jpeg",
+"label": 1,
+"sha256": "100ba881a280867932924d3e67bc19c2505264ea0de8acdc4bc4036933f49ce3"
+},
+{
+"split": "train",
+"filename": "person349_virus_724.jpeg",
+"label": 1,
+"sha256": "1c67f3c271ada83883f92faa443f69d47986f226ec17607b0c8fa8b962bbed9c"
+},
+{
+"split": "train",
+"filename": "person336_bacteria_1550.jpeg",
+"label": 1,
+"sha256": "9232732c0720a5fec483b51d7177f72aa4149baa321c764abcba46d8230ca746"
+},
+{
+"split": "train",
+"filename": "person876_bacteria_2799.jpeg",
+"label": 1,
+"sha256": "9ee0d546aad2d7a5ecf0c94ea04ef79c1342c005c1b8690e99f30f59a6191ddd"
+},
+{
+"split": "train",
+"filename": "person1415_bacteria_3629.jpeg",
+"label": 1,
+"sha256": "5a8ef1a5ad28b1659356d284d43869b74724a96d1bd397f052e4f7c8e31cdfa9"
+},
+{
+"split": "train",
+"filename": "person1190_virus_2031.jpeg",
+"label": 1,
+"sha256": "13037d4fa438b86c7667c424d6b64c1e5bee37922a4f758e2e78ba02c57b1475"
+},
+{
+"split": "train",
+"filename": "person1482_bacteria_3874.jpeg",
+"label": 1,
+"sha256": "8f1340324c7a5c75dd6d73cbe87c587380431468d446b7fdc529586c7f288675"
+},
+{
+"split": "train",
+"filename": "person3_bacteria_13.jpeg",
+"label": 1,
+"sha256": "404efd7862431e05f577f38094428e5ece97b288ce6491b903b3bd331638524e"
+},
+{
+"split": "train",
+"filename": "person1599_bacteria_4200.jpeg",
+"label": 1,
+"sha256": "2ff7bc1aa3a6e1f2dcfac4e09c029f6abe8a47c8a48ad832105214cce6d8b0bd"
+},
+{
+"split": "train",
+"filename": "person1320_virus_2277.jpeg",
+"label": 1,
+"sha256": "53dfb2d58533af9c646f103852f9b6fae99ffddf716aadb9c273a74f0263bdc5"
+},
+{
+"split": "train",
+"filename": "person407_bacteria_1822.jpeg",
+"label": 1,
+"sha256": "989648375dd8288a27b1a37abfe97a08dfe266088ad59f0480104203fca52bcd"
+},
+{
+"split": "train",
+"filename": "person968_virus_1642.jpeg",
+"label": 1,
+"sha256": "d111a6b4e1479775c02a8dec99458b58db85225ae15dc8b8170c53c65f5d9660"
+},
+{
+"split": "train",
+"filename": "person509_virus_1025.jpeg",
+"label": 1,
+"sha256": "3f96a84511c6273cabea4bf2a12ee54aa5ef0dd6f11a3f58ccbcb5a35476d75a"
+},
+{
+"split": "train",
+"filename": "person1294_bacteria_3257.jpeg",
+"label": 1,
+"sha256": "7a90f2f3647598d010ba50b61051f228552fddd5c6a3d3f16ce8147d120516f1"
+},
+{
+"split": "train",
+"filename": "person1719_bacteria_4541.jpeg",
+"label": 1,
+"sha256": "dc523277f6782fd41defc92a4aeb076198ea01dbd4382450ae17f8d04aaaf210"
+},
+{
+"split": "train",
+"filename": "person939_bacteria_2864.jpeg",
+"label": 1,
+"sha256": "5900ad14eaf8c106cb5d341b25a63e9c224d6e81787380db11016310d2f26363"
+},
+{
+"split": "train",
+"filename": "person1008_bacteria_2939.jpeg",
+"label": 1,
+"sha256": "d583511dbd776bb57aeda24325ae119eaf7d57ca128c80b144b8753bef2f6e18"
+},
+{
+"split": "train",
+"filename": "person831_bacteria_2742.jpeg",
+"label": 1,
+"sha256": "9e5c952bc8fc544a1a48027d1621796bea5e85c852b475b86de869e10dca6b74"
+},
+{
+"split": "train",
+"filename": "person740_virus_1362.jpeg",
+"label": 1,
+"sha256": "1a88ab4dec2caaf8d7ae0eabc987834838dcd5dc26cfec71511139d55877cc35"
+},
+{
+"split": "train",
+"filename": "person48_bacteria_231.jpeg",
+"label": 1,
+"sha256": "6a93c5db5c41549330eb607eb5f4661694d300dbca7411687ba60d5f8215e9ca"
+},
+{
+"split": "train",
+"filename": "person846_virus_1491.jpeg",
+"label": 1,
+"sha256": "f34cd5e9aa67624eef743378abfa1c23b16f1f2f9bce65cccf7e691e12861237"
+},
+{
+"split": "train",
+"filename": "person867_bacteria_2789.jpeg",
+"label": 1,
+"sha256": "86a247b18d1c22e43276a056ce37f5795a38e1a9b1f3ad57b9feec6893a1d15b"
+},
+{
+"split": "train",
+"filename": "person689_bacteria_2585.jpeg",
+"label": 1,
+"sha256": "d917109e2e1f0dfb003ea6454537f4a60f21909d850923cae7010000a4d1b2b4"
+},
+{
+"split": "train",
+"filename": "person516_bacteria_2192.jpeg",
+"label": 1,
+"sha256": "b5f5056f331d2647166ae11fea3a766426ade4870d5e87263b6d0fd988463e3b"
+},
+{
+"split": "train",
+"filename": "person383_virus_767.jpeg",
+"label": 1,
+"sha256": "4e64f7a4fa87cbec8a8340eae1cc4010d241101c1e21d54775c14a74c572cac1"
+},
+{
+"split": "train",
+"filename": "person1130_bacteria_3072.jpeg",
+"label": 1,
+"sha256": "e85d6a4a24fd12d0c5d993c015b97defb069b728c6562505a51fb6e53a2256d0"
+},
+{
+"split": "train",
+"filename": "person942_bacteria_2867.jpeg",
+"label": 1,
+"sha256": "002f029f6ef5b7d37321120d1e6b90cf474ab5d7e9b26573f28821e456debce5"
+},
+{
+"split": "train",
+"filename": "person364_bacteria_1658.jpeg",
+"label": 1,
+"sha256": "cdaf24f16e0ad95a0ac61058040b933eb86c8e6412ee99ed276b2559dd4d04ef"
+},
+{
+"split": "train",
+"filename": "person660_virus_1244.jpeg",
+"label": 1,
+"sha256": "43a653970415e76bac46354b2e93fd98e9bdb762982a56049dc9955579af9c5d"
+},
+{
+"split": "train",
+"filename": "person1150_bacteria_3095.jpeg",
+"label": 1,
+"sha256": "23dd9ef7a78da2d6275f2762518e76af5b22a1fa0b7d360a180d1333055af8ef"
+},
+{
+"split": "train",
+"filename": "person280_bacteria_1320.jpeg",
+"label": 1,
+"sha256": "cc6af1afdce834e255008d317c6d48c6e9fdfdff729abd6cc4f0dadfb9557467"
+},
+{
+"split": "train",
+"filename": "person45_bacteria_220.jpeg",
+"label": 1,
+"sha256": "c7db271d64932fbadb317105e329de16a657eb998d51f148ecd895d1b3610894"
+},
+{
+"split": "train",
+"filename": "person1026_bacteria_2957.jpeg",
+"label": 1,
+"sha256": "40802663f1c734c063045a9467bbf645caf1cc6c38d55e6cb2dcd141352b0a68"
+},
+{
+"split": "train",
+"filename": "person1315_bacteria_3322.jpeg",
+"label": 1,
+"sha256": "d17ad360891fa72ffa2351868645e027b54f65a9b2c35394eacc7c5596072a1e"
+},
+{
+"split": "train",
+"filename": "person377_virus_760.jpeg",
+"label": 1,
+"sha256": "30a085c73bc5a7504979e0e6aa5dc1cbfc22720abe19a4c4372df84ec6f01c9b"
+},
+{
+"split": "train",
+"filename": "person1178_bacteria_3126.jpeg",
+"label": 1,
+"sha256": "df13c55a065f56106ddad883fb27a6efeb49c20f70408cc8f94979a3f20c9ad8"
+},
+{
+"split": "train",
+"filename": "person1400_bacteria_3550.jpeg",
+"label": 1,
+"sha256": "d4d754b104db34336d7b5281c2dd209475311ba7c274d00b552bfefe9b16a774"
+},
+{
+"split": "train",
+"filename": "person1450_bacteria_3753.jpeg",
+"label": 1,
+"sha256": "ad9c81e80d3ef6b8d8a7821acc1281e5b3af5966b6f7548db208a257d1e72543"
+},
+{
+"split": "train",
+"filename": "person774_bacteria_2678.jpeg",
+"label": 1,
+"sha256": "f6e8a1e516b99fd5796f0356cc736dd8fb90276e5b144d00967163b9b57deee5"
+},
+{
+"split": "train",
+"filename": "person1230_bacteria_3185.jpeg",
+"label": 1,
+"sha256": "76959d196937483d408df553089ee749a06e465f6ee3f262ab658e2501a0ecee"
+},
+{
+"split": "train",
+"filename": "person338_bacteria_1567.jpeg",
+"label": 1,
+"sha256": "b4027cdf5aab30e3f401ad6a83f35b9e49f93b47e763c2d010e872ec1ae64fa6"
+},
+{
+"split": "train",
+"filename": "person294_bacteria_1381.jpeg",
+"label": 1,
+"sha256": "99c3f718de5552cb1ada625774f800fd801a0193e03a70553c00d772519f970d"
+},
+{
+"split": "train",
+"filename": "person1619_bacteria_4271.jpeg",
+"label": 1,
+"sha256": "af2f91a212a0c97dbd982cab8536b0c52d3786e20146b16d327dfdde79b2cc3d"
+},
+{
+"split": "train",
+"filename": "person1451_virus_2482.jpeg",
+"label": 1,
+"sha256": "76a22240e8e6a162bf64f11223079372a68513d936b1938f9875c522425e509e"
+},
+{
+"split": "train",
+"filename": "person555_bacteria_2325.jpeg",
+"label": 1,
+"sha256": "9be65b5467838de09ccdad0002b4e6ad53db656d3f583d68ba66a612fa760988"
+},
+{
+"split": "train",
+"filename": "person1667_bacteria_4418.jpeg",
+"label": 1,
+"sha256": "480eaf13db9bacb3e4f7cebfde8bf5957664fefacb1e053a95e81caee69c2ee1"
+},
+{
+"split": "train",
+"filename": "person465_bacteria_1981.jpeg",
+"label": 1,
+"sha256": "4742baabae89a777a52cb4a0a889b1f80c17fedd552b052c79953d2d38f1e782"
+},
+{
+"split": "train",
+"filename": "person1744_bacteria_4583.jpeg",
+"label": 1,
+"sha256": "b26a2479679a32f64b8dded0d1e2d726356684ce18a6395354de4c05c0ad2029"
+},
+{
+"split": "train",
+"filename": "person1467_virus_2544.jpeg",
+"label": 1,
+"sha256": "edb5485ca35186b6f3f1fcfa0c944c3432709886004a9e5175c6b37d6c311763"
+},
+{
+"split": "train",
+"filename": "person510_bacteria_2148.jpeg",
+"label": 1,
+"sha256": "4494d9e0ce71d21ebc42fb5b7bceda8b4adfd4b24e31ef8416e63030ec79e6d5"
+},
+{
+"split": "train",
+"filename": "person1466_virus_2542.jpeg",
+"label": 1,
+"sha256": "21c76f63efe9896496180734a4cd1b7e9efdace18278d19a5078e05b85606d3f"
+},
+{
+"split": "train",
+"filename": "person443_bacteria_1926.jpeg",
+"label": 1,
+"sha256": "14d08c8ee9319e13164974b61f2452dbe8af70e156939e5ab444515ab151adbb"
+},
+{
+"split": "train",
+"filename": "person336_bacteria_1553.jpeg",
+"label": 1,
+"sha256": "4b7f7ab8f250020429581b7b14406a956092f05ba26ec9b2a72854456c5beae6"
+},
+{
+"split": "train",
+"filename": "person1438_bacteria_3715.jpeg",
+"label": 1,
+"sha256": "68a6ebaf68d94180a69936894f524a86d5bf5231254abc041de1c000e1887b0b"
+},
+{
+"split": "train",
+"filename": "person803_bacteria_2710.jpeg",
+"label": 1,
+"sha256": "cc02b7d293a54a25650d664ba0d3450e9698dd786a51729d804baf9bd3a6ab44"
+},
+{
+"split": "train",
+"filename": "person896_virus_1548.jpeg",
+"label": 1,
+"sha256": "d4f85ccf20f2e2cb4526173ff19defd47cd5b66c20e9e8a0e321f25df53c87ad"
+},
+{
+"split": "train",
+"filename": "person600_bacteria_2456.jpeg",
+"label": 1,
+"sha256": "032ea116ecae18ece3dbcc7363bab64f9a5854bd2ad7323fb26ff9feb66c53ce"
+},
+{
+"split": "train",
+"filename": "person1098_virus_1818.jpeg",
+"label": 1,
+"sha256": "f15bc785740342be95691e68edb7ea0428fd9fde3fc819c052cc594959ea0f67"
+},
+{
+"split": "train",
+"filename": "person258_bacteria_1216.jpeg",
+"label": 1,
+"sha256": "57d24696ebfcbbffcb7e2e350ab52b59896730ef2742d95967f0084e4a08f6ed"
+},
+{
+"split": "train",
+"filename": "person58_bacteria_277.jpeg",
+"label": 1,
+"sha256": "bc81e8f492fa38fa4e9a7235f8c001544218bd141a34184ed96e367cb2ebe9e9"
+},
+{
+"split": "train",
+"filename": "person1511_bacteria_3955.jpeg",
+"label": 1,
+"sha256": "1e720ccbc6ddea786608873e0b5a851a51000d756faf6395fd50d4b3a2f2c5fb"
+},
+{
+"split": "train",
+"filename": "person1661_bacteria_4406.jpeg",
+"label": 1,
+"sha256": "9f1fa19555441f414c598df0d3175db81c84f4d4516d8a692d0cdc5542cb808b"
+},
+{
+"split": "train",
+"filename": "person1414_virus_2424.jpeg",
+"label": 1,
+"sha256": "d603bfeae4bb7d48d2acaad94eb6c04ca89834e21392c3d08202eed406ab897c"
+},
+{
+"split": "train",
+"filename": "person450_virus_931.jpeg",
+"label": 1,
+"sha256": "f8f9b9f1fdfb1c3a68e1b017de354088030b2f6e1d50b128e7019e252dc36e98"
+},
+{
+"split": "train",
+"filename": "person337_bacteria_1561.jpeg",
+"label": 1,
+"sha256": "e766ba265f5dabf0588c857d3c8125f0287ee2d7f6d15bab17e0088dc7dc418b"
+},
+{
+"split": "train",
+"filename": "person968_bacteria_2893.jpeg",
+"label": 1,
+"sha256": "b9eab8ae1ea147f0e98f400758372b1d8742082d2b0017e829b21759e9242be8"
+},
+{
+"split": "train",
+"filename": "person862_bacteria_2784.jpeg",
+"label": 1,
+"sha256": "e7e14f8df0c9a372c3a2bc54ebc0d2ef348d72dd28abae1e6bc81905f7887517"
+},
+{
+"split": "train",
+"filename": "person703_bacteria_2602.jpeg",
+"label": 1,
+"sha256": "ff6993969c5f07d6dc90cda584ceb6b9bc264ad23b6cb150f2a36b26d0e7e244"
+},
+{
+"split": "train",
+"filename": "person1488_bacteria_3887.jpeg",
+"label": 1,
+"sha256": "0a49b357f7fc1cf3835125e4e40889b3286fa6c796e7174c4a1d0ee4c3530086"
+},
+{
+"split": "train",
+"filename": "person1601_bacteria_4209.jpeg",
+"label": 1,
+"sha256": "b39ff7510b0ee1b516ceabb2b5f03f7d5ea7c3b9f47f93f81bc03e21dc4330b4"
+},
+{
+"split": "train",
+"filename": "person35_bacteria_181.jpeg",
+"label": 1,
+"sha256": "43a9ea64b43cb055e1b3700b9987802e5cf51bd44354c8277f5ad41b60abd25b"
+},
+{
+"split": "train",
+"filename": "person534_bacteria_2252.jpeg",
+"label": 1,
+"sha256": "ae9eafcb90bb99a59f76576b47bd2d41f207f3a250c27a63bee25d5e13161f62"
+},
+{
+"split": "train",
+"filename": "person769_bacteria_2673.jpeg",
+"label": 1,
+"sha256": "0fa45683452b03fd8e42fe16b2f93f622ba3eea41961c0cba883fe349eddd866"
+},
+{
+"split": "train",
+"filename": "person1916_bacteria_4821.jpeg",
+"label": 1,
+"sha256": "4e928a63c35aedc9d5388fc689d44db99d7dc0764a0d0aa4e91e9818b76a3c62"
+},
+{
+"split": "train",
+"filename": "person548_bacteria_2300.jpeg",
+"label": 1,
+"sha256": "af07f5e45f624ae755c13ced18e0787ee5a840a043958920e20a628d63083d3f"
+},
+{
+"split": "train",
+"filename": "person738_virus_1360.jpeg",
+"label": 1,
+"sha256": "aa556f48764781a6ffa23dd9a0d29662a523d2f94a61094502a2c42de83413bf"
+},
+{
+"split": "train",
+"filename": "person617_virus_1187.jpeg",
+"label": 1,
+"sha256": "36df519866ea591ff9a721da3c7ece4ca4cac8f6e5e39094623071629bfb1d18"
+},
+{
+"split": "train",
+"filename": "person550_bacteria_2308.jpeg",
+"label": 1,
+"sha256": "24ef0a382496b7b6fb8b1372b1cc56096e7f6b5a550d18734536ea28c0a79c5b"
+},
+{
+"split": "train",
+"filename": "person617_bacteria_2488.jpeg",
+"label": 1,
+"sha256": "7504996355b1b9bc863c2882881e0aeaf0e3b9552d58fe107d3e6db880b1ca81"
+},
+{
+"split": "train",
+"filename": "person664_virus_1249.jpeg",
+"label": 1,
+"sha256": "f9eb60f20c89415f89c3cdb71dc9b6bd6c45cd7874627e904839c93cfafe0068"
+},
+{
+"split": "train",
+"filename": "person990_bacteria_2917.jpeg",
+"label": 1,
+"sha256": "8e00cc66527c473b599fed4bb8fc76d56ebc54ff12b3cf429297783fdadf1c37"
+},
+{
+"split": "train",
+"filename": "person1576_bacteria_4128.jpeg",
+"label": 1,
+"sha256": "30717331539e305d131a89acd34dd60854663196ab5c82c4eb5e2f7c395356de"
+},
+{
+"split": "train",
+"filename": "person1277_bacteria_3240.jpeg",
+"label": 1,
+"sha256": "750e6211280a1b06bdc354967b1ff6ad700860b7ed7e059fbece6fd4cc8d495a"
+},
+{
+"split": "train",
+"filename": "person25_bacteria_115.jpeg",
+"label": 1,
+"sha256": "df1410f7879c75a81594c04b29437e3949a2c4ee330fa895a5a67b75491e3703"
+},
+{
+"split": "train",
+"filename": "person1539_bacteria_4022.jpeg",
+"label": 1,
+"sha256": "93b800302c58a0a46232fb1589987ffb809212ae9ec235fe167f27c10c8634e7"
+},
+{
+"split": "train",
+"filename": "person51_bacteria_246.jpeg",
+"label": 1,
+"sha256": "e24eb60059307f977d74efe1e1093e149f0357829d2801bb9142602e59ddbc76"
+},
+{
+"split": "train",
+"filename": "person1107_virus_1831.jpeg",
+"label": 1,
+"sha256": "da612792f5b6abe44e4385e19005f006bd483de29218adbec0c67d8aad8ac79d"
+},
+{
+"split": "train",
+"filename": "person258_bacteria_1205.jpeg",
+"label": 1,
+"sha256": "93c2cedf144fb82e5750b3ff24f516b3a989eeb450c0e8ed4b6c4bd967ea1884"
+},
+{
+"split": "train",
+"filename": "person545_bacteria_2290.jpeg",
+"label": 1,
+"sha256": "383aac84f28dff1298bea1cec1183aa454964d5af755add9c5026017f07d330e"
+},
+{
+"split": "train",
+"filename": "person1486_bacteria_3883.jpeg",
+"label": 1,
+"sha256": "3fbfaa917889f9e85b74d8ce9bf909c5a834d3d7cbdb30f4b1cbcc4c05b04649"
+},
+{
+"split": "train",
+"filename": "person1544_bacteria_4035.jpeg",
+"label": 1,
+"sha256": "ff2ada89387674bb484d60c1f1a3da496807f931ed281a5d3106bd4da909be4e"
+},
+{
+"split": "train",
+"filename": "person1444_bacteria_3732.jpeg",
+"label": 1,
+"sha256": "774abdd7851117c81391eb03aee181ad4ff1780ceafd8b7b3f4d6b3a8d7e0a69"
+},
+{
+"split": "train",
+"filename": "person1180_bacteria_3128.jpeg",
+"label": 1,
+"sha256": "ab2a73ce218d26d7c432c8cbaa7be324c4bdb09e0e1f5863412c3b79621d093d"
+},
+{
+"split": "train",
+"filename": "person1327_bacteria_3373.jpeg",
+"label": 1,
+"sha256": "545de9601d8f455625dfb819287bc7f922c2a3441507c9279b09846f012897a6"
+},
+{
+"split": "train",
+"filename": "person1430_bacteria_3694.jpeg",
+"label": 1,
+"sha256": "10d67a51c784bfa2a6c05b5732e9dffc9784b10cf53e4355ac4d2a101df2e7d9"
+},
+{
+"split": "train",
+"filename": "person1310_bacteria_3300.jpeg",
+"label": 1,
+"sha256": "82a2216f0451ab988f0548cdba1c7f508a343d985a968bea304b4a5cf0efda48"
+},
+{
+"split": "train",
+"filename": "person427_bacteria_1866.jpeg",
+"label": 1,
+"sha256": "e1e8e343f6af8c64d7866d5c69e83ad04e5daf2e5e18e8f4285185d2d5293809"
+},
+{
+"split": "train",
+"filename": "person51_bacteria_240.jpeg",
+"label": 1,
+"sha256": "8aedc186f504eb9c127603fdbe15f93eb3b0e1824d4f19236525468b6bc0e1d7"
+},
+{
+"split": "train",
+"filename": "person294_bacteria_1386.jpeg",
+"label": 1,
+"sha256": "d2009e109f221df36e12c78a88c619e764605f811168b26d3488c7bdc4bd49ef"
+},
+{
+"split": "train",
+"filename": "person534_bacteria_2253.jpeg",
+"label": 1,
+"sha256": "b11dc18cd98f805482185cedc15f5b2b243f2b6394606f307d1fbc0fb0c66d11"
+},
+{
+"split": "train",
+"filename": "person1544_virus_2685.jpeg",
+"label": 1,
+"sha256": "05bbb287951c4d93d0f48e48dfbe6ef816340cebb684e6ba49ccb2896a3ad5d6"
+},
+{
+"split": "train",
+"filename": "person1531_bacteria_4003.jpeg",
+"label": 1,
+"sha256": "5c160ad46055c93678f7f5b2c1c30135a993ddba83e9a1b334008341cebcade4"
+},
+{
+"split": "train",
+"filename": "person1455_virus_2496.jpeg",
+"label": 1,
+"sha256": "27f8495633c311bd6b05ed99768d95c36bd5ab30b64adaa40957de04abc4c43d"
+},
+{
+"split": "train",
+"filename": "person1499_bacteria_3915.jpeg",
+"label": 1,
+"sha256": "a16764d2b6c9072e9e8b60edf4c8068822177d4162193dc5381bfafbfd7d2356"
+},
+{
+"split": "train",
+"filename": "person1058_virus_1757.jpeg",
+"label": 1,
+"sha256": "fc2b6bcaf8f2e11e038dcabf41e284ceb369a6f6c6a1848de5c7c6ee10b9cd6a"
+},
+{
+"split": "train",
+"filename": "person1481_bacteria_3868.jpeg",
+"label": 1,
+"sha256": "cf2b261e87753ac8117b908b317ac2c927f16840431684ecea6f6d412323abf5"
+},
+{
+"split": "train",
+"filename": "person594_virus_1145.jpeg",
+"label": 1,
+"sha256": "ded5a8db5a5614b58f4b72924675bf4a7196a1747f5c7f93264c3e905aa39888"
+},
+{
+"split": "train",
+"filename": "person761_bacteria_2665.jpeg",
+"label": 1,
+"sha256": "0e84dd3a0749728c91bc145294989501affb10a24d7669b57c9b09098d1bef3a"
+},
+{
+"split": "train",
+"filename": "person1756_bacteria_4598.jpeg",
+"label": 1,
+"sha256": "2034f8a2b87b3fb7e5ccb8c4bb5eda9380965a95fb2b0f67ea5af29f41300236"
+},
+{
+"split": "train",
+"filename": "person1324_virus_2284.jpeg",
+"label": 1,
+"sha256": "a18bc7ab8e6614bb8b5f95bc3ff44df6d30ff9969baa39fa2654f95ca99eb4c7"
+},
+{
+"split": "train",
+"filename": "person23_bacteria_87.jpeg",
+"label": 1,
+"sha256": "176c5a0c94c67a84471b13bbeb56dd5baf101a45f630172fa4f09da71a62052f"
+},
+{
+"split": "train",
+"filename": "person299_bacteria_1414.jpeg",
+"label": 1,
+"sha256": "97bc61ed253c73a9f5b4727ee85c86036e83799eaccd86848c5b80474f224bfb"
+},
+{
+"split": "train",
+"filename": "person1408_bacteria_3579.jpeg",
+"label": 1,
+"sha256": "65e6b6e0255c8bfbae05b73d410277aebe4df8e5815927214f94cfa8791ea3a0"
+},
+{
+"split": "train",
+"filename": "person806_virus_1439.jpeg",
+"label": 1,
+"sha256": "6b577c45cfd84dc8459a6234aeddef04eb7895c584d30faf98b795762f7febaa"
+},
+{
+"split": "train",
+"filename": "person470_bacteria_1998.jpeg",
+"label": 1,
+"sha256": "09bb44491d35d67846ca8b3154b2646a69228da3593df8abc3959e1fa66ce0e6"
+},
+{
+"split": "train",
+"filename": "person463_virus_953.jpeg",
+"label": 1,
+"sha256": "b679d0802f5bf93caebe4da824e3bbc8ec21c171b5a5cc4eab3b885fcdb02c0b"
+},
+{
+"split": "train",
+"filename": "person419_virus_855.jpeg",
+"label": 1,
+"sha256": "30e73712be00b224c7dfd57f0da93b58d6947d4efb8643aa93d3c4fbcc716a63"
+},
+{
+"split": "train",
+"filename": "person445_virus_916.jpeg",
+"label": 1,
+"sha256": "e1cfaba7a84db6438dee2964851dbd5d2d7e8b48a56d95d8b899457ff1cdd802"
+},
+{
+"split": "train",
+"filename": "person1180_virus_2011.jpeg",
+"label": 1,
+"sha256": "8d47fa4485dd1258d8ac60c7930db02a7fd9e7683933da035093b05f200deebc"
+},
+{
+"split": "train",
+"filename": "person840_bacteria_2759.jpeg",
+"label": 1,
+"sha256": "fbf102d82eba229bdb4d84d95ae403a976184902f0de09235ee27de497eca26c"
+},
+{
+"split": "train",
+"filename": "person338_virus_694.jpeg",
+"label": 1,
+"sha256": "70bee41c5a65939e478dfe56d33a3339bbd606156ec59af72409489988c6674b"
+},
+{
+"split": "train",
+"filename": "person776_bacteria_2680.jpeg",
+"label": 1,
+"sha256": "b3216a887a87ff424d8148fee6ac293bbb973daabc08697dcbdc6b0c202e0f29"
+},
+{
+"split": "train",
+"filename": "person1539_virus_2679.jpeg",
+"label": 1,
+"sha256": "abac73a37495004c4c5869b4c3b93cbeea5b851b09859d932251d0f6643f1cf3"
+},
+{
+"split": "train",
+"filename": "person1036_virus_1730.jpeg",
+"label": 1,
+"sha256": "5bee54f664ee53112b716f8145edf1a9a1958de5bed770bb43a4b839b07382ac"
+},
+{
+"split": "train",
+"filename": "person156_virus_308.jpeg",
+"label": 1,
+"sha256": "982b4c3caf25fc1fb398e21176efabe752d7ec9d86bb0600ca13dce2284da4a0"
+},
+{
+"split": "train",
+"filename": "person1777_bacteria_4622.jpeg",
+"label": 1,
+"sha256": "60cc21cbdc4a4f817a7f1b0a68a6c93757a0d3b765955b5f42eec2d033b10f81"
+},
+{
+"split": "train",
+"filename": "person1430_virus_2444.jpeg",
+"label": 1,
+"sha256": "3111311cb8ab046bd808199b900ec483c28596f4ce9ef80600e72604caf14922"
+},
+{
+"split": "train",
+"filename": "person53_bacteria_253.jpeg",
+"label": 1,
+"sha256": "023a7000a2e98f3269c15e3f740ef9ee638bcc62087d671ef97c1ffb3c255361"
+},
+{
+"split": "train",
+"filename": "person834_bacteria_2747.jpeg",
+"label": 1,
+"sha256": "a0bb88fd5d30acda3316391659ac8d9a8170c668410668f4401b8bc9ce6eff5e"
+},
+{
+"split": "train",
+"filename": "person124_virus_236.jpeg",
+"label": 1,
+"sha256": "4e9bde1cefd8e8cad9bd8239ed87a57567f5c3cdf70f3120dbe69eedabab2b7c"
+},
+{
+"split": "train",
+"filename": "person19_bacteria_62.jpeg",
+"label": 1,
+"sha256": "512c6fd89ec30d22f3322cc0f9328ceb0511829f93dafd580658823977639278"
+},
+{
+"split": "train",
+"filename": "person1259_bacteria_3217.jpeg",
+"label": 1,
+"sha256": "ec0e602ef06f2a64d00e26f3083cc9c1d6ada5ace682edb568d46cc7e0470118"
+},
+{
+"split": "train",
+"filename": "person590_bacteria_2428.jpeg",
+"label": 1,
+"sha256": "42eac7f1726e005eecc0fca72c0461efa9d8991d637fe339557b13a263c4f0d0"
+},
+{
+"split": "train",
+"filename": "person132_virus_266.jpeg",
+"label": 1,
+"sha256": "2650f110c585776657861e0d2eb2c155e8b20e47d8b1393785685064655a46e5"
+},
+{
+"split": "train",
+"filename": "person30_bacteria_150.jpeg",
+"label": 1,
+"sha256": "02b6c8001adb7104d692b18d9b1f4164a97096ddd820bd821b7f32609e27622e"
+},
+{
+"split": "train",
+"filename": "person1149_virus_1924.jpeg",
+"label": 1,
+"sha256": "cc78619120c1bfb24119d67bcc8c6e9be6c902a55f70ce24d28987398182187c"
+},
+{
+"split": "train",
+"filename": "person1343_bacteria_3409.jpeg",
+"label": 1,
+"sha256": "8f383f393898be33ab1311ea3f827df8243a5f300c1b778df5fb1f7347d785c6"
+},
+{
+"split": "train",
+"filename": "person732_virus_1353.jpeg",
+"label": 1,
+"sha256": "32a3c6ccbf28ae2b2115bd09e566b50bebca9f2642b506bc1ef2600d34a4a9b8"
+},
+{
+"split": "train",
+"filename": "person445_bacteria_1928.jpeg",
+"label": 1,
+"sha256": "6406bad0ade6978e8f4211623713cb35d8882d1eacc3dfd32efedfb38875a16b"
+},
+{
+"split": "train",
+"filename": "person1469_virus_2547.jpeg",
+"label": 1,
+"sha256": "16c70ed39bf9bdbde09be233c4d2f67e6035ea87e873c0d06be3bec55d3d015a"
+},
+{
+"split": "train",
+"filename": "person954_bacteria_2879.jpeg",
+"label": 1,
+"sha256": "7a68cb57ff4c1e8226ca85c9e1d8c04ad1a98995407713af2ccf200a28cd0f79"
+},
+{
+"split": "train",
+"filename": "person1670_bacteria_4429.jpeg",
+"label": 1,
+"sha256": "c017f7a92adf3892cbe6a9bc81b5809fe9bff09156cefd21a2d275706ff0b955"
+},
+{
+"split": "train",
+"filename": "person630_bacteria_2514.jpeg",
+"label": 1,
+"sha256": "1f9216db4e1307c2705d885adee62a4a95854fb6a87a21b77e39ec10d245dce1"
+},
+{
+"split": "train",
+"filename": "person1418_bacteria_3643.jpeg",
+"label": 1,
+"sha256": "3dd659983e3f8dbb7091495174b411d86d28e1af5ed2b80d395b78aba9c0ae4c"
+},
+{
+"split": "train",
+"filename": "person1099_bacteria_3040.jpeg",
+"label": 1,
+"sha256": "6427cb2aab3ec84a925eae3b861c5015b4f30ac9e2f434635413ca9ba8ccc2cb"
+}
+],
+"gate": [
+{
+"split": "test",
+"filename": "IM-0001-0001.jpeg",
+"label": 0,
+"sha256": "f17a003185299f171440c2cb408c2e5bacea90376971ed81ecc9812465e209fb"
+},
+{
+"split": "test",
+"filename": "IM-0003-0001.jpeg",
+"label": 0,
+"sha256": "4dbfae8f7a29a9871b5b6e6febc33b2a4d14cbf9b4a0aef37e3db018f92798c3"
+},
+{
+"split": "test",
+"filename": "IM-0005-0001.jpeg",
+"label": 0,
+"sha256": "1d48d33c762a63fc1029606c7ce3364bc106a5dd3a30121b8da0373701e2ce49"
+},
+{
+"split": "test",
+"filename": "IM-0009-0001.jpeg",
+"label": 0,
+"sha256": "709bd31b819c3536136c7c8ba287cd43d226185ebb55e41bfcf7cf43d613f451"
+},
+{
+"split": "test",
+"filename": "IM-0011-0001-0001.jpeg",
+"label": 0,
+"sha256": "559f84bf01cfc3ac75a64175d8d5ab32d8fa97f916b472264e2a5571eb236c4a"
+},
+{
+"split": "test",
+"filename": "IM-0011-0001-0002.jpeg",
+"label": 0,
+"sha256": "ad5debf8eb96150d412228561c0257a3db0ac5ceb391516f74b7891681b7bc6d"
+},
+{
+"split": "test",
+"filename": "IM-0011-0001.jpeg",
+"label": 0,
+"sha256": "fb64f55d6aeece30cea3f0f7f29da1cfffb06d9810d6f68c532eb41fdbdb66ee"
+},
+{
+"split": "test",
+"filename": "IM-0016-0001.jpeg",
+"label": 0,
+"sha256": "696eea445b9d885c401f76432a1a57112176dde3f29092ce98cfd520e10848ee"
+},
+{
+"split": "test",
+"filename": "IM-0017-0001.jpeg",
+"label": 0,
+"sha256": "d295d877bb6fde651365fbc39bd62733fa1143ea6bd9afb545d26140efb9b44f"
+},
+{
+"split": "test",
+"filename": "IM-0022-0001.jpeg",
+"label": 0,
+"sha256": "d09519831dd7f24f1db680e1147392d455e8dd485cd3f23fdc4c281e2f00d63f"
+},
+{
+"split": "test",
+"filename": "IM-0028-0001.jpeg",
+"label": 0,
+"sha256": "45117d08a44f6b4d8fdc6747f7e42a9690eba431f5977f1cb06254dea3243650"
+},
+{
+"split": "test",
+"filename": "IM-0031-0001.jpeg",
+"label": 0,
+"sha256": "dc924bea8e2a0eed357b6c45f68edb0ec2ec1e89d56b58c7945fe514e1091bd4"
+},
+{
+"split": "test",
+"filename": "IM-0033-0001-0001.jpeg",
+"label": 0,
+"sha256": "1083d3e18423959ce021c502dcb732d190b67e33fb2931cb0cf1b9d758f68825"
+},
+{
+"split": "test",
+"filename": "IM-0033-0001-0002.jpeg",
+"label": 0,
+"sha256": "48c3795cc55eda6d08c4ae43a1bbf11b6990cc65584b5fd78cf7f8aaec6a9526"
+},
+{
+"split": "test",
+"filename": "IM-0033-0001.jpeg",
+"label": 0,
+"sha256": "4d7f97dd0bf482641c39670ca503283d2d420c1c0d9265b246efe5dfb361091f"
+},
+{
+"split": "test",
+"filename": "IM-0036-0001.jpeg",
+"label": 0,
+"sha256": "ad7a294b2012e428b7d9cd9f4460a33178d9a144ffec7868bc7f5891447c7cb1"
+},
+{
+"split": "test",
+"filename": "IM-0037-0001.jpeg",
+"label": 0,
+"sha256": "1076c13e96fd953b0c31826e513a377d678c7bc8fe7159db2a0e39afa5b6dd11"
+},
+{
+"split": "test",
+"filename": "IM-0039-0001.jpeg",
+"label": 0,
+"sha256": "036e1379d119953bb9cbd82e6018822a3bdfd7a3f88c64baf53a7e1a31d165af"
+},
+{
+"split": "test",
+"filename": "IM-0043-0001.jpeg",
+"label": 0,
+"sha256": "2aeb3a99c890ab73bfba95c429e3b394d21f1e2b0407b6b39ab4873bbf6445ea"
+},
+{
+"split": "test",
+"filename": "IM-0046-0001.jpeg",
+"label": 0,
+"sha256": "3d4fed2aa62d75904ec26694e3c8dcfda4a4c1e303fe75f92e39a08b51698eb0"
+},
+{
+"split": "test",
+"filename": "IM-0049-0001.jpeg",
+"label": 0,
+"sha256": "bb01a8b00a0829ba7dc5abfe57176224afd28f68535d1e17f58480e82e798a78"
+},
+{
+"split": "test",
+"filename": "IM-0059-0001.jpeg",
+"label": 0,
+"sha256": "a301bf55fcab5c11ccad2b46bd0ee216c85e599a6aee52d4833e796bdb09b58e"
+},
+{
+"split": "test",
+"filename": "IM-0063-0001.jpeg",
+"label": 0,
+"sha256": "41c2bece0cabc096430c6446b8b2498b24c92f928db0633dd007cda968704a3d"
+},
+{
+"split": "test",
+"filename": "IM-0067-0001.jpeg",
+"label": 0,
+"sha256": "00a87cc00b02c4a95ddb8afd5deaa0304f6f46c6d4e828045b1b184b6f717415"
+},
+{
+"split": "test",
+"filename": "IM-0073-0001.jpeg",
+"label": 0,
+"sha256": "cc2363317d6707c427f03bef9ecd7ddd0fc3bb01058fae883312864e42b9419e"
+},
+{
+"split": "test",
+"filename": "IM-0077-0001.jpeg",
+"label": 0,
+"sha256": "9eba025033ae7d1a073afb5911e5d0e7c4927f417f4105d9b16e0937f7df9d44"
+},
+{
+"split": "test",
+"filename": "IM-0081-0001.jpeg",
+"label": 0,
+"sha256": "07d2b481acc505cd26005562b07a8c4e823603d815a37e6cadde2a33cc7f6b62"
+},
+{
+"split": "test",
+"filename": "IM-0083-0001.jpeg",
+"label": 0,
+"sha256": "7477fad9f2baa70070d6fc8d76ed7cee3f7ac867e032b7b2d328fdf82e6ef1a8"
+},
+{
+"split": "test",
+"filename": "IM-0084-0001.jpeg",
+"label": 0,
+"sha256": "1266232157dbef06850fc27a1d70b24bf7a690d382e6036ce93b068dd2733fc6"
+},
+{
+"split": "test",
+"filename": "IM-0085-0001.jpeg",
+"label": 0,
+"sha256": "4cebf7eed9aea1c2f47e6d96cd2696082601b2cd4b086939198a5bb274963602"
+},
+{
+"split": "test",
+"filename": "IM-0086-0001.jpeg",
+"label": 0,
+"sha256": "0866b550af9ea16cb96e7f43bb702f72fb06e01080f93a653aed6768eef5f8c1"
+},
+{
+"split": "test",
+"filename": "IM-0087-0001.jpeg",
+"label": 0,
+"sha256": "7342e0f983ad367b98e075741376f0805a5515711eabf04eb7e261344095bd8d"
+},
+{
+"split": "test",
+"filename": "IM-0089-0001.jpeg",
+"label": 0,
+"sha256": "7b4863c386e4d822ccdf169c5902e214ca2dbc168242ac45644b5c0c82aeb644"
+},
+{
+"split": "test",
+"filename": "IM-0091-0001.jpeg",
+"label": 0,
+"sha256": "459ffdb42c3d03b3c0c8069d25bdda9aa894972d11966e7afeadafc23f47be91"
+},
+{
+"split": "test",
+"filename": "IM-0093-0001.jpeg",
+"label": 0,
+"sha256": "67fee093d5f767d75dcb185afeb9f0e65fe40df0c8ed86b3a5295a8006aa9f8e"
+},
+{
+"split": "test",
+"filename": "IM-0107-0001.jpeg",
+"label": 0,
+"sha256": "70a82835fb1feca303f8fcc06c57deae2c499b43421140916e3dcd32fc56fc9a"
+},
+{
+"split": "test",
+"filename": "IM-0109-0001.jpeg",
+"label": 0,
+"sha256": "4feeb8d280836d561b15f39499030467a8d7bc3a54ac57181aef9e036555f412"
+},
+{
+"split": "test",
+"filename": "IM-0110-0001.jpeg",
+"label": 0,
+"sha256": "9ab44d1cd11cf6c57fee479c6f803a4aaf9271905981c8b9430dadb8b87d161d"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0012-0001.jpeg",
+"label": 0,
+"sha256": "042b1112a30ab548765daa5ef839e2f114a009e01034003ab1118c483990fee3"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0028-0001.jpeg",
+"label": 0,
+"sha256": "c69b47d9342018cd2cff4bfab88eb5453cf6f77fd2e835b8d1f36b42a883d4e6"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0033-0001.jpeg",
+"label": 0,
+"sha256": "3c6c8f7629af28ab6d54ff85e4e47f03b4e8a99bac258e9ca30a185f7bb34594"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0051-0001.jpeg",
+"label": 0,
+"sha256": "213acd2b0ab026a8c916856db518c493cdf8210beb98978f3bdeffe37526c692"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0052-0001.jpeg",
+"label": 0,
+"sha256": "ba7617f5f131fc7dc7800c466d1b5d459fc030aa874e80c75c34806e9c6f07b1"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0059-0001.jpeg",
+"label": 0,
+"sha256": "0dc25896eab28c18a16318c304c572adf8f893ee7817dd272562c4883e2bf9ca"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0060-0001.jpeg",
+"label": 0,
+"sha256": "88f092395b4c91977b4b8a781472f6fd2ccf47e8277b8e70e28e918f04c2ed09"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0072-0001.jpeg",
+"label": 0,
+"sha256": "d86726c7c89f3d97c84a69421791888cef5bb7da468b23d63bb541f74d6055de"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0073-0001.jpeg",
+"label": 0,
+"sha256": "708717931d67226fd2a994aee8962c629142ff0c72d4fd4157082e4d7fcbb5d1"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0081-0001.jpeg",
+"label": 0,
+"sha256": "e443dcdb633a8088fa135733ab6ec28dbdf012cf38e95e7e5b70f1a9282fd0ae"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0086-0001.jpeg",
+"label": 0,
+"sha256": "2043b944727b1573ee323bb8066fda38ea53fcf4d85f9d2d72829f0bc27e6827"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0096-0001.jpeg",
+"label": 0,
+"sha256": "fae2085830a4c703c36348b3ccc2a5ddfd741c86f12dbef48d4a8a31726ae773"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0107-0001.jpeg",
+"label": 0,
+"sha256": "b8a6a29d829c35dd402bdab44ac8029c83e75c5d12fa1f78b0be5c58a6c556d9"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0110-0001.jpeg",
+"label": 0,
+"sha256": "ffd6946f39b518a306c045c8302deb8e2b8f889ad59466b5ed772607d3c9d113"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0112-0001.jpeg",
+"label": 0,
+"sha256": "7ae8498e470d84dac1ec28110667074b599af4dfa373b3dd6c70cbebc088864f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0120-0001.jpeg",
+"label": 0,
+"sha256": "1f38c57f28c16d9b092c7625c690799a13932a13f91cc588804fd7041ce4fb0a"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0129-0001.jpeg",
+"label": 0,
+"sha256": "25d30b2606243e6852f5c3d4d2c1381a5bdbb885bd5b5fa9557409ee42a5d55f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0130-0001.jpeg",
+"label": 0,
+"sha256": "d4a8c26b756d9c7a9c94c01dce9f7731fd1a9d28275483d2e46fae4cc16b1efb"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0135-0001.jpeg",
+"label": 0,
+"sha256": "6586452700f58d262e1d972be70d7f6abf8d8691056864cec3073a7f9af7bf69"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0146-0001.jpeg",
+"label": 0,
+"sha256": "d89c16b0bbcb13fd20572690f9279ee96ff2436d3971e4cd31a23f16850979e7"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0150-0001.jpeg",
+"label": 0,
+"sha256": "b511e4611bc5a79219b2d8f0499ad35e2bcdfd00a1a78a614384b053a2cec218"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0199-0001.jpeg",
+"label": 0,
+"sha256": "624f16ff948687124297a37dbef60077f27e776ffa4d280156696fa8f69a5de2"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0201-0001.jpeg",
+"label": 0,
+"sha256": "e841ca45b7bb2fea1fe4cc581e68a6a20a8efcca66639b245eaf4e00126fc214"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0206-0001.jpeg",
+"label": 0,
+"sha256": "61f05d90fb3143bd144e7b11d9288500273d4b1838358fa48bbeb1c66a646edc"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0207-0001.jpeg",
+"label": 0,
+"sha256": "841208b83be1b8aabc058eeecd42641641df5ae7276435b64ee558902211dc40"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0210-0001.jpeg",
+"label": 0,
+"sha256": "e557f9b883d4bb39f288ca22e98b211d75e26e756cebdc0ce463efd25152b42c"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0213-0001.jpeg",
+"label": 0,
+"sha256": "78fa246893459dafa780ffe14979af4fc8544eb187fe2849208d06a07874b6fe"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0217-0001.jpeg",
+"label": 0,
+"sha256": "cc896671aa94f7f5266b6552a214c6a85ba5c566747e5709769b37157ca94933"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0221-0001.jpeg",
+"label": 0,
+"sha256": "fdec0295bdc4c39dfff00eb9af0b1159a0291a43473e1723d1288f23072a9c42"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0222-0001.jpeg",
+"label": 0,
+"sha256": "5f0cd26461e064a5088b1a4d9a9d036ffc9ac664a66d75a736aa342d33be6ce8"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0233-0001.jpeg",
+"label": 0,
+"sha256": "eadb2f45e5daa4bdc5a06806986661124a7f522a0e0769d8cb3790bac45d65fb"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0246-0001-0001.jpeg",
+"label": 0,
+"sha256": "d33d41ad42d62152689b5e5939ee03a94fd827c707e47fb451364c1a32adce72"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0246-0001-0002.jpeg",
+"label": 0,
+"sha256": "d33d41ad42d62152689b5e5939ee03a94fd827c707e47fb451364c1a32adce72"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0246-0001.jpeg",
+"label": 0,
+"sha256": "6d38bbd83d8d79a9f8c72799e98a6cb7c11b43fd56553f1f74b3d82b284d2669"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0251-0001.jpeg",
+"label": 0,
+"sha256": "26996a9fb02df1ce71488e6cc63e477381c3922a8161a34e555861618292f934"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0256-0001.jpeg",
+"label": 0,
+"sha256": "29832a46096d040609aaf113b7c74e406123966a144452c85dcd0155e6dea7c3"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0279-0001.jpeg",
+"label": 0,
+"sha256": "4fa4357d575682ca62170cbeb9c6a4808517851c18f57f8afff2435b0852c2c6"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0281-0001.jpeg",
+"label": 0,
+"sha256": "5f8a5e6226da944b777a1bf7a5f950322f04d1e7184bd810bc4efea22fc0ab6f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0282-0001.jpeg",
+"label": 0,
+"sha256": "0f3a2b44db08e5190b678a93326ce1d6072dd8b9886b6e4cde864cf6ba3c0a04"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0287-0001.jpeg",
+"label": 0,
+"sha256": "7c7d1f47a2f07cda005da4bb3eda02d3e6c21f2c97875cde122ce4c781e7d809"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0289-0001.jpeg",
+"label": 0,
+"sha256": "dd261d559829f19f19d3780ae658ba1aa6045a89d9fd67574cf97325572482ff"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0290-0001.jpeg",
+"label": 0,
+"sha256": "b65d75dba66ade2f0eca44640c0cadc18dccb17f25707c6152dd797695475d58"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0301-0001.jpeg",
+"label": 0,
+"sha256": "829342c1f6b1e7e675a4c63ad10a0c6487cf0d0aff0d67eb290c17a02fa1d3ca"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0302-0001.jpeg",
+"label": 0,
+"sha256": "3ddfa97eada5de67995b4688843f1040eb6e463047ca3ca99ea88c8feb6009f6"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0303-0001.jpeg",
+"label": 0,
+"sha256": "100ad9b7d16cc0dde503eccf84392087e68912291ed251c21ecc0378b7f5774f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0304-0001.jpeg",
+"label": 0,
+"sha256": "977e6a879b2a07248904895f985acab7b1cff96cc3479f1f2ffbc99bc5233347"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0307-0001.jpeg",
+"label": 0,
+"sha256": "7e115173a640b8cd3c6e62975799ed3e61ea71452cb487d254a966310c42c9d6"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0312-0001.jpeg",
+"label": 0,
+"sha256": "f9ddce356c7b9e14b16d97b96a7a1a6019db0cb2b89a3feae0431318c1d0213c"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0313-0001.jpeg",
+"label": 0,
+"sha256": "ed111227fc363b2717d298723594874430947004b86d31f419ae7530d3c774e3"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0317-0001.jpeg",
+"label": 0,
+"sha256": "614fe624b6a5a7dec7d4625b51bcd1214e8ceba5ef35703c1695b67ace0f80f8"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0319-0001.jpeg",
+"label": 0,
+"sha256": "2d46360976db341fc5f624aa56081ebf90f975620424035881c2a452e11bc764"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0322-0001.jpeg",
+"label": 0,
+"sha256": "88af6f358085a5c5f91e843ee8da27499c4949ec9573efb6b620365272133c22"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0323-0001.jpeg",
+"label": 0,
+"sha256": "27af090581d985818891a06b6dc219b6b4daefdc9873e857120f8c84e89790d7"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0326-0001.jpeg",
+"label": 0,
+"sha256": "44260268645a29bb52e54627f727d43be0611fdd6b675e836a07c6543fe4720c"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0328-0001.jpeg",
+"label": 0,
+"sha256": "62ebaf27617c5c06c1ad8cfc60c91e85d61d55e349cc97b943e4b2bb65b211f4"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0330-0001.jpeg",
+"label": 0,
+"sha256": "865ca7b1cdc64486d17cdde2fb88eda1b921c1340fca8ed563591d5bfb09ebbe"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0332-0001.jpeg",
+"label": 0,
+"sha256": "eba5deb1db1eb91956efadf16afa8c3e429a308073e71f2e5080d20aee959dbd"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0336-0001.jpeg",
+"label": 0,
+"sha256": "3f737135d08366224e601373e3beb7ff5b1395f14f5b6f9f51a9ddb0d66d2fcd"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0341-0001.jpeg",
+"label": 0,
+"sha256": "498037a5e2f59017205d95701a84c450b7d5435ce54ddce3e1d0f26523e4f05f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0351-0001.jpeg",
+"label": 0,
+"sha256": "1298f1c5bf8a5f46161ed7d2431792e729866a169db38cd72a086134dc0bc3e8"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0353-0001.jpeg",
+"label": 0,
+"sha256": "dafd8e2d20105e78f52566fbffe53d4c6d8f8d0dd1f701ce8a968d15c51bf982"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0354-0001.jpeg",
+"label": 0,
+"sha256": "a1362c8305bfbc3de8e95e522364be504e5921626c73304fb9956ec901b1f7c8"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0357-0001.jpeg",
+"label": 0,
+"sha256": "47be01762ee6be35d4e44e715b29cdab47a8f968ba8819e8441bed67717d0c81"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0359-0001.jpeg",
+"label": 0,
+"sha256": "3a4ec11a7d04859abab9b2a1119ac10f1ac59100fa838a8fd78876e9d9238afa"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0360-0001.jpeg",
+"label": 0,
+"sha256": "488de4306f7e868b170dfbed597832e9c7b07c633a4b6a659732f2b3f27b7630"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0369-0001.jpeg",
+"label": 0,
+"sha256": "3e6bebfb3b6639af5218f9759c66d774f548213434ccf08f62307538378229e6"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0372-0001.jpeg",
+"label": 0,
+"sha256": "4994c152ee76831c0945a9f33a130e62e585b3b2989fb1151b0375f94c87f30f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0373-0001.jpeg",
+"label": 0,
+"sha256": "c88d24ecb5fea438d7ef244f79ce0d0d960e9320090b6df1db87b2c071a0af27"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0374-0001-0001.jpeg",
+"label": 0,
+"sha256": "81018bcf16f72ca7ad770f76c1a3e591df43d14ea870fe0f0720bbf101eabcdd"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0374-0001-0002.jpeg",
+"label": 0,
+"sha256": "d91f57592fb46063b9e3913cc675e478a5f2f2277a1c59d6a018d09b21de4dbb"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0374-0001.jpeg",
+"label": 0,
+"sha256": "6dab52095640e56a8ba55499c0483cf6000921d8e977f6d9e3ca2cb7ea76dc17"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0376-0001.jpeg",
+"label": 0,
+"sha256": "d9b499be5be33bfbe68f6b6e20ebfb8447712e79ef0ac824abc6eecebc4db374"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0378-0001.jpeg",
+"label": 0,
+"sha256": "b2803159571a7ff42323526dacf4a94db3f994f2f6e46c59ce128d5f75b93069"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0381-0001.jpeg",
+"label": 0,
+"sha256": "cac09efd971854dd7668d22f0e654b5e690e8cd9e95ffa758ed65b802faf4a8e"
+},
+{
+"split": "test",
+"filename": "person102_bacteria_487.jpeg",
+"label": 1,
+"sha256": "5664cfdef0117ba45cfb70f2c558653f7d06e395819aaae214d1db93d1d6cae1"
+},
+{
+"split": "test",
+"filename": "person103_bacteria_488.jpeg",
+"label": 1,
+"sha256": "d83dc895ecb121be2e9496f528eeee0d673ff53683864ebeed508f543a46e35c"
+},
+{
+"split": "test",
+"filename": "person103_bacteria_489.jpeg",
+"label": 1,
+"sha256": "0ba10667f41e446b24910fa53fccd7311ed51716e626216ac05be70b73820445"
+},
+{
+"split": "test",
+"filename": "person103_bacteria_490.jpeg",
+"label": 1,
+"sha256": "fda27b13cc2b36f08bb883d2934ed382aa0eb57ce9df6edbba7dc40c0f0455b4"
+},
+{
+"split": "test",
+"filename": "person104_bacteria_491.jpeg",
+"label": 1,
+"sha256": "fd70987fab70f5f6226dac2bd1e0e50f18af74f6f222dee6a74c8de13946a50b"
+},
+{
+"split": "test",
+"filename": "person104_bacteria_492.jpeg",
+"label": 1,
+"sha256": "99b676e7e537d92d4141d47f6f6cb67b2eb11bc6261c46f5d26b6576ccd28677"
+},
+{
+"split": "test",
+"filename": "person110_bacteria_531.jpeg",
+"label": 1,
+"sha256": "b03a2dc58d3b3d516494dab78c8bd32d0409ef6b65d95cbaf997969123748713"
+},
+{
+"split": "test",
+"filename": "person117_bacteria_553.jpeg",
+"label": 1,
+"sha256": "62e8901e2ff2812de5ca50dcaf14e923527f3c861b2d3ff6c218a6dce13987a8"
+},
+{
+"split": "test",
+"filename": "person117_bacteria_556.jpeg",
+"label": 1,
+"sha256": "95afb6e8110dae09b4e01febb478900f445e6d3b767f375856be7fb6f5d12ce2"
+},
+{
+"split": "test",
+"filename": "person117_bacteria_557.jpeg",
+"label": 1,
+"sha256": "e4c540d4739c0b677f18a245ad0a6455dc589638fd87eb4c74f7c1f0166e659c"
+},
+{
+"split": "test",
+"filename": "person118_bacteria_559.jpeg",
+"label": 1,
+"sha256": "69fc2bb39db116ecf9296c8a8484a2d0609391e3652ca670a6e7d9b7a69637bb"
+},
+{
+"split": "test",
+"filename": "person118_bacteria_560.jpeg",
+"label": 1,
+"sha256": "e83c6117e2547bb91538e9538981951fd422c2db659c8d8a704b0ea06b32a74e"
+},
+{
+"split": "test",
+"filename": "person119_bacteria_565.jpeg",
+"label": 1,
+"sha256": "b96cb1aeba6de3bc19cf2b99de695b62a9022d88675c57d6bd5ebaf811208148"
+},
+{
+"split": "test",
+"filename": "person119_bacteria_566.jpeg",
+"label": 1,
+"sha256": "7fdb0c0155b2ec4902c2185d09be76772a77f1c4342edbdf9e8e048907d6c229"
+},
+{
+"split": "test",
+"filename": "person119_bacteria_567.jpeg",
+"label": 1,
+"sha256": "a4c08f59d1f5953d5597c25be10deb114af5cbdd01691917a9a35e91840397d5"
+},
+{
+"split": "test",
+"filename": "person119_bacteria_568.jpeg",
+"label": 1,
+"sha256": "28784692e79a2b4d8e9c137acb4afc3e8ca5eb1b73b61577481c9c6d8886999a"
+},
+{
+"split": "test",
+"filename": "person11_virus_38.jpeg",
+"label": 1,
+"sha256": "67496e43ec191f4a760f229280438449a4eb729f062ac2e9a736f783f496cda9"
+},
+{
+"split": "test",
+"filename": "person128_bacteria_605.jpeg",
+"label": 1,
+"sha256": "b344d3241263153988c8e874c19662362a78af9300bbaac56b80f0b737e63cb3"
+},
+{
+"split": "test",
+"filename": "person128_bacteria_606.jpeg",
+"label": 1,
+"sha256": "5824d55942d95216b7808fafa10db02aeaf63485a1a4f480faa951794a2d28b3"
+},
+{
+"split": "test",
+"filename": "person128_bacteria_607.jpeg",
+"label": 1,
+"sha256": "5824d55942d95216b7808fafa10db02aeaf63485a1a4f480faa951794a2d28b3"
+},
+{
+"split": "test",
+"filename": "person128_bacteria_608.jpeg",
+"label": 1,
+"sha256": "245f37df41329f5bb9f01d5d8d00572158b5d9bd51ffe6eab2f1cf6c02e1fda6"
+},
+{
+"split": "test",
+"filename": "person134_bacteria_640.jpeg",
+"label": 1,
+"sha256": "a2dc59e8dea7b21d9872767d652ef9374956883efc903dc3e45d19fbddce704a"
+},
+{
+"split": "test",
+"filename": "person134_bacteria_641.jpeg",
+"label": 1,
+"sha256": "07f235333e23b4e1ca2af84b7c2d2b8bee4de8544112ea74ef0bdb62a62a866c"
+},
+{
+"split": "test",
+"filename": "person134_bacteria_642.jpeg",
+"label": 1,
+"sha256": "8499a0b7bd0d57b3508c5bbb4d03b578111a6cd8cac62f74fbc6ddbc535d22b2"
+},
+{
+"split": "test",
+"filename": "person134_bacteria_643.jpeg",
+"label": 1,
+"sha256": "dfb4e7b7b96746cde5796d473f1667680020b2ca38cc7d69757c7a3f7e2a7f90"
+},
+{
+"split": "test",
+"filename": "person134_bacteria_644.jpeg",
+"label": 1,
+"sha256": "dfb4e7b7b96746cde5796d473f1667680020b2ca38cc7d69757c7a3f7e2a7f90"
+},
+{
+"split": "test",
+"filename": "person135_bacteria_646.jpeg",
+"label": 1,
+"sha256": "c66174afaa07be98858960b1e602b038a84c206e84b1cfdbf27cac25506279da"
+},
+{
+"split": "test",
+"filename": "person135_bacteria_647.jpeg",
+"label": 1,
+"sha256": "def59a1b4218b539a93b26c9f52a538e48dd4446826484c7e739bd63f370fb87"
+},
+{
+"split": "test",
+"filename": "person136_bacteria_648.jpeg",
+"label": 1,
+"sha256": "792d450160e7f6e371b9c53303c8935ac10ab80422b40af3f19af9e0c75ac44a"
+},
+{
+"split": "test",
+"filename": "person136_bacteria_649.jpeg",
+"label": 1,
+"sha256": "b7a0e60ebc0ebd71fdf14f5a11f1631410a2385c3ae14d859282d37d3c095eef"
+},
+{
+"split": "test",
+"filename": "person136_bacteria_650.jpeg",
+"label": 1,
+"sha256": "5c81940bf4b0306c3d8a4e9291ab95b741061888d88a6746062eb8e4b50c7fcf"
+},
+{
+"split": "test",
+"filename": "person136_bacteria_652.jpeg",
+"label": 1,
+"sha256": "47fb2667359228e6952ebc56279455ff452045302961dba24cc6135019e7c365"
+},
+{
+"split": "test",
+"filename": "person136_bacteria_654.jpeg",
+"label": 1,
+"sha256": "1d67e98b6eb1bb726181f2d6b4460ebd349609a5d025697375ce738d2ad50f02"
+},
+{
+"split": "test",
+"filename": "person137_bacteria_655.jpeg",
+"label": 1,
+"sha256": "9ea43c91e2da10770d37b4c9738a97279e0d10da5eef0db031611f552db01eb5"
+},
+{
+"split": "test",
+"filename": "person140_bacteria_667.jpeg",
+"label": 1,
+"sha256": "81e368471a1e0bb23f937876176251cb1cb6d442955b8e189ee78f0872911a5b"
+},
+{
+"split": "test",
+"filename": "person140_bacteria_668.jpeg",
+"label": 1,
+"sha256": "fca6a6e6451bd1248ee625048db12a6a314f6f870df2b48b963ff94aa1b50509"
+},
+{
+"split": "test",
+"filename": "person143_bacteria_687.jpeg",
+"label": 1,
+"sha256": "e47695861b0de7a6c86db32897bc3ebfa2bbbfc9ee41e7ce3cb185a437430e33"
+},
+{
+"split": "test",
+"filename": "person143_bacteria_688.jpeg",
+"label": 1,
+"sha256": "ae277c5ec04fb7f7abed338f2c084a6d8b240d932cdce47f7adfa1aa3b41f55b"
+},
+{
+"split": "test",
+"filename": "person143_bacteria_689.jpeg",
+"label": 1,
+"sha256": "e617e060196dc780cb77105ef1683bf30183d24c9f52eaf066177b4161371b86"
+},
+{
+"split": "test",
+"filename": "person147_bacteria_705.jpeg",
+"label": 1,
+"sha256": "4d666b01acfbee97e9e56314ba557427f72e217d036cfe3ac43282bd0665dc51"
+},
+{
+"split": "test",
+"filename": "person147_bacteria_706.jpeg",
+"label": 1,
+"sha256": "a6d44c5ea53636e638a9f02d5f41cc07e22aeea2cd0c47d6b17de46c1efcb5fc"
+},
+{
+"split": "test",
+"filename": "person147_bacteria_707.jpeg",
+"label": 1,
+"sha256": "14131b57b4f04c770139b6cb7e8bcde118bacd57b715a8a857536902ca40527f"
+},
+{
+"split": "test",
+"filename": "person147_bacteria_711.jpeg",
+"label": 1,
+"sha256": "7650b143096cc8865b428cfacf49f37c9ab85ba35fb0e0073bf6d1bc418dc62c"
+},
+{
+"split": "test",
+"filename": "person149_bacteria_713.jpeg",
+"label": 1,
+"sha256": "b1ba0bcc2736399f54a6276b97742ab2c58b3b4d76a10e7ebcacb8db65158db7"
+},
+{
+"split": "test",
+"filename": "person14_virus_44.jpeg",
+"label": 1,
+"sha256": "d5d0163bb1348a88c27381367751bd45f24818059e38fd874934156a3dfcbe0e"
+},
+{
+"split": "test",
+"filename": "person150_bacteria_715.jpeg",
+"label": 1,
+"sha256": "9a6b6f7201c35fcbed8e0db8d5f4d3d6bcba63d35c678ba126acba6c40083f7d"
+},
+{
+"split": "test",
+"filename": "person150_bacteria_716.jpeg",
+"label": 1,
+"sha256": "a8634a9ae9aabf8081424e38d0cf0ad48c52d3f37f421201141114fcabf76518"
+},
+{
+"split": "test",
+"filename": "person150_bacteria_717.jpeg",
+"label": 1,
+"sha256": "06fb62095c82a8b51461f64edddf5c3277bf105b730911a64c9e201e32b1bb61"
+},
+{
+"split": "test",
+"filename": "person152_bacteria_720.jpeg",
+"label": 1,
+"sha256": "648e4aacd5ab9ea68863efd558ae05bd07bf6a658587b9bc14e45afa448fc2e8"
+},
+{
+"split": "test",
+"filename": "person152_bacteria_721.jpeg",
+"label": 1,
+"sha256": "1453e99bf72294a161116a5c3971d48cb668c7136f2b58bd90aa88937b1bf1ce"
+},
+{
+"split": "test",
+"filename": "person152_bacteria_722.jpeg",
+"label": 1,
+"sha256": "0cf89026cf317b2ee4a8e5a2e5c213caa122df664add7a12232fbaf7d38bd8c0"
+},
+{
+"split": "test",
+"filename": "person152_bacteria_723.jpeg",
+"label": 1,
+"sha256": "5747097f987b12bbf311f70766f3e588ad459ea16d1821e30299d063881814bd"
+},
+{
+"split": "test",
+"filename": "person152_bacteria_724.jpeg",
+"label": 1,
+"sha256": "bb20b7298a8fd503536e5c686f5293ce4ba4b08d0715779b82d5540a4d543add"
+},
+{
+"split": "test",
+"filename": "person153_bacteria_725.jpeg",
+"label": 1,
+"sha256": "a0dccce63250437f21d5024242fd3ee5b33d60be1d35f68d2ead09b62e32db03"
+},
+{
+"split": "test",
+"filename": "person153_bacteria_726.jpeg",
+"label": 1,
+"sha256": "10084b44e05ab36f44de63a4dbe896234f3c384b11d16408472cd1441a584f7b"
+},
+{
+"split": "test",
+"filename": "person157_bacteria_735.jpeg",
+"label": 1,
+"sha256": "039f38ef400878bd8877de7579c5abc277ce848818d608ea587da864c59779ab"
+},
+{
+"split": "test",
+"filename": "person157_bacteria_739.jpeg",
+"label": 1,
+"sha256": "84ede36c1a8cfcd09a3f0a4304d499418a52ea1f8d6e1e843b91eb57ce402b2c"
+},
+{
+"split": "test",
+"filename": "person157_bacteria_740.jpeg",
+"label": 1,
+"sha256": "de42daff0c8904b60368ec3c2535d1eeacca7bc1107c51705081236d70ca9cb7"
+},
+{
+"split": "test",
+"filename": "person159_bacteria_746.jpeg",
+"label": 1,
+"sha256": "a4bdb3a253716d9b0c26c5ae14edebcc6b33f72ff02d66d0eaff33d352828282"
+},
+{
+"split": "test",
+"filename": "person159_bacteria_747.jpeg",
+"label": 1,
+"sha256": "216a30c1cf24f869d094666f846806e5bc51f78e9c321143c90bd72cd6e3285e"
+},
+{
+"split": "test",
+"filename": "person15_virus_46.jpeg",
+"label": 1,
+"sha256": "4dd2c63f50e1faeda72402dbf27e99b37f2ad28474f2449ecc19daa5adfb3704"
+},
+{
+"split": "test",
+"filename": "person1613_virus_2799.jpeg",
+"label": 1,
+"sha256": "c5af9ec0a7d1255584656cdf8b07470be8a0c9d0ea7349278226c8bb0622e803"
+},
+{
+"split": "test",
+"filename": "person1614_virus_2800.jpeg",
+"label": 1,
+"sha256": "d72a9ec9e94fe365501539a43490aa24ba2dbaee90cbbc7a3956242c1cbf4a67"
+},
+{
+"split": "test",
+"filename": "person1615_virus_2801.jpeg",
+"label": 1,
+"sha256": "2aa94bf8f03f5d89ca54fedaed591e958a4cec041f22cf385b57bec1ba8ddeb4"
+},
+{
+"split": "test",
+"filename": "person1616_virus_2802.jpeg",
+"label": 1,
+"sha256": "36ff1475e02b40a2e47ff11e9d480419c8baf3657bc018ba520514ba26cbeb70"
+},
+{
+"split": "test",
+"filename": "person161_bacteria_757.jpeg",
+"label": 1,
+"sha256": "aa01a5cb1317b0426ffc760d3ebdbf5a2ee195ceb979b4f482bc898ec34ee676"
+},
+{
+"split": "test",
+"filename": "person161_bacteria_759.jpeg",
+"label": 1,
+"sha256": "eb6ebb93bd24f3d64a479f6e4665168e4d996a42a1f070e5120236bee3dccccc"
+},
+{
+"split": "test",
+"filename": "person161_bacteria_762.jpeg",
+"label": 1,
+"sha256": "641574da21bd5a350f056e9e1d7bec15455d2f4836afb8aff4e58ef29d6fe7ce"
+},
+{
+"split": "test",
+"filename": "person1625_virus_2817.jpeg",
+"label": 1,
+"sha256": "b2e29c7d51869da9d2679707709913ae4b26da607905072d70cf04e3fe7dc623"
+},
+{
+"split": "test",
+"filename": "person1626_virus_2818.jpeg",
+"label": 1,
+"sha256": "98269f75432bf72d2b4673bdae147a6ab658d0002f1bc5dc157c8a2d5686f368"
+},
+{
+"split": "test",
+"filename": "person1627_virus_2819.jpeg",
+"label": 1,
+"sha256": "1770d9a3546e11b39fc18c8137f7f31398001fe716f9203710cbe8f8d4c4dc11"
+},
+{
+"split": "test",
+"filename": "person1629_virus_2823.jpeg",
+"label": 1,
+"sha256": "5f8abf0ff22a7a8cc92d8fb42bb2c2885fd6aad420765cafa265c0ffa7524162"
+},
+{
+"split": "test",
+"filename": "person1633_virus_2829.jpeg",
+"label": 1,
+"sha256": "a6d8180a67d1913c3dbc7b1cf4e0d2a687c4f1c04f50320419568f94fe1d09cd"
+},
+{
+"split": "test",
+"filename": "person1634_virus_2830.jpeg",
+"label": 1,
+"sha256": "f936fede0af321d1959e74d4c22cb7cf9a1626026e029e59cc6fbb16b0edb503"
+},
+{
+"split": "test",
+"filename": "person1637_virus_2834.jpeg",
+"label": 1,
+"sha256": "bd2566a472748987f7afc5ba1de79772177c7ad4bf6a0dfc908626ce4fd12e2c"
+},
+{
+"split": "test",
+"filename": "person1641_virus_2840.jpeg",
+"label": 1,
+"sha256": "dd77f9588d9f1cf925b0e8997dbc04a2f010c0caeefe502d0d60d96ae41885ce"
+},
+{
+"split": "test",
+"filename": "person1645_virus_2845.jpeg",
+"label": 1,
+"sha256": "d31277d7bd63b7ed22d045486b4d22536a3411c8a9bc396990978dd6eaee219e"
+},
+{
+"split": "test",
+"filename": "person1647_virus_2848.jpeg",
+"label": 1,
+"sha256": "8f7fbff3f9d8b2f584b291ed8a89ff9a7f4d649021f792b1a002c1000fd48a10"
+},
+{
+"split": "test",
+"filename": "person1649_virus_2850.jpeg",
+"label": 1,
+"sha256": "15afb994e0cfc6ce69b9d136d7c1ffb5ea6e4bec92835c2150be7f725b872f05"
+},
+{
+"split": "test",
+"filename": "person1653_virus_2858.jpeg",
+"label": 1,
+"sha256": "0066170eaa91d425e95bdd6384c97e51823c1062f465565cfc5e64ec61ea7217"
+},
+{
+"split": "test",
+"filename": "person1653_virus_2859.jpeg",
+"label": 1,
+"sha256": "b7c8c0e20270de648b553cf68332eb0ff1aa6abcbeeeda6a13ddbc5ad89b6d34"
+},
+{
+"split": "test",
+"filename": "person1655_virus_2861.jpeg",
+"label": 1,
+"sha256": "3d33ee1ed15d0bb729982c1b79b4040a61efe25f482c74eed2ebe80a8ad41481"
+},
+{
+"split": "test",
+"filename": "person1656_virus_2862.jpeg",
+"label": 1,
+"sha256": "2637e05d999763fddb82e0aa66c3c456ea40f075a1062046ef4d6622b7dc02fa"
+},
+{
+"split": "test",
+"filename": "person1659_virus_2867.jpeg",
+"label": 1,
+"sha256": "0f04a7aadcc4162a7e26920bbeca988c2f5546133cba97cb1b21e3b1016e816d"
+},
+{
+"split": "test",
+"filename": "person1660_virus_2869.jpeg",
+"label": 1,
+"sha256": "24b785aaa09da2f13be00ab9c214aa1d372cc6dee4d58b02c5df776babe29285"
+},
+{
+"split": "test",
+"filename": "person1664_virus_2877.jpeg",
+"label": 1,
+"sha256": "893abc1afd7ea6be16eb26425aec0d7aef6f32ea1c53712371924305772d2019"
+},
+{
+"split": "test",
+"filename": "person1668_virus_2882.jpeg",
+"label": 1,
+"sha256": "1e4137cb15e026882232f71d00691c8dd3f140a76dc6f8812103f9fd99740259"
+},
+{
+"split": "test",
+"filename": "person1671_virus_2887.jpeg",
+"label": 1,
+"sha256": "c2812aff83b83795a1b77eeca9927f6bd3ab7d74b71ec4657b524f192ecc8473"
+},
+{
+"split": "test",
+"filename": "person1676_virus_2892.jpeg",
+"label": 1,
+"sha256": "a8282d41b5b48f027c62a0e65a21a2574a0b6ad64d33311c4bd267b157970ad7"
+},
+{
+"split": "test",
+"filename": "person1679_virus_2896.jpeg",
+"label": 1,
+"sha256": "f0debcc8a899ed5fc0f52068c93d8bda2dab8d257b247544b350a5b3de912cb6"
+},
+{
+"split": "test",
+"filename": "person1685_virus_2903.jpeg",
+"label": 1,
+"sha256": "d5fc4de1434c9df5154668db05ee575859384af16221c4fe37f790fbca537c2b"
+},
+{
+"split": "test",
+"filename": "person172_bacteria_827.jpeg",
+"label": 1,
+"sha256": "b210bae937c6e646055a796e32778e89b9addeb83d4f1844f4eb3fcb2ae847e9"
+},
+{
+"split": "test",
+"filename": "person172_bacteria_828.jpeg",
+"label": 1,
+"sha256": "fcab6c8cfcec0654340bcfc10c023fe875edf1bc98f9d33d34fe0b0c3e5d7038"
+},
+{
+"split": "test",
+"filename": "person174_bacteria_832.jpeg",
+"label": 1,
+"sha256": "5eb833628fe61989f0a3d9640fc774305a08f6a633f5b0cefaecb10b0d53a63c"
+},
+{
+"split": "test",
+"filename": "person175_bacteria_833.jpeg",
+"label": 1,
+"sha256": "49fefde868d6a4e9f4bad45ddd01f228d5db1be754458d6e0534944a5e42de29"
+},
+{
+"split": "test",
+"filename": "person175_bacteria_834.jpeg",
+"label": 1,
+"sha256": "3f984871e9b1ccc1f07542d09df23ad8848065d7aac541cfe5c41b12b517827b"
+},
+{
+"split": "test",
+"filename": "person175_bacteria_835.jpeg",
+"label": 1,
+"sha256": "d627b5ea668353e8e8961c70fa55d23be2df4f275b34f010acd57bedaf0ffe2c"
+},
+{
+"split": "test",
+"filename": "person18_virus_49.jpeg",
+"label": 1,
+"sha256": "69a4c05578a96b6ba75fbef746671bdd4039c73d743da8ec75b8746df09092a7"
+},
+{
+"split": "test",
+"filename": "person19_virus_50.jpeg",
+"label": 1,
+"sha256": "272b91d446508662a98c4ad113c98cbffeb298f4732eee46dceb9b8b6e18a737"
+},
+{
+"split": "test",
+"filename": "person20_virus_51.jpeg",
+"label": 1,
+"sha256": "2f27201ef69865c54368e2a458be0d18c19fd770c628cca926cdccc177101ba6"
+},
+{
+"split": "test",
+"filename": "person23_virus_56.jpeg",
+"label": 1,
+"sha256": "e4b0e865d6209105a3f40167ca5bd1ec8dc1c115d682f35480d5d1fdac88d125"
+},
+{
+"split": "test",
+"filename": "person24_virus_58.jpeg",
+"label": 1,
+"sha256": "229ccfca30ef2f47de5366d1098b7d1d3c49c41783938420053da56ec2ad4860"
+},
+{
+"split": "test",
+"filename": "person25_virus_59.jpeg",
+"label": 1,
+"sha256": "a2e14a4daa499c7573415e3429f20fcfc873fd58f82c52865be1fe0918903add"
+},
+{
+"split": "test",
+"filename": "person28_virus_62.jpeg",
+"label": 1,
+"sha256": "64164e66455a86e71420301067716113ef150ab5ac08c93bd2ded43aae7b6861"
+},
+{
+"split": "test",
+"filename": "person28_virus_63.jpeg",
+"label": 1,
+"sha256": "371819f00a2ee7c3e383c7b799dda3d25e807d5ff94f9391f5e997016c540682"
+},
+{
+"split": "test",
+"filename": "person31_virus_70.jpeg",
+"label": 1,
+"sha256": "681a96a545dd3a0d71e6a7729dfec78a590dd27e1c4f6981e7915fa828397fde"
+},
+{
+"split": "test",
+"filename": "person38_virus_83.jpeg",
+"label": 1,
+"sha256": "ad737888d5a6dd3d37e7682558d7fcc95185e6e392fba29fdedd78157aaa575c"
+},
+{
+"split": "test",
+"filename": "person38_virus_84.jpeg",
+"label": 1,
+"sha256": "d533d145db225e97f34b3b6e247868d4269d2f1029e8598375d0f75ed725e549"
+},
+{
+"split": "test",
+"filename": "person39_virus_85.jpeg",
+"label": 1,
+"sha256": "22eac1cbb24757b52733f74888ddae10eba536cf5e1a1a0648662080accbaa65"
+},
+{
+"split": "test",
+"filename": "person42_virus_89.jpeg",
+"label": 1,
+"sha256": "b4829fa1a3bbe6e542abf6f667cb5725796021a09d897590f3b525e7d0b5cdb1"
+},
+{
+"split": "test",
+"filename": "person47_virus_99.jpeg",
+"label": 1,
+"sha256": "00e5d129f01c4cfde70a326037d0d0a7c8c0996cfc56fbe18bdd532ec844780f"
+},
+{
+"split": "test",
+"filename": "person48_virus_100.jpeg",
+"label": 1,
+"sha256": "6d202cc2790011f040d1e320128360322f71234bf262e738267f689f310b88cc"
+},
+{
+"split": "test",
+"filename": "person50_virus_102.jpeg",
+"label": 1,
+"sha256": "53e721016d5c42e526e281afdde9070fdf68dfce0f4652c0d6d1595cbf5f66f1"
+},
+{
+"split": "test",
+"filename": "person52_virus_106.jpeg",
+"label": 1,
+"sha256": "130d172ed7797c9cec4b5a7901ba39727797070f1ff01cf15260aa9176e485a4"
+},
+{
+"split": "test",
+"filename": "person53_virus_107.jpeg",
+"label": 1,
+"sha256": "bc6a03c24e90b580ba040525d895716b3110bc950d6d604431b952e1b3a6db92"
+},
+{
+"split": "test",
+"filename": "person53_virus_108.jpeg",
+"label": 1,
+"sha256": "614c7ddf61ade8cd2fafb8890c0f56da582c2757d23a699014649fb440469a21"
+},
+{
+"split": "test",
+"filename": "person54_virus_109.jpeg",
+"label": 1,
+"sha256": "33776c7742e62fdfa374a80b5051a1840ff340d1f31897f374709e33e1f08f98"
+},
+{
+"split": "test",
+"filename": "person59_virus_116.jpeg",
+"label": 1,
+"sha256": "88e1f208f8f0b4fbc772d13f8d27a2b5d5ba9e2c36568160d968338c555d1535"
+},
+{
+"split": "test",
+"filename": "person60_virus_117.jpeg",
+"label": 1,
+"sha256": "99bc6e55a2bfc8989abd0c8e59fd4379a9755a868391ded0c36a7df39afcb9db"
+},
+{
+"split": "test",
+"filename": "person63_virus_121.jpeg",
+"label": 1,
+"sha256": "fb3d9f80d606f4162ce71a2e60de0f09f2e0d67ffdba8437bfade166a31b8c26"
+},
+{
+"split": "test",
+"filename": "person65_virus_123.jpeg",
+"label": 1,
+"sha256": "490c4590cf747bf024d7b0dade8f79f02df328774371195c3afb191865c83210"
+},
+{
+"split": "test",
+"filename": "person66_virus_125.jpeg",
+"label": 1,
+"sha256": "71ce0f0e29a2a2a16d0afb5c889cbcd7cfeceeafdc067f2321fe06f45474bd3b"
+},
+{
+"split": "test",
+"filename": "person67_virus_126.jpeg",
+"label": 1,
+"sha256": "be79f1f7d7d4be2fd8f739c0b68f705cf20fd6fa431d13a1ba8eee451136866e"
+},
+{
+"split": "test",
+"filename": "person69_virus_129.jpeg",
+"label": 1,
+"sha256": "f4280a7b7474044b964e66ca9bded6de05f86348234087a9bb568ce6c63327f8"
+},
+{
+"split": "test",
+"filename": "person70_virus_130.jpeg",
+"label": 1,
+"sha256": "696d75ee63bd6555878793521da91598a4d0efe76f5049d3a54d55df4a96620d"
+},
+{
+"split": "test",
+"filename": "person72_virus_133.jpeg",
+"label": 1,
+"sha256": "9723333b7edf849771fad4bba07c795399faf0622a7616243048aa8e099b0cdb"
+},
+{
+"split": "test",
+"filename": "person74_virus_135.jpeg",
+"label": 1,
+"sha256": "2ee206cb4d2e5948079e6cc90c63a498a147f0fd7a0a9565423ff96ab2f64867"
+},
+{
+"split": "test",
+"filename": "person75_virus_136.jpeg",
+"label": 1,
+"sha256": "16266d18a221e37f17d6e5ab982ed3fa73c557e461985fc1b1d345ac41d2a376"
+},
+{
+"split": "test",
+"filename": "person76_virus_138.jpeg",
+"label": 1,
+"sha256": "30b7022628438dbb20ba772b98c91cdfcfe83ece269dbd26c49c2040da3ef50e"
+},
+{
+"split": "test",
+"filename": "person78_bacteria_378.jpeg",
+"label": 1,
+"sha256": "bd0e541dba2a237d9b64da42694ad20f6ce712a14963c59d0ceea5c0bb5b0e6e"
+},
+{
+"split": "test",
+"filename": "person78_bacteria_380.jpeg",
+"label": 1,
+"sha256": "848804c80a1734592608a2486542659ec5631da9ac9ae408c23746cad84760cf"
+},
+{
+"split": "test",
+"filename": "person78_bacteria_381.jpeg",
+"label": 1,
+"sha256": "7f9ae693ffa90fdd4f58492a09ed5c8427008ccececb0c8c8a3c274da573884c"
+},
+{
+"split": "test",
+"filename": "person78_bacteria_382.jpeg",
+"label": 1,
+"sha256": "0480f5263f31eb3d5ae999644ec5a0fa62fd14abb340e66433fdf3d472ef2b2a"
+},
+{
+"split": "test",
+"filename": "person78_bacteria_384.jpeg",
+"label": 1,
+"sha256": "69f35b4024eb9e1fee97f923d4cce0a527004f2c08d13802281784584e6949b6"
+},
+{
+"split": "test",
+"filename": "person78_bacteria_385.jpeg",
+"label": 1,
+"sha256": "abebfa983db758f0d5fe2180efbccbb774b53ead648e3841f555604063233328"
+},
+{
+"split": "test",
+"filename": "person78_bacteria_386.jpeg",
+"label": 1,
+"sha256": "5a83e6bc4d54782dc8ca49d88535c8f687ba30e7256563ab8d0eea73a0af8eb9"
+},
+{
+"split": "test",
+"filename": "person78_bacteria_387.jpeg",
+"label": 1,
+"sha256": "2b3c8f515fc91379af16eec786b457520098eb426f05139ae556fdcf4582dbfc"
+},
+{
+"split": "test",
+"filename": "person78_virus_140.jpeg",
+"label": 1,
+"sha256": "abe75b761f1eb492282b525186e1be1a3ce87c2cdac9d259586d59c8d3289845"
+},
+{
+"split": "test",
+"filename": "person79_virus_148.jpeg",
+"label": 1,
+"sha256": "2afc2f379e583e0fb31c5c716aae17eeb4474bce6877b3a5520ccf686379a94a"
+},
+{
+"split": "test",
+"filename": "person80_bacteria_389.jpeg",
+"label": 1,
+"sha256": "3c602c9107cfb732b330c10e1ff3e19e758b156b5f264c7fdd7d4d7ecb09fb16"
+},
+{
+"split": "test",
+"filename": "person80_bacteria_390.jpeg",
+"label": 1,
+"sha256": "83461e88e3724156a393ad0eec6050d19f21b8bd8ee1f617b3a7e87bbe730252"
+},
+{
+"split": "test",
+"filename": "person80_bacteria_391.jpeg",
+"label": 1,
+"sha256": "f4c1d89032ab6a48a230c68804ee1c2f6af5b39bb71f6c0702961d3d2d631ab8"
+},
+{
+"split": "test",
+"filename": "person80_bacteria_392.jpeg",
+"label": 1,
+"sha256": "f121e90cc64bb16cb00e371fcd6514f1a83adcd6d0638a157bd686b4b208de27"
+},
+{
+"split": "test",
+"filename": "person80_bacteria_393.jpeg",
+"label": 1,
+"sha256": "38c5ae677385d4534f9f9dddcf6d4777aa992e9fec87b56cb2d068375c0a7218"
+},
+{
+"split": "test",
+"filename": "person82_bacteria_402.jpeg",
+"label": 1,
+"sha256": "b55b95e65ba8a7bcaf35f2d371570f5eef568fd1cac90aecd217461ffab14656"
+},
+{
+"split": "test",
+"filename": "person82_bacteria_403.jpeg",
+"label": 1,
+"sha256": "7ad2cdb376ffda676ee1ca1c336eaba2d2112d203c2cd39e133254c670933957"
+},
+{
+"split": "test",
+"filename": "person82_bacteria_404.jpeg",
+"label": 1,
+"sha256": "33c890471bde89ee5a6b3d1c952a88a9779b9b378d2bd6014743d6250e4b7569"
+},
+{
+"split": "test",
+"filename": "person82_bacteria_405.jpeg",
+"label": 1,
+"sha256": "3a57a155d04045e61da8bc56e0023041cfdbb4da8453f993a8ef7a85c02305a3"
+},
+{
+"split": "test",
+"filename": "person85_bacteria_417.jpeg",
+"label": 1,
+"sha256": "54563087fa730c11d0cab13a6187842b221e580b6b2ca0232809b84051dce475"
+},
+{
+"split": "test",
+"filename": "person85_bacteria_419.jpeg",
+"label": 1,
+"sha256": "e3290b03b61f7355055cbee5fb1baa169c6f6ccba65d1f26cb40c7f0e293fa02"
+},
+{
+"split": "test",
+"filename": "person85_bacteria_421.jpeg",
+"label": 1,
+"sha256": "53a8177667feecb01255b9568dc196a72d582d7d9f9b8c99fb64a97be10ed289"
+},
+{
+"split": "test",
+"filename": "person85_bacteria_422.jpeg",
+"label": 1,
+"sha256": "88db134f8ed2ebd30c9fe6c68a27cc1aaed1d112331fd37d55d3dcaa9e711eac"
+},
+{
+"split": "test",
+"filename": "person85_bacteria_423.jpeg",
+"label": 1,
+"sha256": "2dfe6ccd038830b4f9541b4afe8881e62535eef372c7d5753b19a449f8e95164"
+},
+{
+"split": "test",
+"filename": "person85_bacteria_424.jpeg",
+"label": 1,
+"sha256": "34c51022bd340b4c6fd477f2a0387d441fb3165c72dbfda83df40007c888bdcc"
+},
+{
+"split": "test",
+"filename": "person87_bacteria_433.jpeg",
+"label": 1,
+"sha256": "83c7d3854ca17014b17e47e6521478113045f8d75efa48af20fc2ebab817c2de"
+},
+{
+"split": "test",
+"filename": "person87_bacteria_434.jpeg",
+"label": 1,
+"sha256": "489d8b66af11426f8fa2bcb3bab07705e710d1fcdfd1a0e6c712f81d58fec9d5"
+},
+{
+"split": "test",
+"filename": "person90_bacteria_442.jpeg",
+"label": 1,
+"sha256": "636615e61d84abab159fe1c9133ffd76c449a44cb1713f089348e24619182789"
+},
+{
+"split": "test",
+"filename": "person90_bacteria_443.jpeg",
+"label": 1,
+"sha256": "44ace9c7e388cf75bf7788e16cd980532efcc8ca03cea000f0a790738e986c3f"
+},
+{
+"split": "test",
+"filename": "person91_bacteria_445.jpeg",
+"label": 1,
+"sha256": "58fdfd1b04e561ad2b290fdd4732166a4571c420bf014e57d5a9f6b71531ff1e"
+},
+{
+"split": "test",
+"filename": "person91_bacteria_446.jpeg",
+"label": 1,
+"sha256": "b3657fb48e0b020ab15f815c8af9e9ee809c9022fa423200b755665c972eadf6"
+},
+{
+"split": "test",
+"filename": "person91_bacteria_447.jpeg",
+"label": 1,
+"sha256": "6495df8d4e41024ddbe7d2d90576a9fd949050ca32d0dbdaaa2190bbe98eeeec"
+},
+{
+"split": "test",
+"filename": "person91_bacteria_448.jpeg",
+"label": 1,
+"sha256": "9999bcffb54f2563e8dc4c3f3b9a95f36e10af894d863414231ca61ce03947f9"
+},
+{
+"split": "test",
+"filename": "person91_bacteria_449.jpeg",
+"label": 1,
+"sha256": "d0426e7a6bc9cb0173f64d1dece755ea9ede4f53d5d7e2bb05f0ecc65c8d65bc"
+},
+{
+"split": "test",
+"filename": "person95_bacteria_463.jpeg",
+"label": 1,
+"sha256": "319ec51db243ce457578f57ef18515c7983dcb7543ce0b598c8c37da9df2f3f6"
+},
+{
+"split": "test",
+"filename": "person97_bacteria_468.jpeg",
+"label": 1,
+"sha256": "678f13f9bdabd6c132751185a5d5ab7553f9f400ff306743c6f9fcd2b09669ec"
+},
+{
+"split": "test",
+"filename": "person99_bacteria_473.jpeg",
+"label": 1,
+"sha256": "3d65a120bdd72cf9ba02c24c11d3e59a50e00e08a4795d11004b1c6d34df9f12"
+},
+{
+"split": "test",
+"filename": "person99_bacteria_474.jpeg",
+"label": 1,
+"sha256": "224e3dc54ef02ccf5991b58a115e4e23da48081e5ef7bfe46004852e91daa54e"
+}
+],
+"heldout": [
+{
+"split": "test",
+"filename": "IM-0006-0001.jpeg",
+"label": 0,
+"sha256": "3bd85f747e467c65bd1e85d2b31df31f328da767857763003a7825214280dfda"
+},
+{
+"split": "test",
+"filename": "IM-0007-0001.jpeg",
+"label": 0,
+"sha256": "b3527ee86d19cdb6dc6a36d7cea49c769b4ae4506d13c5914d617827708b931a"
+},
+{
+"split": "test",
+"filename": "IM-0010-0001.jpeg",
+"label": 0,
+"sha256": "3a6bbdc331d761fbc39e14a6e75ce3528152206ea2ee5d99a9ade459355080d4"
+},
+{
+"split": "test",
+"filename": "IM-0013-0001.jpeg",
+"label": 0,
+"sha256": "5a78ecdbdaf10b379e481dfde9abccdb7be44e5bb80956708c3686d4096b039c"
+},
+{
+"split": "test",
+"filename": "IM-0015-0001.jpeg",
+"label": 0,
+"sha256": "5090dceb61876e6c20b13a3a44fdb040983bbc8d3201242e95ffc765f6bcc93b"
+},
+{
+"split": "test",
+"filename": "IM-0019-0001.jpeg",
+"label": 0,
+"sha256": "5b54ec4420fd3047aa6641c9f4905aafbfe99924adb7afdf3fb017568e37a38b"
+},
+{
+"split": "test",
+"filename": "IM-0021-0001.jpeg",
+"label": 0,
+"sha256": "cc2b511eb5a8dc4e87ffd1eafa7ce91958140d4467e942cdc32dc6f35e49d864"
+},
+{
+"split": "test",
+"filename": "IM-0023-0001.jpeg",
+"label": 0,
+"sha256": "f5b375a9e55de193d57607ed029fcb26120703fb00dec69dc74ad3442a6fbd54"
+},
+{
+"split": "test",
+"filename": "IM-0025-0001.jpeg",
+"label": 0,
+"sha256": "9c9362820a864766b548872adc2ac75249b1ea74d6ac7939f9b4cfa5929bef3b"
+},
+{
+"split": "test",
+"filename": "IM-0027-0001.jpeg",
+"label": 0,
+"sha256": "6b3ca6c9dd04f1a9fe9f314aca48c53371b2523d242ecdcf2b095a24e4c3b38d"
+},
+{
+"split": "test",
+"filename": "IM-0029-0001.jpeg",
+"label": 0,
+"sha256": "80b2127ad335e653ef38923849dc5c6825ab928ae56ea8417b7149d600bcba26"
+},
+{
+"split": "test",
+"filename": "IM-0030-0001.jpeg",
+"label": 0,
+"sha256": "78dd3d634befda8b66d269ec8a9e31c68674720c321833188bd388152ddb0b24"
+},
+{
+"split": "test",
+"filename": "IM-0035-0001.jpeg",
+"label": 0,
+"sha256": "2a9b9fafd5000ad7478cd55f50c2492feae5f59c8f83e5ad2614e944a20556ee"
+},
+{
+"split": "test",
+"filename": "IM-0041-0001.jpeg",
+"label": 0,
+"sha256": "8364cf578ae615b3972283802ac3e95444f7aadeca123099c0f6e573aa380bc0"
+},
+{
+"split": "test",
+"filename": "IM-0045-0001.jpeg",
+"label": 0,
+"sha256": "56004f026d7893f7c20c737740e41f78954e6c2774c3c4eaa1d2ae2b2bc6b882"
+},
+{
+"split": "test",
+"filename": "IM-0050-0001.jpeg",
+"label": 0,
+"sha256": "2e88bac95d7f81b17f4d783dd61409481e14dc9229877c1a57b87e1b2081fcba"
+},
+{
+"split": "test",
+"filename": "IM-0061-0001.jpeg",
+"label": 0,
+"sha256": "267c6d376a99a1f13fbbd4b5e86aee33ab63cae21a19d5a12aebca1287303b69"
+},
+{
+"split": "test",
+"filename": "IM-0065-0001.jpeg",
+"label": 0,
+"sha256": "70bc01a4326058b25321ad1e2410258c213eb4992f9b93b940dd55ddfe58a952"
+},
+{
+"split": "test",
+"filename": "IM-0069-0001.jpeg",
+"label": 0,
+"sha256": "6802fb95816fa8e60596ed373ea5bb97c657056f32cce5ae4e09f663cde0c491"
+},
+{
+"split": "test",
+"filename": "IM-0070-0001.jpeg",
+"label": 0,
+"sha256": "c9e403e696d843a46c39f8a2ca22b0f66cada7c01c5d726414418fb591fe65bf"
+},
+{
+"split": "test",
+"filename": "IM-0071-0001.jpeg",
+"label": 0,
+"sha256": "abbe15892336cdfef05660a619550c40e9e9866001a18481852c244663c762c4"
+},
+{
+"split": "test",
+"filename": "IM-0075-0001.jpeg",
+"label": 0,
+"sha256": "9bb29f51f95100232c052c320169945a6f64b5eac6aee88b3124fbc5255e1344"
+},
+{
+"split": "test",
+"filename": "IM-0079-0001.jpeg",
+"label": 0,
+"sha256": "38e03d6fba9f711cca4a287429501eabf4e07ef6b541427e0de2732f51ce4229"
+},
+{
+"split": "test",
+"filename": "IM-0095-0001.jpeg",
+"label": 0,
+"sha256": "0923b42edc04fba6a7f1532024106b6c67cb293a8144ae7bdb06a68e79434f79"
+},
+{
+"split": "test",
+"filename": "IM-0097-0001.jpeg",
+"label": 0,
+"sha256": "5afa31f0e46b445f7cd47fba99057f863e89501167be218a057457a8df39fc76"
+},
+{
+"split": "test",
+"filename": "IM-0099-0001.jpeg",
+"label": 0,
+"sha256": "64ef120eb5f54473e5b9a130ecdc110b5b486192d2028448c453dab47a257f9a"
+},
+{
+"split": "test",
+"filename": "IM-0101-0001.jpeg",
+"label": 0,
+"sha256": "82dbd924dc27222176a78223adb91fcc77498493e41ed049901a465ad64cf4b9"
+},
+{
+"split": "test",
+"filename": "IM-0102-0001.jpeg",
+"label": 0,
+"sha256": "f240b0718555bdab2c4dfd342b831b55be8284243d057a2c3ad2a8ad9a2c012d"
+},
+{
+"split": "test",
+"filename": "IM-0103-0001.jpeg",
+"label": 0,
+"sha256": "2399707ead03e0f2824d43ba34b2a292e8c0fc3d204e3e2f6c783f846fe86fd8"
+},
+{
+"split": "test",
+"filename": "IM-0105-0001.jpeg",
+"label": 0,
+"sha256": "c9e59f4bfd42365640526b8622d6a7a04155eccfb4a6342f2018c193b956f714"
+},
+{
+"split": "test",
+"filename": "IM-0111-0001.jpeg",
+"label": 0,
+"sha256": "776b392f9584b6a545e53a6db39f62ad20b2ab1d11a140a9c29d147b1db25482"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0007-0001.jpeg",
+"label": 0,
+"sha256": "f145a2313f1c1485ea4a90328f5b769a5f82cc236bcc373295424b116cb113f1"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0013-0001.jpeg",
+"label": 0,
+"sha256": "3df4e8c3c267d8197f27cb2dbe86e648b252b3dc19b8713cf10268ccaa8cc895"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0019-0001.jpeg",
+"label": 0,
+"sha256": "1e054ed36680f5f2847833e9a877c6cfd364ee79b1eeb4a31d84729a1d5443eb"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0023-0001.jpeg",
+"label": 0,
+"sha256": "72a62fc947e3e1242cbf05b198df2af5cdcfc16e635a19c8251fe55bb3f19682"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0027-0001.jpeg",
+"label": 0,
+"sha256": "f00d5705774e1aa4e8e9adaca7ef2898f87fe4edfb95d0e52c77124629380e54"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0029-0001.jpeg",
+"label": 0,
+"sha256": "c9cd3a8672836a8518110a2ec734375ae571c4dca5e24ab6966462996dc8e58d"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0030-0001.jpeg",
+"label": 0,
+"sha256": "aa0d938780b50b9a8aeb01eef7909e217002f864d76f285b305387bb90c4bca7"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0035-0001.jpeg",
+"label": 0,
+"sha256": "c9377d511e1e9caed0105ec7d89f7a0fc987c36c91fbe62a96740d4381a6fd0a"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0041-0001.jpeg",
+"label": 0,
+"sha256": "305eaaac2c84183b99d7e07f9921288f4c6386dd745ff5b432430c82e44abfe7"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0045-0001.jpeg",
+"label": 0,
+"sha256": "f6349cca75a3e7317176139fa81448850a58824b07833eacf885cc19a59be81e"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0058-0001.jpeg",
+"label": 0,
+"sha256": "ddf72360a66af14c6340c12c0923d500c544274a83f45a5788650cea58e01420"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0066-0001.jpeg",
+"label": 0,
+"sha256": "8aa8b87473026fbe1c33d8070d3ccf49bc707915bf5699e9c57d00ec74afc1e3"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0079-0001.jpeg",
+"label": 0,
+"sha256": "1d14b06e9837eae4c935cec40198f32e00bca73a9db4b9e60389be1451250786"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0092-0001.jpeg",
+"label": 0,
+"sha256": "cf3f9750b05772842ef4a959a670cbe840886c9692ede25b2b10a3fb06b364e1"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0095-0001.jpeg",
+"label": 0,
+"sha256": "fae2085830a4c703c36348b3ccc2a5ddfd741c86f12dbef48d4a8a31726ae773"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0098-0001.jpeg",
+"label": 0,
+"sha256": "4fa1bfb759b7d3bda85b421d63a26d6e6ff7680b8a4f4c10543b4adf7b2c3af1"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0102-0001.jpeg",
+"label": 0,
+"sha256": "324acb29aaab5a2c3f665923d282a3c818079e88626e890524f7bf0946b7af2a"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0105-0001.jpeg",
+"label": 0,
+"sha256": "947eef7460bd26ce8fb72f78b704f23bb5228b843e4a8ad79705de220ae8f7c9"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0111-0001.jpeg",
+"label": 0,
+"sha256": "a0b5fa13796790f810053d29b055df832d288d4968d56a6544a91e681b28d28e"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0117-0001.jpeg",
+"label": 0,
+"sha256": "de3bd2a033b90621e42d7d1119536938b9249b4a0111fb3f9bb2de1eaac98007"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0123-0001.jpeg",
+"label": 0,
+"sha256": "1f5f318a79b80bdc09dcbed55e3e81d7d96e8567a2d25b6b7834c36cb26563f5"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0131-0001.jpeg",
+"label": 0,
+"sha256": "ed90a1ef9178a05e81b818d7c9fe2f646df184bedbf65272314dc26e6d780df2"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0132-0001.jpeg",
+"label": 0,
+"sha256": "06459d0427c0345671e853253d1b37b3b545db2379b267cac4345e310fc8cff8"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0139-0001.jpeg",
+"label": 0,
+"sha256": "ce041458395b1b9558a3e8d591bb01a867ebe1ba72bf5da8400be6c5cf84f729"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0141-0001.jpeg",
+"label": 0,
+"sha256": "09243f360dc56f8b5513afb152c348f41a2af0b47dd42c4e1f17713e6b6c36b3"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0145-0001.jpeg",
+"label": 0,
+"sha256": "6e88184bd28ba8cc47a2ae8f6de3a39fb464e8cc84564813a67c7209940f2ea8"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0171-0001.jpeg",
+"label": 0,
+"sha256": "01c0fd86393c1d436b164335ea4f020d44805f4d08ae9cae9adbd58ec79defc6"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0173-0001-0001.jpeg",
+"label": 0,
+"sha256": "409f0f6c0f8a5b8ed4e0645633b07812aff5991aaee75bbe48044711a55c7c2c"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0173-0001-0002.jpeg",
+"label": 0,
+"sha256": "409f0f6c0f8a5b8ed4e0645633b07812aff5991aaee75bbe48044711a55c7c2c"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0195-0001.jpeg",
+"label": 0,
+"sha256": "af834e66e009730c46830f2509dd3d6f3d8ceb6802c71a262e1508d4681b57ad"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0196-0001.jpeg",
+"label": 0,
+"sha256": "ef7114d4994b0a098e12de67936f05eb25132da93ed3c94546e6cf2ccd4ae6e4"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0198-0001.jpeg",
+"label": 0,
+"sha256": "ae69f58992cc54a9300b3c4d62f2665d5a1aa9586a884d12005275402ef64f38"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0219-0001.jpeg",
+"label": 0,
+"sha256": "f6d65bb18bd4e00b2a9fe844d0a15174d4a340b247a766342fa5011a7d3c85a8"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0229-0001.jpeg",
+"label": 0,
+"sha256": "077cfa804985c9032311725b347c44bde958fad7b78832a0fedad7f55c8410c6"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0232-0001.jpeg",
+"label": 0,
+"sha256": "4a76bf98637ae1b06f849b5dfc3b2d23d66310ed5a5739c583ede3a814e0bd8a"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0237-0001.jpeg",
+"label": 0,
+"sha256": "05f4dcb417b5aa7951b2ff9ad3523dc7740227ac1ebe8754f8004a5e2eaaa149"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0238-0001.jpeg",
+"label": 0,
+"sha256": "05e7a6e94e6d99fab5ce91a72f134ee113f294e76ab3c60baa878efd068fe85d"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0241-0001.jpeg",
+"label": 0,
+"sha256": "d45c9ed8961a3f8a7b17c82d81a13c98133a7a645d224aeab51f9f956d6b0ab1"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0249-0001.jpeg",
+"label": 0,
+"sha256": "38007785560d6e8cea27617e9029253e908071cc011e915b5a5ce3ba67d95dad"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0252-0001.jpeg",
+"label": 0,
+"sha256": "dbaaa32193cab6bb632894de309f77a8461377d00e1b112ddb056dd488a0f35d"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0259-0001.jpeg",
+"label": 0,
+"sha256": "a02101c8755bf752fa98418883553fb3a6328a37c779cbfcb83176a2621161af"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0267-0001.jpeg",
+"label": 0,
+"sha256": "098546dad09a43daea8b83c0ab00f5fc5c67812f83f23bee9d70224601d58c9d"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0271-0001.jpeg",
+"label": 0,
+"sha256": "265f3aeba7b3288d1af7d734c6bc1d106579cd8938d803bf540296f600f6503c"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0272-0001.jpeg",
+"label": 0,
+"sha256": "fe77f32d6b64c076fc88d9a5c2231fd9194cc213a7d99e6c926107cc289f30ec"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0273-0001.jpeg",
+"label": 0,
+"sha256": "c1efcd170c5209ba26f40d6986a9553c09df6460aec48574f2361c6b9957c709"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0274-0001.jpeg",
+"label": 0,
+"sha256": "78ace49aa81f1848ee990c333f5e91a54318204fad1e96d1cb59f6179c544779"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0275-0001.jpeg",
+"label": 0,
+"sha256": "dc8e4ef1321be066cb33056610b86d810e3487ddd6c33f2e100dfe104e877e40"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0276-0001.jpeg",
+"label": 0,
+"sha256": "515aa3cb01461c97520c3862635c490c485a3583446feaec8ad041cca1cc942f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0277-0001.jpeg",
+"label": 0,
+"sha256": "c5cafd2cd411da644d8065b9220e80483dbd1c1d533caff46451eec49a9500f1"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0278-0001.jpeg",
+"label": 0,
+"sha256": "a9c469bdfdde8c6b2d9430998a2d7208e66b1b26ee4dc15e217b65420f7d0f47"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0280-0001.jpeg",
+"label": 0,
+"sha256": "57bafccd0e069f50b3c91bd1b8e910a063d8884a424e09a0a54289675cd0acc4"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0283-0001.jpeg",
+"label": 0,
+"sha256": "fde2c3bf0d0d2d322085d5cbae374938f524d97d3467baf13ea46336d0140cc1"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0285-0001.jpeg",
+"label": 0,
+"sha256": "cdc4ea39809c180647f41077b2d07db67384e67637e57539b0258824c9e0dedf"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0286-0001.jpeg",
+"label": 0,
+"sha256": "71b35366b51ff0ec62a5667d3344795e30a5565af8ac70d5439735506cb281a4"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0288-0001.jpeg",
+"label": 0,
+"sha256": "cbade042d1c0fa596d87d6ad0456d5d3b675cf9ddcf9d608d09ad8b7f9372d30"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0292-0001.jpeg",
+"label": 0,
+"sha256": "220c68fda9b7f3e5b2194744215f0805a4bbb148c1c8a471635ec90857ecb1dc"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0294-0001.jpeg",
+"label": 0,
+"sha256": "ee8e1723150b134c363ebe73c684f1b2ca14fef58f3d0c179888089c64466938"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0297-0001.jpeg",
+"label": 0,
+"sha256": "5d79277ec0401a7d76f610d286f8322e1947a37aed6232f975a88b4bc429cf9f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0300-0001.jpeg",
+"label": 0,
+"sha256": "2306c4ea7f32bba10cc43056c2131acae2affc5de35b08e7c49f1ef6e7edc20d"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0305-0001.jpeg",
+"label": 0,
+"sha256": "048319d1dbffbad8a6f30497b2e544b4acff1d4ae28a2ab1550c008b4b3d33da"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0309-0001.jpeg",
+"label": 0,
+"sha256": "29039385c733d551e17bc1fe341b744019f448e2b7e5cecb33e678913fa6d349"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0310-0001.jpeg",
+"label": 0,
+"sha256": "5a38f254e14791b766c25df003a123132a39d0581c7f94f2f299546a67617788"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0311-0001.jpeg",
+"label": 0,
+"sha256": "7478bd7291180404aeb8fe5c1e471eee683ad7f8dc072b54c1a7afbbde50b646"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0315-0001.jpeg",
+"label": 0,
+"sha256": "7143be39d62dadbfe45dfd18280b1f4c77ae66102b4bd60bdb175fc04e80f50a"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0316-0001.jpeg",
+"label": 0,
+"sha256": "3021013407e3f4515b5c8e8800ca2cf84cc5e16392ebfdd75a660aa1b9761435"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0321-0001.jpeg",
+"label": 0,
+"sha256": "f2fce9977273b2ae4eeacdb287fe3cfaf0d94cbca0f4b90600a4a3d8861a74d7"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0325-0001.jpeg",
+"label": 0,
+"sha256": "55fa3dbaaf3bf3adc3a15a3a503cc5b3fb8840c8386ac81d61e7253fc850ff36"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0327-0001.jpeg",
+"label": 0,
+"sha256": "d475c68baf6e3339e4c461b62b7b680cabf736e84f047eb66535cd295bf634a8"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0329-0001.jpeg",
+"label": 0,
+"sha256": "e553d9b75330afd2b11238917f3d5978d09d461675921a42122959995cdbe7a0"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0331-0001.jpeg",
+"label": 0,
+"sha256": "2453213f313221f434a32efa550efa6be95c5c26b954d9616c32036a453a9ba6"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0333-0001.jpeg",
+"label": 0,
+"sha256": "23a6157210bf7a7f0df93de9e79e559b6767c1c72db0756d9af0e49046545903"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0335-0001.jpeg",
+"label": 0,
+"sha256": "b7050231acc393a641c84863e23f90abd0d53329dc879e731021200d6ca1854d"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0337-0001.jpeg",
+"label": 0,
+"sha256": "c1a7a5657a376fb2a4b29f1c07a96ffd78a7f3a5b60f34119dc9d553c72f77df"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0338-0001.jpeg",
+"label": 0,
+"sha256": "824b0f05051d3f3722320c5ec3a76690814970fc9c7ab2ad345a554a75e3e32b"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0339-0001.jpeg",
+"label": 0,
+"sha256": "c59214db2b419fc6226f1deab972c0f30be29e242b96cb918ca1620c903fa3e2"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0340-0001.jpeg",
+"label": 0,
+"sha256": "f751c09260461e5f7e1fa4d16b6f209c1435b9b92dfeb47464d3a7b323604c8b"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0343-0001.jpeg",
+"label": 0,
+"sha256": "bf3e13019a086a722c0cba29a602194df87e890e41db10b7a78d71415a493039"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0345-0001.jpeg",
+"label": 0,
+"sha256": "b1c317066405ebebe9c1f1dc687d5dc7a7f0198b86c35328df6b809d25d2ae95"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0346-0001.jpeg",
+"label": 0,
+"sha256": "6996504cf378e5eb39b3d84585cc895a4261434813747a3258e55d9399cb8862"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0347-0001.jpeg",
+"label": 0,
+"sha256": "06ddc86bac9b0c8b6fdabe8d1b69b6c9cd0dc5f0197a8cf9056d064ee84d8d64"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0348-0001.jpeg",
+"label": 0,
+"sha256": "d5d83bf9cd371fc57cbdb96332857d4863fbc0557ed6b54648016f472121af7c"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0349-0001.jpeg",
+"label": 0,
+"sha256": "9d666ee1972f5842bdcf77bc7761e8bf41edc37d8edf55d2aead0ccf83013106"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0350-0001.jpeg",
+"label": 0,
+"sha256": "f4011ac2ad4623b36aaf9a795e47232c62fbaa6071171903024b2df94ef9b37e"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0352-0001.jpeg",
+"label": 0,
+"sha256": "1aa2861aa60a0a03d23a55b81c50a186f2e05fc51bd47c22d03598211c293102"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0361-0001.jpeg",
+"label": 0,
+"sha256": "1c66b1830670a0d1aee471f6feba5af84d7f2926888b14f3c654306b18c0404c"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0362-0001.jpeg",
+"label": 0,
+"sha256": "f011b4b662848d2d01523dcf0eabe6baf452f7c08c8b8f3b63f4ddc75b3d609e"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0364-0001.jpeg",
+"label": 0,
+"sha256": "462097a224b7f412afb0f207fa41f40b154c6faa3ad31ed909d7b8e7ec2f012d"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0366-0001.jpeg",
+"label": 0,
+"sha256": "6a5d7c01e9c96d53057727eb217858bdcfabf897cc2e84cae67098cc13d9763f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0368-0001.jpeg",
+"label": 0,
+"sha256": "8060f372fac1fb77a5a8b7d3c289cf0dd86c97ead772adbdc3ba8963b8ce147f"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0370-0001.jpeg",
+"label": 0,
+"sha256": "7836079645f02303e7217355eb1c183e013647b0a1b4c7e5321092fb36fd9783"
+},
+{
+"split": "test",
+"filename": "NORMAL2-IM-0380-0001.jpeg",
+"label": 0,
+"sha256": "89c833b6840bc1849bb5995fb8adf7ece83e5d4a3a2d12808ba7329ee2200bb4"
+},
+{
+"split": "test",
+"filename": "person100_bacteria_475.jpeg",
+"label": 1,
+"sha256": "4ba221b94dc77ef2e3663231b816fcf07d411067e8d09b40e72e707bc157c4cd"
+},
+{
+"split": "test",
+"filename": "person100_bacteria_477.jpeg",
+"label": 1,
+"sha256": "6211aa5bb73c2aa1d598bf2ebe7c14ac6617552c031523c1c73c9528f2d6b2e3"
+},
+{
+"split": "test",
+"filename": "person100_bacteria_478.jpeg",
+"label": 1,
+"sha256": "3f1901f20df399964f8d97cc0934d7f7bac0bae59f10cb3de6b6459951b7cd26"
+},
+{
+"split": "test",
+"filename": "person100_bacteria_479.jpeg",
+"label": 1,
+"sha256": "0267d78a39cae2c3712d164db1e8cf595d9bb7849c571099cc58506f0d83ab9b"
+},
+{
+"split": "test",
+"filename": "person100_bacteria_480.jpeg",
+"label": 1,
+"sha256": "f8c572657757dea93f65945f1d46dc57f7f6bcf486b2c64b8b14fa657de8aa74"
+},
+{
+"split": "test",
+"filename": "person100_bacteria_481.jpeg",
+"label": 1,
+"sha256": "63694e1aa710af50609034b36fa5ba449bd0cb74570be6b370c6518fbad3ec07"
+},
+{
+"split": "test",
+"filename": "person100_bacteria_482.jpeg",
+"label": 1,
+"sha256": "4d47cf537a11260253e4f7209234a6d4bb19153ba4eb6eb979ca597af74b9712"
+},
+{
+"split": "test",
+"filename": "person101_bacteria_483.jpeg",
+"label": 1,
+"sha256": "9bf2593745508f3a928790d0960c1839f54162163fca695c8592b2c40f24e184"
+},
+{
+"split": "test",
+"filename": "person101_bacteria_484.jpeg",
+"label": 1,
+"sha256": "b4dfd127dcb0306a38e10006b06066c49dbb7b8d90b36462dd3ca7d368463dc7"
+},
+{
+"split": "test",
+"filename": "person101_bacteria_485.jpeg",
+"label": 1,
+"sha256": "4bc44b50e807ef8dbfe2f8c9fdfaefc4a2e84f64928dac37854309b0187191f8"
+},
+{
+"split": "test",
+"filename": "person101_bacteria_486.jpeg",
+"label": 1,
+"sha256": "7598c6cb9617667da1fd97858c181d4e4379f4dec019d40c859fcefc3da3b4da"
+},
+{
+"split": "test",
+"filename": "person108_bacteria_504.jpeg",
+"label": 1,
+"sha256": "5cde756baf9823a08cb8928d9f3eebd2b82814439e3444aad7abbd9427f41d6a"
+},
+{
+"split": "test",
+"filename": "person108_bacteria_506.jpeg",
+"label": 1,
+"sha256": "7d674d50a020c24a9b93784d6b7458f55e649bf057f79cc153ca0b6a9b5c7102"
+},
+{
+"split": "test",
+"filename": "person108_bacteria_507.jpeg",
+"label": 1,
+"sha256": "250f7244fabf48c6b580775b7496e9c3b8e0feccbe64b0a0d4cbdaebe789da23"
+},
+{
+"split": "test",
+"filename": "person108_bacteria_511.jpeg",
+"label": 1,
+"sha256": "bc5b4787665f5bee1dfe5085343ebbce2bb44871ad905c48e258d912708ce3e3"
+},
+{
+"split": "test",
+"filename": "person109_bacteria_512.jpeg",
+"label": 1,
+"sha256": "d9eabac265b7907ecde7a6da3e8985a8e32da9b6193111c46e99d0c87c2d70b5"
+},
+{
+"split": "test",
+"filename": "person109_bacteria_513.jpeg",
+"label": 1,
+"sha256": "c790488952e063cce879027b7240f16bbdc62979e522d73a0cca9915e12cdd8d"
+},
+{
+"split": "test",
+"filename": "person109_bacteria_517.jpeg",
+"label": 1,
+"sha256": "adb515f47df3b73ec7fe2fcc8028cedfca37dfc5de003f6a0b69be36df34a67e"
+},
+{
+"split": "test",
+"filename": "person109_bacteria_519.jpeg",
+"label": 1,
+"sha256": "92fd4e927f5890b50c599c64ae4dac352ef71387d5473a30dc80d35a3de18a32"
+},
+{
+"split": "test",
+"filename": "person109_bacteria_522.jpeg",
+"label": 1,
+"sha256": "3081cc3bd2747eadc0a9a8073d69c3daebf1543d3b661348731224d1b290d429"
+},
+{
+"split": "test",
+"filename": "person109_bacteria_523.jpeg",
+"label": 1,
+"sha256": "4b4fb2cf430094c9f7797661961a9ed7f46f03c15a199b8d12893517e8069747"
+},
+{
+"split": "test",
+"filename": "person109_bacteria_526.jpeg",
+"label": 1,
+"sha256": "a900b15067cac7da0eb5f34e535d6cb28cf606fd202f95e0711da97e3ef74e4e"
+},
+{
+"split": "test",
+"filename": "person109_bacteria_527.jpeg",
+"label": 1,
+"sha256": "49cd860731316213f4918762f6aee8e1d8c2e2865e75532746d8980cb4d5349c"
+},
+{
+"split": "test",
+"filename": "person109_bacteria_528.jpeg",
+"label": 1,
+"sha256": "a6e548fca86a28ba0d6c1bfeb2763772f908438f265161c2db595a6f70e2162d"
+},
+{
+"split": "test",
+"filename": "person10_virus_35.jpeg",
+"label": 1,
+"sha256": "f94ea6ba762ada33f1b9a3f159fa7c9d1f3f2c6cb01fcdae85da4c8974b3de8e"
+},
+{
+"split": "test",
+"filename": "person111_bacteria_533.jpeg",
+"label": 1,
+"sha256": "5e3c7efbcfdb64e434c0e8918c255d628e6a2f49c10895e0625db0c92739cea2"
+},
+{
+"split": "test",
+"filename": "person111_bacteria_534.jpeg",
+"label": 1,
+"sha256": "e8efad1a979775a6b6994ab48012350e52ef3df231270098f6623a36443eb84f"
+},
+{
+"split": "test",
+"filename": "person111_bacteria_535.jpeg",
+"label": 1,
+"sha256": "db492a84153e4577ec5e7d157d4415c60cd5ab9a93209be00e53e8e9a5d373c2"
+},
+{
+"split": "test",
+"filename": "person111_bacteria_536.jpeg",
+"label": 1,
+"sha256": "ed9dc08ee056f345a6cbdd2d516d2aada0c890724431b8b119a66a62cd0d8f0a"
+},
+{
+"split": "test",
+"filename": "person111_bacteria_537.jpeg",
+"label": 1,
+"sha256": "b6de73f48cdaa98ebddc06c859b44efafac3dcebfcbba70f0f8ab741c2897ecf"
+},
+{
+"split": "test",
+"filename": "person112_bacteria_538.jpeg",
+"label": 1,
+"sha256": "95903d22cd947a2f04e667949cfbade973aedbf90e8e482159746e88838d33cf"
+},
+{
+"split": "test",
+"filename": "person112_bacteria_539.jpeg",
+"label": 1,
+"sha256": "5389275ad14e1e7a421076129060b69bdea9f3bcc66501575958885cd7de57c7"
+},
+{
+"split": "test",
+"filename": "person113_bacteria_540.jpeg",
+"label": 1,
+"sha256": "23d5f0551404749a0be4a8c2936233a0fbe9a82ac9cca685a0f889478816d3ce"
+},
+{
+"split": "test",
+"filename": "person113_bacteria_541.jpeg",
+"label": 1,
+"sha256": "5cc7656071427f80932c4ee0d95621c63d6d0c942b19f5ee4a318fc5e2190918"
+},
+{
+"split": "test",
+"filename": "person113_bacteria_542.jpeg",
+"label": 1,
+"sha256": "e9b5f3891ac7c4aad81cf62c546abcdd65e4b2926fccd700efe15623b5c2f914"
+},
+{
+"split": "test",
+"filename": "person113_bacteria_543.jpeg",
+"label": 1,
+"sha256": "ec268bf2a879fc777e2e098ce07d02fc417c89e7f8740d81d514210296157ab6"
+},
+{
+"split": "test",
+"filename": "person114_bacteria_544.jpeg",
+"label": 1,
+"sha256": "9546e0d9e94bbb9864048893a3aa18da9ec9c4164dc73847a0b5ad87a130a13e"
+},
+{
+"split": "test",
+"filename": "person114_bacteria_545.jpeg",
+"label": 1,
+"sha256": "caf22e4a76fa9134aa134a49048b747a231dab8b649417db8baf5906c91de2c0"
+},
+{
+"split": "test",
+"filename": "person114_bacteria_546.jpeg",
+"label": 1,
+"sha256": "2905ac37d1d461c04eaf4e8a2f77dba7c1359dc65245ceb6aef038e7cc6b684e"
+},
+{
+"split": "test",
+"filename": "person120_bacteria_570.jpeg",
+"label": 1,
+"sha256": "8271bfe1fd3cb71cef665dee7b81c504100fd39d5a8f4773271d5b88e6bfe357"
+},
+{
+"split": "test",
+"filename": "person120_bacteria_571.jpeg",
+"label": 1,
+"sha256": "9377ed8bdadc2bdc419dffff2aea216c7c6e105056e770c8ed403a75a3add848"
+},
+{
+"split": "test",
+"filename": "person120_bacteria_572.jpeg",
+"label": 1,
+"sha256": "e12be3757ca18144f9eb0fbe227d81288ae1426f705f6b8a89738e469cc80fb5"
+},
+{
+"split": "test",
+"filename": "person120_bacteria_573.jpeg",
+"label": 1,
+"sha256": "c8e2d6cafb30abdc8d8d96403ab24651941dc17e413e35754b5e628b2e105592"
+},
+{
+"split": "test",
+"filename": "person121_bacteria_575.jpeg",
+"label": 1,
+"sha256": "8bed19f38664c54aa99f262a6abeba8cc4f375517be8511f33f53a30e6a2c2a5"
+},
+{
+"split": "test",
+"filename": "person121_bacteria_576.jpeg",
+"label": 1,
+"sha256": "09206ffe61816d99e86380ccb6e2ebbff60ca2194d814a483f628690c739551e"
+},
+{
+"split": "test",
+"filename": "person121_bacteria_578.jpeg",
+"label": 1,
+"sha256": "a3564ad0ed801e8922f7ce0aa50818f10fb0237a890c3877ffe20303e0145022"
+},
+{
+"split": "test",
+"filename": "person121_bacteria_579.jpeg",
+"label": 1,
+"sha256": "fba243905f3ed0b8762bad00ec03b7eb19b08926c8f43340269dc34f553fadc0"
+},
+{
+"split": "test",
+"filename": "person121_bacteria_580.jpeg",
+"label": 1,
+"sha256": "a8f6304392d7129ad12a36e6455bd411e99cf2aae896adda330c963b413cafc0"
+},
+{
+"split": "test",
+"filename": "person122_bacteria_581.jpeg",
+"label": 1,
+"sha256": "4da1a85fe9c8124147d1f455f6242c71e61d29d41e41f4821f5e562363dc349d"
+},
+{
+"split": "test",
+"filename": "person122_bacteria_582.jpeg",
+"label": 1,
+"sha256": "f71f62fce969fe995d17ee14e1ba04e660f02d25856dadfe07955a5526c2282d"
+},
+{
+"split": "test",
+"filename": "person122_bacteria_583.jpeg",
+"label": 1,
+"sha256": "59e4e97f7aa8247cb30db9b2d420f041a54f551db0f9a7729adf3ca5ee595428"
+},
+{
+"split": "test",
+"filename": "person122_bacteria_584.jpeg",
+"label": 1,
+"sha256": "3a846563f2ef495c06bdf489a303c94ef1f053e81bf08d72206f34c0b9e2e85b"
+},
+{
+"split": "test",
+"filename": "person122_bacteria_585.jpeg",
+"label": 1,
+"sha256": "642a44334d7ce7df9eb46aa4f31feed64c84cf42c69fa61f1695bff6e82f518a"
+},
+{
+"split": "test",
+"filename": "person122_bacteria_586.jpeg",
+"label": 1,
+"sha256": "fc68bc09adb06a3180fd9e026262584bb134d1e99cbf3a1ea55bee636db4911d"
+},
+{
+"split": "test",
+"filename": "person123_bacteria_587.jpeg",
+"label": 1,
+"sha256": "efa4acbe5526a3e3bc5c07609b856bc03bb2e7f0b3af2130623c4f348b49a78b"
+},
+{
+"split": "test",
+"filename": "person124_bacteria_589.jpeg",
+"label": 1,
+"sha256": "1e4bf30a6971d6d11a6e8beb9a706b9896ee03ccbec3f734d85ea6f7361e0f7b"
+},
+{
+"split": "test",
+"filename": "person124_bacteria_590.jpeg",
+"label": 1,
+"sha256": "1b5f50ac94b54e151709f82620d09658a2b50256799d662c8bae65f5f612f75e"
+},
+{
+"split": "test",
+"filename": "person124_bacteria_591.jpeg",
+"label": 1,
+"sha256": "26f20a46eef3d4f62ee9861cc9a3be0f814f2b781bce06e9b6744807f855393f"
+},
+{
+"split": "test",
+"filename": "person124_bacteria_592.jpeg",
+"label": 1,
+"sha256": "029868c1f29b8203a23e36cccc7e9924998ca9726c0c1755c13afb580227b0d4"
+},
+{
+"split": "test",
+"filename": "person125_bacteria_594.jpeg",
+"label": 1,
+"sha256": "603b7db1059ef074156009eb1d6ca099ddb72bc6366f06e904d7f0439e04df63"
+},
+{
+"split": "test",
+"filename": "person125_bacteria_595.jpeg",
+"label": 1,
+"sha256": "b935d180c82798bb8eaa9ab7b37eadec3a8d7eda3bdafa1d9925754d500c261e"
+},
+{
+"split": "test",
+"filename": "person126_bacteria_598.jpeg",
+"label": 1,
+"sha256": "f08a120ad4440206393b5abee732ce7a23097a2ac225f55c268b175bc252f7cf"
+},
+{
+"split": "test",
+"filename": "person126_bacteria_599.jpeg",
+"label": 1,
+"sha256": "8abd24adc883d2ce8e600cde0146d4cd91a1301f9e4de3a93e221b97a0c6d784"
+},
+{
+"split": "test",
+"filename": "person126_bacteria_600.jpeg",
+"label": 1,
+"sha256": "0011f2ca9802c97b1f1b83f5aa8458a3a3a39239809aefdbd251f3a026058e13"
+},
+{
+"split": "test",
+"filename": "person127_bacteria_602.jpeg",
+"label": 1,
+"sha256": "ddfca2cec363f34db64a502b03e8a354c43e564a93453b8564695e01f3400be5"
+},
+{
+"split": "test",
+"filename": "person127_bacteria_603.jpeg",
+"label": 1,
+"sha256": "7cb8e0b24bbbff1f5f956bd0139a0a8dc9c687706656a0f7597fd1d8ccb21654"
+},
+{
+"split": "test",
+"filename": "person127_bacteria_604.jpeg",
+"label": 1,
+"sha256": "9d6f4fa9ea33c9f09017c47c20d6c56016936ee8553d0a197fbaa2e577be1ac5"
+},
+{
+"split": "test",
+"filename": "person130_bacteria_623.jpeg",
+"label": 1,
+"sha256": "96c522cc35ed96ff42ce07a929cdae18ac5329ac8609045092590e06fe2ce600"
+},
+{
+"split": "test",
+"filename": "person130_bacteria_625.jpeg",
+"label": 1,
+"sha256": "b3738f2a02b544985c777dfcbdd2a4b9e30653fe141948d4b928f9dd2c387fe4"
+},
+{
+"split": "test",
+"filename": "person130_bacteria_626.jpeg",
+"label": 1,
+"sha256": "4fe38d5a63b1458b405c2f0a848d148975d3ce5f11ed73c09b90c88d36fe69b8"
+},
+{
+"split": "test",
+"filename": "person130_bacteria_627.jpeg",
+"label": 1,
+"sha256": "d4584b439945298631fc0086440bfe5b1fd35ee80817fe550643a7fc401c36e5"
+},
+{
+"split": "test",
+"filename": "person130_bacteria_628.jpeg",
+"label": 1,
+"sha256": "66cc7864b04b414f77eb85588785a60bf816a691036fc2a625a3d32c4fb4c593"
+},
+{
+"split": "test",
+"filename": "person131_bacteria_629.jpeg",
+"label": 1,
+"sha256": "9ff8f29324e9c768ee88a52ca973d7b0b7d637151f35cdf941bb10d28dbf96e2"
+},
+{
+"split": "test",
+"filename": "person132_bacteria_632.jpeg",
+"label": 1,
+"sha256": "7e4ae8516816db7f3e0362b42ebd98a3a0f244e462ffdffce74ec7beff17b44b"
+},
+{
+"split": "test",
+"filename": "person133_bacteria_633.jpeg",
+"label": 1,
+"sha256": "581cea301c5cafe94e8227e331df2a2d978182860df695e5de89c9b3ac908fce"
+},
+{
+"split": "test",
+"filename": "person133_bacteria_634.jpeg",
+"label": 1,
+"sha256": "21523b6098d884e1f353f1c52d550d6b1f2b14ffad3921c1f81a550d4e1455d7"
+},
+{
+"split": "test",
+"filename": "person133_bacteria_635.jpeg",
+"label": 1,
+"sha256": "463177af6a7e92bb5f053439a02ef42f8a45bb9e35a89029122d207efc489ee0"
+},
+{
+"split": "test",
+"filename": "person133_bacteria_637.jpeg",
+"label": 1,
+"sha256": "e774345235c214265486616672c37cf38cab1d3e346d3e6b062b2eeadfb9727f"
+},
+{
+"split": "test",
+"filename": "person133_bacteria_638.jpeg",
+"label": 1,
+"sha256": "de151bb7d4295ba22229d9785fc39739b3f2ca387b10dd7be661528f494b1db4"
+},
+{
+"split": "test",
+"filename": "person138_bacteria_657.jpeg",
+"label": 1,
+"sha256": "2e0943d7b802f3f6bbcf0b99fd0550ef28cacd543a2bca67df83a044b463dc41"
+},
+{
+"split": "test",
+"filename": "person138_bacteria_658.jpeg",
+"label": 1,
+"sha256": "63a00ee7d314d371f9d64fcb7eb7ff84b77e5bab4d27bb3ebdf42a48396cb106"
+},
+{
+"split": "test",
+"filename": "person138_bacteria_659.jpeg",
+"label": 1,
+"sha256": "7a0708d6c4bd9c52746a820626f5a9333fe13a6ebd69e28232b28bc605b40d67"
+},
+{
+"split": "test",
+"filename": "person139_bacteria_661.jpeg",
+"label": 1,
+"sha256": "d80acd304d95db0d453b874bcb18f18e97b90954a767ca6b14a21bccc4687b61"
+},
+{
+"split": "test",
+"filename": "person139_bacteria_662.jpeg",
+"label": 1,
+"sha256": "ae7d1e6fb914590f4fddcfde63fc7cdc4483e8d4deeb8ab542a05dc76a3c4e2f"
+},
+{
+"split": "test",
+"filename": "person139_bacteria_663.jpeg",
+"label": 1,
+"sha256": "4028e73f34459e8d430f372288b5206936a67c099aa95507bea2136009b8ad85"
+},
+{
+"split": "test",
+"filename": "person139_bacteria_664.jpeg",
+"label": 1,
+"sha256": "b38df16f973cd6b70537fdc4097f29bb05677557dd05c924b5fd7c8d8d308ab3"
+},
+{
+"split": "test",
+"filename": "person139_bacteria_665.jpeg",
+"label": 1,
+"sha256": "9ca185ee893a2c6bf5a1f88c74bcdb0923df1391d34d72db78a2547fa5629a05"
+},
+{
+"split": "test",
+"filename": "person139_bacteria_666.jpeg",
+"label": 1,
+"sha256": "1454a05d539624c11b2442e90eb9f31759a9c8792febf07b456fa2368793a19e"
+},
+{
+"split": "test",
+"filename": "person141_bacteria_670.jpeg",
+"label": 1,
+"sha256": "f5ff6456f9d0f128e7b6dd1fe6ef68d8eeae15c027832d59e837df4ca670cffd"
+},
+{
+"split": "test",
+"filename": "person141_bacteria_676.jpeg",
+"label": 1,
+"sha256": "fd64770cc021969fdb17b762af9d814ccac166e9307d6f5a02b34efd53881a62"
+},
+{
+"split": "test",
+"filename": "person141_bacteria_677.jpeg",
+"label": 1,
+"sha256": "231bac0d3ce7a26dbddba629e18cca0a3745955cd9723631e9c0b33cd8bbf646"
+},
+{
+"split": "test",
+"filename": "person141_bacteria_678.jpeg",
+"label": 1,
+"sha256": "5c7b1c6e1e67643f463d6739c26c836034921f3be6af14f2812fd1a015e0f83f"
+},
+{
+"split": "test",
+"filename": "person141_bacteria_681.jpeg",
+"label": 1,
+"sha256": "821de117ac8ee8d2e0597898a39f0d2811f5c3682338776c8ed987814d89f0ae"
+},
+{
+"split": "test",
+"filename": "person142_bacteria_682.jpeg",
+"label": 1,
+"sha256": "6a4500423ffa0fb8a6ca247f743c13e32ec06ef948add8761aee2ce4a83442c3"
+},
+{
+"split": "test",
+"filename": "person142_bacteria_683.jpeg",
+"label": 1,
+"sha256": "5d776a77b2672593c84ac741226191e1615b82faa28b428300a3de53143afed7"
+},
+{
+"split": "test",
+"filename": "person142_bacteria_684.jpeg",
+"label": 1,
+"sha256": "5ad7f6a8f06ee22534836363da002b306ae774a1237a71b10e71077fe94c64c8"
+},
+{
+"split": "test",
+"filename": "person144_bacteria_690.jpeg",
+"label": 1,
+"sha256": "8d308d97e4c91ae0b09ad353f315681711841a336e947bfeb0fea58ce13ef9cf"
+},
+{
+"split": "test",
+"filename": "person145_bacteria_696.jpeg",
+"label": 1,
+"sha256": "c566cede8d4c6a854148adc5cf22f141dfb0bd8f71a9ba456cb40304acd6479e"
+},
+{
+"split": "test",
+"filename": "person146_bacteria_700.jpeg",
+"label": 1,
+"sha256": "f1dcf91e1a2e7dc1560376a030b7aec076ad71cad2f98fdb84ff90e75eba0ae5"
+},
+{
+"split": "test",
+"filename": "person146_bacteria_703.jpeg",
+"label": 1,
+"sha256": "499d00ab891b5044cd2eb2c861594299a1f26cdab9c20f8e818405e8bac7e8c6"
+},
+{
+"split": "test",
+"filename": "person146_bacteria_704.jpeg",
+"label": 1,
+"sha256": "d37b22926539a026feacff794cfa34a1c27142738acfeb67d6de7fddc5de049b"
+},
+{
+"split": "test",
+"filename": "person151_bacteria_718.jpeg",
+"label": 1,
+"sha256": "fea046d013a42240a5f33f532730a3c3f55f0ff29e01ddd47ad6ac60bf7cc9bf"
+},
+{
+"split": "test",
+"filename": "person154_bacteria_728.jpeg",
+"label": 1,
+"sha256": "1120184e63aa90eb602383a4fdcbd2204361bb30d0c67667fb8d1a90a1ccff69"
+},
+{
+"split": "test",
+"filename": "person155_bacteria_729.jpeg",
+"label": 1,
+"sha256": "ab4e18819ae7b9cd0fdf6713a30162323b24760c006cc579abf5251520383281"
+},
+{
+"split": "test",
+"filename": "person155_bacteria_730.jpeg",
+"label": 1,
+"sha256": "6dd4b9a8b4e255e2f926cacfee5d1bde3955a553e78fdcdb86de2087afc7783f"
+},
+{
+"split": "test",
+"filename": "person155_bacteria_731.jpeg",
+"label": 1,
+"sha256": "f32758e58a71c948e2fb37c76f6ae7949a6ee138fded16ffa06dab3b96497fb5"
+},
+{
+"split": "test",
+"filename": "person158_bacteria_742.jpeg",
+"label": 1,
+"sha256": "5c9cf440cd9d76c59b84774d70a467340c186f6b58297a66f06abac2eaae8f02"
+},
+{
+"split": "test",
+"filename": "person158_bacteria_743.jpeg",
+"label": 1,
+"sha256": "df5e1f039f2ac0511ce3b67ed47c0f260bc541553f507917a897919185bfcb69"
+},
+{
+"split": "test",
+"filename": "person158_bacteria_744.jpeg",
+"label": 1,
+"sha256": "8f12bb6b084d8a992947226d69fbc96c050bd683686944ac1a224a613815f4d9"
+},
+{
+"split": "test",
+"filename": "person158_bacteria_745.jpeg",
+"label": 1,
+"sha256": "52856ee9c64f61fba5aaf2bf40bb189a5b233e1cf6cd3d025dd20673c500016d"
+},
+{
+"split": "test",
+"filename": "person1608_virus_2786.jpeg",
+"label": 1,
+"sha256": "21f658d0d13ec8915d87d7861fa04b1040d22773c99f2b0023524a3ca5e87620"
+},
+{
+"split": "test",
+"filename": "person1610_virus_2793.jpeg",
+"label": 1,
+"sha256": "836d75422594412235dbb7ae0902f7b7bd9416580ae67895d568e54f7ff55288"
+},
+{
+"split": "test",
+"filename": "person1612_virus_2797.jpeg",
+"label": 1,
+"sha256": "63cd01e8c01d299129a69567cf4b3bff77eef1edc0ffa7aef00068371a107b3d"
+},
+{
+"split": "test",
+"filename": "person1612_virus_2798.jpeg",
+"label": 1,
+"sha256": "50e5be4e3211ed4f9aef99359e22bbf3f6f9f6e32063b11f7daa7af88d58de92"
+},
+{
+"split": "test",
+"filename": "person1618_virus_2805.jpeg",
+"label": 1,
+"sha256": "ef40a4d6800faaf5936ab38dcd13fecd1837fa03e7f188899445c2a3c8042dca"
+},
+{
+"split": "test",
+"filename": "person1619_virus_2806.jpeg",
+"label": 1,
+"sha256": "6fa6df716e124252e68155844e3394e1be0cea44cb676d274f5693fdf1825eb2"
+},
+{
+"split": "test",
+"filename": "person1620_virus_2807.jpeg",
+"label": 1,
+"sha256": "381f2366b3646702b95997e0fe8def6a30abd4b905564f58188aa3422945c072"
+},
+{
+"split": "test",
+"filename": "person1622_virus_2810.jpeg",
+"label": 1,
+"sha256": "c536683b588066d0eb7f6978f58801887c668ff718c3a5bbd75110440dfa25f4"
+},
+{
+"split": "test",
+"filename": "person1623_virus_2813.jpeg",
+"label": 1,
+"sha256": "bd44c025ae3237da3023732c0b781b335ee4248b3b56daf97070a60829136585"
+},
+{
+"split": "test",
+"filename": "person1628_virus_2821.jpeg",
+"label": 1,
+"sha256": "271a66911654f15b1359187c7053892d31807a60bc0496efe7f2e15556c2923f"
+},
+{
+"split": "test",
+"filename": "person1628_virus_2822.jpeg",
+"label": 1,
+"sha256": "d93de48df27923f610c658c1466b6847aae43ecb40400f0cc8016eab55e46c0b"
+},
+{
+"split": "test",
+"filename": "person1631_virus_2826.jpeg",
+"label": 1,
+"sha256": "728d220a07f9f9b16429b994f967f68161b0517c156c8bd59dd67483beb8b42a"
+},
+{
+"split": "test",
+"filename": "person1632_virus_2827.jpeg",
+"label": 1,
+"sha256": "7b70798d512ca2b35863bb26d055dbeb54cc7072055ca2a685628fcf559dc876"
+},
+{
+"split": "test",
+"filename": "person1635_virus_2831.jpeg",
+"label": 1,
+"sha256": "c6b594f6622c719ac42507f37a5c79159fffd37614e0b95ec8231ad579669421"
+},
+{
+"split": "test",
+"filename": "person1640_virus_2839.jpeg",
+"label": 1,
+"sha256": "d3527702d37fa587f5599decd419d52f3da522cb530b5105ac7308ca6ba7501e"
+},
+{
+"split": "test",
+"filename": "person1642_virus_2842.jpeg",
+"label": 1,
+"sha256": "eaa55d0dfa5277980d49e932a5eb49eb0bfb7955f9e45493870f673e847b2400"
+},
+{
+"split": "test",
+"filename": "person1643_virus_2843.jpeg",
+"label": 1,
+"sha256": "53da48724274c306f73adbe66565ed9cbea3cf57e45465442a6ec2ea0e6fd311"
+},
+{
+"split": "test",
+"filename": "person1644_virus_2844.jpeg",
+"label": 1,
+"sha256": "00b902736ee2da017487edd348d27b1bdef2ba5bec89039b8be42af5f97d6401"
+},
+{
+"split": "test",
+"filename": "person1650_virus_2852.jpeg",
+"label": 1,
+"sha256": "f96e8ccf0357f1e0cd669b65fa63ecc2fe4522aae3e2d7f39dcdec7c46612870"
+},
+{
+"split": "test",
+"filename": "person1650_virus_2854.jpeg",
+"label": 1,
+"sha256": "77984637bb9a929c789934f27ddc991e7807c6ad8fdcaee0fa37619e412ea2c9"
+},
+{
+"split": "test",
+"filename": "person1651_virus_2855.jpeg",
+"label": 1,
+"sha256": "12d1f61650c0cc88af53f4e68ecc54893632e73855d56f776dbae5a911f04d0b"
+},
+{
+"split": "test",
+"filename": "person1657_virus_2864.jpeg",
+"label": 1,
+"sha256": "0dde6f12edf2c513b930bea3fbae2b8e39f393fd814560ceeed00fc1c9a8e281"
+},
+{
+"split": "test",
+"filename": "person1661_virus_2872.jpeg",
+"label": 1,
+"sha256": "514afd0fa610117fbfef0e6e5b81a4d73a24815827594119af684fb8d0b2f8e2"
+},
+{
+"split": "test",
+"filename": "person1661_virus_2873.jpeg",
+"label": 1,
+"sha256": "514afd0fa610117fbfef0e6e5b81a4d73a24815827594119af684fb8d0b2f8e2"
+},
+{
+"split": "test",
+"filename": "person1662_virus_2875.jpeg",
+"label": 1,
+"sha256": "6950638f7233878b93ffe5d14e19f97fac6abec8d5987c0b4716ed74c07d399b"
+},
+{
+"split": "test",
+"filename": "person1663_virus_2876.jpeg",
+"label": 1,
+"sha256": "fb7488c5035bfa6c520fc502415934976552918ee9610f1815f8182cc094753b"
+},
+{
+"split": "test",
+"filename": "person1665_virus_2878.jpeg",
+"label": 1,
+"sha256": "f8b13ce9016516046826729e6bd52c1c07aa58a75ed0164f265b6d8667f17821"
+},
+{
+"split": "test",
+"filename": "person1667_virus_2881.jpeg",
+"label": 1,
+"sha256": "f2b64ae414394bd6fc13523f813e8e61d2e78861e7662698c7ba6ec043136a24"
+},
+{
+"split": "test",
+"filename": "person1669_virus_2884.jpeg",
+"label": 1,
+"sha256": "e4898ae7f2100dc6af1e441576f56a66e59711809c48161d7bdb2f4035a5fbd9"
+},
+{
+"split": "test",
+"filename": "person1669_virus_2885.jpeg",
+"label": 1,
+"sha256": "cc81fede537012f841ee53ab504dc4638d24da904d2179fd42f0e441706ea4b3"
+},
+{
+"split": "test",
+"filename": "person1670_virus_2886.jpeg",
+"label": 1,
+"sha256": "0e8582417d50888342cb42499fba95c5d9a1a51b5e974fa32ab3efb8b7866ae6"
+},
+{
+"split": "test",
+"filename": "person1672_virus_2888.jpeg",
+"label": 1,
+"sha256": "782b845f006fad195cb73ad5ed49d29ed82bc2c7f0eb4858ff3e29eaf713ca4f"
+},
+{
+"split": "test",
+"filename": "person1673_virus_2889.jpeg",
+"label": 1,
+"sha256": "21fb7fa44b7632a43e994021f1a26ae9b108aee965600102da914da63519ecd7"
+},
+{
+"split": "test",
+"filename": "person1674_virus_2890.jpeg",
+"label": 1,
+"sha256": "47f8621a6792945a17afc16025aa1e27688bd8ff536d58e223da7fe14af6ef9f"
+},
+{
+"split": "test",
+"filename": "person1675_virus_2891.jpeg",
+"label": 1,
+"sha256": "3a3effe92fed92e0a8afec6d64608e5f073b1abbe096df797e3ad92c705e92ed"
+},
+{
+"split": "test",
+"filename": "person1678_virus_2895.jpeg",
+"label": 1,
+"sha256": "540d06865151862beaebdf179f9482be0dac67bcb28ee9d0500f4683b334c885"
+},
+{
+"split": "test",
+"filename": "person1680_virus_2897.jpeg",
+"label": 1,
+"sha256": "2f5eebacdc48d0afafa8b233333ee67e22cca9df40e793287615a389a5d5eb52"
+},
+{
+"split": "test",
+"filename": "person1682_virus_2899.jpeg",
+"label": 1,
+"sha256": "cac24c359fc13669596a69d41225be7aace3f520b5e560e592a0a84a837c3e5b"
+},
+{
+"split": "test",
+"filename": "person16_virus_47.jpeg",
+"label": 1,
+"sha256": "cca2610da110a79410b433526e05e61efc27774689d3bd7be28ea27748f7784b"
+},
+{
+"split": "test",
+"filename": "person171_bacteria_826.jpeg",
+"label": 1,
+"sha256": "d7ce0f5ea05bb6ff11945d626c611d899fd43b88f63bd310c70cbc0ede9d4e03"
+},
+{
+"split": "test",
+"filename": "person173_bacteria_829.jpeg",
+"label": 1,
+"sha256": "5c965aaffa88b7d37436a7d0c748bff9cb2eb06ef4ec03c5f2e96a2729384ce8"
+},
+{
+"split": "test",
+"filename": "person173_bacteria_830.jpeg",
+"label": 1,
+"sha256": "85ebaffefd1193733edc50fa566759cb80fd7375be0e2a6110318e19f98f49a4"
+},
+{
+"split": "test",
+"filename": "person173_bacteria_831.jpeg",
+"label": 1,
+"sha256": "ee956fc46552dd522aa7ad7436de4b223e6b8e398ab0ec880967fcd460c7c1be"
+},
+{
+"split": "test",
+"filename": "person17_virus_48.jpeg",
+"label": 1,
+"sha256": "ea3fea0b92d54b568748eecf31c008a337850c8e7b4eea2655fd0b23efae2882"
+},
+{
+"split": "test",
+"filename": "person1_virus_11.jpeg",
+"label": 1,
+"sha256": "8803d2037c4c73e3589c79714365cc023d898e969d9dda2f1d54a97757220bbf"
+},
+{
+"split": "test",
+"filename": "person1_virus_12.jpeg",
+"label": 1,
+"sha256": "e6781a3aa69534a1bf4d786b93cb3a172bdf2b74d5c25c481c1267d6684f16f1"
+},
+{
+"split": "test",
+"filename": "person1_virus_13.jpeg",
+"label": 1,
+"sha256": "f4173e8706596ed3b1c2eb8db8f2d1fadc5ab2f11498a03be63186e1d122cf42"
+},
+{
+"split": "test",
+"filename": "person1_virus_6.jpeg",
+"label": 1,
+"sha256": "d0b01cbe27c7fceb52df8ee4734932d5045c657b2be8450b07aec76c0bf9341b"
+},
+{
+"split": "test",
+"filename": "person1_virus_7.jpeg",
+"label": 1,
+"sha256": "080a3d4b578b4b3c8172b8c75cbb40bedbb071e7c63ffa631f38b1a31857a25a"
+},
+{
+"split": "test",
+"filename": "person1_virus_8.jpeg",
+"label": 1,
+"sha256": "c44e31f621d18430fda4d08865074228876e5ef6e26ae253f3ae09a7f39196af"
+},
+{
+"split": "test",
+"filename": "person1_virus_9.jpeg",
+"label": 1,
+"sha256": "9f8ae643f5e92205bce5bba4e61227eb73f58122815d098dc8aee195595575c5"
+},
+{
+"split": "test",
+"filename": "person21_virus_52.jpeg",
+"label": 1,
+"sha256": "88456b1f758d7b8154b5d5368e81d082b84bcbb962b223cad0200fc5343db542"
+},
+{
+"split": "test",
+"filename": "person21_virus_53.jpeg",
+"label": 1,
+"sha256": "b7d84b34a5a7bf5f5cd2d46bb1c6e822ebcdabecc7f9e84bfc995a9e2a9d3dba"
+},
+{
+"split": "test",
+"filename": "person22_virus_54.jpeg",
+"label": 1,
+"sha256": "463874182bc08239eb7508b56ae337e7445a7015e1d3e5db0a28e31c64003ef3"
+},
+{
+"split": "test",
+"filename": "person22_virus_55.jpeg",
+"label": 1,
+"sha256": "09156e5fd095c2e36569fd6eb17f075afc5474736f5ab346d977976f49f2f56a"
+},
+{
+"split": "test",
+"filename": "person26_virus_60.jpeg",
+"label": 1,
+"sha256": "bd9bc6eca80af125516814dfb5b16be8c65c05e345274f5b865ac3ed97c71a92"
+},
+{
+"split": "test",
+"filename": "person29_virus_64.jpeg",
+"label": 1,
+"sha256": "c25029523e1cd76ed5eee5e57b4bcdd88f3ec1e6d92b604c9bb10f56a4b3148b"
+},
+{
+"split": "test",
+"filename": "person30_virus_69.jpeg",
+"label": 1,
+"sha256": "89b2e8f1d3f68eccb3a1de0e3f34b123d14e3efe4b767585480213f3d1cc3a92"
+},
+{
+"split": "test",
+"filename": "person32_virus_71.jpeg",
+"label": 1,
+"sha256": "6cc13d1d3cfd6f2c494c2b633696f18ddd5feda4134ff2d6f59142956196c263"
+},
+{
+"split": "test",
+"filename": "person33_virus_72.jpeg",
+"label": 1,
+"sha256": "7da83501b8c8d76713a71f06eb9cfd2a0f3aedce4cd1e1b06dfd57a6369468ef"
+},
+{
+"split": "test",
+"filename": "person34_virus_76.jpeg",
+"label": 1,
+"sha256": "193162bacaa068abd86ab75670d37fa74a92156568b0382f251791ae8390a3f1"
+},
+{
+"split": "test",
+"filename": "person35_virus_80.jpeg",
+"label": 1,
+"sha256": "e8b7572e65082e9482b651df5dd2afc0f412e735d3f43f70092dc84da7a92f6a"
+},
+{
+"split": "test",
+"filename": "person36_virus_81.jpeg",
+"label": 1,
+"sha256": "379beb5aabf1a2bc2e49756947e53638b02945eebcb08348f104e39c50dd442c"
+},
+{
+"split": "test",
+"filename": "person37_virus_82.jpeg",
+"label": 1,
+"sha256": "a327ce37d22f01af4ae6ced90f6b35557a8b5f2746bdf447799ada0fb68294b9"
+},
+{
+"split": "test",
+"filename": "person3_virus_15.jpeg",
+"label": 1,
+"sha256": "34178254618df75b1a48004050b088dadcbfe266fe34007c03ccfb03c94f8e58"
+},
+{
+"split": "test",
+"filename": "person3_virus_16.jpeg",
+"label": 1,
+"sha256": "107bd49e81e389e4b8fc942e1547f27fd1a75786ce5d0f84a1ef55cd720c4d7e"
+},
+{
+"split": "test",
+"filename": "person3_virus_17.jpeg",
+"label": 1,
+"sha256": "ee3bd582440acaa580c0d2ca36d802138a8982d643ee799ee6eabd0257f27601"
+},
+{
+"split": "test",
+"filename": "person40_virus_87.jpeg",
+"label": 1,
+"sha256": "e8880f85169e0bbcea3b120448cac8c32b5becfe7ad9aa3e478149979be6093c"
+},
+{
+"split": "test",
+"filename": "person41_virus_88.jpeg",
+"label": 1,
+"sha256": "e4c2f24204fdfd690a593fca5be79fbd800ade5cdbe9e864b3b806a5c6086e3c"
+},
+{
+"split": "test",
+"filename": "person43_virus_92.jpeg",
+"label": 1,
+"sha256": "df1152f7378c278b88580a03806d077e58c48d07dcc6bcac8c7159749697311d"
+},
+{
+"split": "test",
+"filename": "person44_virus_93.jpeg",
+"label": 1,
+"sha256": "b5e9af1537d498a55824dd31c97081dcefde8da8ba3bf4e694e008f8dbb52165"
+},
+{
+"split": "test",
+"filename": "person44_virus_94.jpeg",
+"label": 1,
+"sha256": "d6990906ae464d9d49f7bb823083af37dcef78625c573376bbf03231e7c59caa"
+},
+{
+"split": "test",
+"filename": "person45_virus_95.jpeg",
+"label": 1,
+"sha256": "6489e481f7bb8af244900902772dd664de55659cea3e007be795673b7fcff65d"
+},
+{
+"split": "test",
+"filename": "person46_virus_96.jpeg",
+"label": 1,
+"sha256": "17f40e197e6107e5d99d9569360f0ccd5b26c321b2800b84e9fc9c190ff59c34"
+},
+{
+"split": "test",
+"filename": "person49_virus_101.jpeg",
+"label": 1,
+"sha256": "c5b74f3c1555a8ff1c68a856ec57665ad9e6f2d7027c55fde8e00f1c0a83add3"
+},
+{
+"split": "test",
+"filename": "person51_virus_105.jpeg",
+"label": 1,
+"sha256": "e29690c4666bb4409ae5dd1613c8e0318832ea5c4edc2661ce8ecce6a79cb73c"
+},
+{
+"split": "test",
+"filename": "person55_virus_110.jpeg",
+"label": 1,
+"sha256": "0cd683ccdbe1a7c3827c1ba6e9d004cb6ea3c7e1784385a84fece18513ed3c00"
+},
+{
+"split": "test",
+"filename": "person56_virus_112.jpeg",
+"label": 1,
+"sha256": "0df8b23400330b618b01f0302085f38c4f0f009143daea5c8e329a7e38210d00"
+},
+{
+"split": "test",
+"filename": "person57_virus_113.jpeg",
+"label": 1,
+"sha256": "26f08dc07a3490a7d77adde7f71f82df8e99a117dd0b3e53441fa1d11e5523c7"
+},
+{
+"split": "test",
+"filename": "person61_virus_118.jpeg",
+"label": 1,
+"sha256": "da24e109c0a05f64db0767c0f6c233678caf5d729cea82729c1d806db21a5349"
+},
+{
+"split": "test",
+"filename": "person62_virus_119.jpeg",
+"label": 1,
+"sha256": "b1183de813dcf5eff13bada86e6bc0024dbf6f52344c7d3e60d8aca4ce6ce376"
+},
+{
+"split": "test",
+"filename": "person64_virus_122.jpeg",
+"label": 1,
+"sha256": "c24b69ad92bf23364dea5618ce54c391fad1479f7131d23600fb5011d83cd19c"
+},
+{
+"split": "test",
+"filename": "person71_virus_131.jpeg",
+"label": 1,
+"sha256": "7c01123c02e760092184ad8f446acbadeeef98c03e34ff214eb09462782917ac"
+},
+{
+"split": "test",
+"filename": "person71_virus_132.jpeg",
+"label": 1,
+"sha256": "aaa9af4070e91e37166836aedefff9714baf2e4af32b54d7177657c1bbcb4ca9"
+},
+{
+"split": "test",
+"filename": "person77_virus_139.jpeg",
+"label": 1,
+"sha256": "47cacfeac82b05aabf20d230924bf4a215b7406febe3be1662dedd7220ec0a8c"
+},
+{
+"split": "test",
+"filename": "person81_bacteria_395.jpeg",
+"label": 1,
+"sha256": "5da18cecc59c5283aff466de3ccd6397d2fab5a9619c4b40fcce2ecab1615ac1"
+},
+{
+"split": "test",
+"filename": "person81_bacteria_396.jpeg",
+"label": 1,
+"sha256": "ffcec9d2a6465fbde1f87bea681723c33c141725e3173bfe9a7ceb166501deba"
+},
+{
+"split": "test",
+"filename": "person81_bacteria_397.jpeg",
+"label": 1,
+"sha256": "b879004b82a12a9744728d918b4e9e7e1380c8e878b8dafee8f037a2c393b863"
+},
+{
+"split": "test",
+"filename": "person81_bacteria_398.jpeg",
+"label": 1,
+"sha256": "ca4d0ee64f1e9db6cff3873532d8d201a0591897889cd2e4e183a46037d20a73"
+},
+{
+"split": "test",
+"filename": "person83_bacteria_407.jpeg",
+"label": 1,
+"sha256": "dac4f08d944df558f3331b6b0e479aabe4ba767074e6fdb423fbbce95aaa8551"
+},
+{
+"split": "test",
+"filename": "person83_bacteria_409.jpeg",
+"label": 1,
+"sha256": "9385ad7c540c1f16b1b5b7d34407955defbf293d9a219d2fcf2935aedcd84de3"
+},
+{
+"split": "test",
+"filename": "person83_bacteria_410.jpeg",
+"label": 1,
+"sha256": "95cbf255c6e38580250eefc33782dfb68e6ab7c27f593158b78c3fd071a3d062"
+},
+{
+"split": "test",
+"filename": "person83_bacteria_411.jpeg",
+"label": 1,
+"sha256": "31e48cd59fdede4fe435fcc54beae49ff64d327d9972446d5c37da8a152dcd9e"
+},
+{
+"split": "test",
+"filename": "person83_bacteria_412.jpeg",
+"label": 1,
+"sha256": "d7b8b8a1b783b859b2c487ad1673d6c4cbe40e4b1f273d5efe9ee196dcc49237"
+},
+{
+"split": "test",
+"filename": "person83_bacteria_414.jpeg",
+"label": 1,
+"sha256": "d1a02657dcd792aa30ba5aaaccab6f59d73700b4efeaa4584f74fe61fa1fda6c"
+},
+{
+"split": "test",
+"filename": "person86_bacteria_428.jpeg",
+"label": 1,
+"sha256": "f28083a41a782d48ae738c4c6b7112b03a88db828ed9df938cf9399728492b80"
+},
+{
+"split": "test",
+"filename": "person86_bacteria_429.jpeg",
+"label": 1,
+"sha256": "6b248b0cc9c3d11308501e369af8d9597370ddae09421bd58542ab0b8559992b"
+},
+{
+"split": "test",
+"filename": "person88_bacteria_437.jpeg",
+"label": 1,
+"sha256": "ebb48150305896a7a88ebd13191ac357dcca9ea6d8cfdebea85f4e2f88c634de"
+},
+{
+"split": "test",
+"filename": "person88_bacteria_438.jpeg",
+"label": 1,
+"sha256": "6d18495ae1e66ae79f2c2036efb2042b164e7d30484397dfca24160fa90b3694"
+},
+{
+"split": "test",
+"filename": "person88_bacteria_439.jpeg",
+"label": 1,
+"sha256": "970c44f460d24952c96fbdc7e40e68f3a463572cea31ce6555dee46198c5fb68"
+},
+{
+"split": "test",
+"filename": "person89_bacteria_440.jpeg",
+"label": 1,
+"sha256": "8743312ff505b4f62d2d3afc887305df2df8476f8932c35e553f2a4205f67e57"
+},
+{
+"split": "test",
+"filename": "person8_virus_27.jpeg",
+"label": 1,
+"sha256": "4062cf87aa3192572310625cc15c8dd49c9751d3a9fc88759490976aa1cdfbc1"
+},
+{
+"split": "test",
+"filename": "person8_virus_28.jpeg",
+"label": 1,
+"sha256": "24e21f402bd4b4bd22e2c38a18190b1d76d6aac759cf74dcd8f8230d72ff8e12"
+},
+{
+"split": "test",
+"filename": "person92_bacteria_450.jpeg",
+"label": 1,
+"sha256": "f28f43eb49146946f6f0d66367cfe6673027140a0f6ef277ef4288a40b00f379"
+},
+{
+"split": "test",
+"filename": "person92_bacteria_451.jpeg",
+"label": 1,
+"sha256": "a6deabf34cfbf10bcfac2761cf61bbf9fd7c6eee7dfbcbf6ce251ab6c179d7d5"
+},
+{
+"split": "test",
+"filename": "person93_bacteria_453.jpeg",
+"label": 1,
+"sha256": "52ebebe4e4bbd2e35093274b514eb27bc56da6b41e43886ec59506843a824b6a"
+},
+{
+"split": "test",
+"filename": "person93_bacteria_454.jpeg",
+"label": 1,
+"sha256": "35727ab10016b89d676fdf4760ae391ad7fae6f660d0bb71d73519c9a9f93eef"
+},
+{
+"split": "test",
+"filename": "person94_bacteria_456.jpeg",
+"label": 1,
+"sha256": "6d19e1cdd53403fe4c845bc4ee07328e7bcb554925d76dbca2f2daad0d97b243"
+},
+{
+"split": "test",
+"filename": "person94_bacteria_457.jpeg",
+"label": 1,
+"sha256": "1095da09d8f8846bcf17b78bbb81986c814e471c2db600e76a487b0a8d54221e"
+},
+{
+"split": "test",
+"filename": "person94_bacteria_458.jpeg",
+"label": 1,
+"sha256": "74e0e66c1baab2fcb32c11b895533f055fa84e8b43427951ee28e3a559e634a9"
+},
+{
+"split": "test",
+"filename": "person96_bacteria_464.jpeg",
+"label": 1,
+"sha256": "7fb537a957bf8405ab31114c608fc786314b1bd77beb7c5ad03f54de72ecdeea"
+},
+{
+"split": "test",
+"filename": "person96_bacteria_465.jpeg",
+"label": 1,
+"sha256": "f56fe1e25e36159a5083e747fc429a8d91468c6c9937ad44c306595d831f70b5"
+},
+{
+"split": "test",
+"filename": "person96_bacteria_466.jpeg",
+"label": 1,
+"sha256": "f8784902581c5ed039654675aa91837b7dfdc9420d99ac7e427ed86fcb613702"
+}
+]
+}
+}

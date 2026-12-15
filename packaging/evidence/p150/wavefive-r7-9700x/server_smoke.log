@@ -1,0 +1,1 @@
+PASS rad-dino-p150: backend=tt profile=fast device={"type": "p150", "device_id": 0, "grid": "11x10", "dispatch": "worker", "simulator": false} sample=cxr_normal.jpeg cls_cosine=0.99984 cls_max_abs=0.0953561 p_pneumonia_abs_err=0.00139127

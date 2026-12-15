@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+refs/
+*.safetensors
+eval/cache/
+*.egg-info/
+eval/sim/**/*.pt
+.vm-site/
+generated/
+examples/output/
+eval/sim/**/*.npy

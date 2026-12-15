@@ -1,0 +1,196 @@
+# SPDX-License-Identifier: Apache-2.0
+# tt-model-manager container manifest (schema 5.1): RAD-DINO (microsoft/rad-dino, a DINOv2 ViT-B/14 chest X-ray
+# encoder) on one Tenstorrent Blackhole p150, served by its own FastAPI app (kind tt-dit-server).
+#
+# Run every tt-model command from this directory: source.tt_metal and extra_code[].root resolve against the process
+# CWD, not this file; --out must point outside this directory (package deletes <out>/<name> first).
+#   python -c "from tt_kernel.container_manifest import load_container_manifest as L; L('tt-model.yaml', check_sources=True)"
+#   tt-model package --container tt-model.yaml --out <out>
+#   bash code/scripts/container_smoke.sh <out>/rad-dino-p150 --profile fast      (and --profile accurate; SERVING.md 2)
+#   tt-model push <out>/rad-dino-p150 --publish
+schema: "5.1"
+
+repo: "1c99/rad-dino-p150"
+name: "rad-dino-p150"
+
+# A pointer, never baked into the image. `serve` downloads exactly this file at this commit; the launcher exports the
+# commit as TT_MODEL_WEIGHTS_REVISION and serve.env repeats it as TT_WEIGHTS_REVISION.
+weights:
+  repo: "microsoft/rad-dino"
+  revision: "110cbc18d5133582e320b43d53bf5c44e410c936"
+  allow_patterns: ["model.safetensors"]
+
+kind: tt-dit-server
+arch: blackhole
+
+source:
+  # tt-metal v0.81.0-rc1, unmodified (patches/README.md).
+  tt_metal:
+    repo: "https://github.com/tenstorrent/tt-metal.git"
+    ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"
+  # The port imports one module from tt-metal's models/: models.common.utility_functions (comp_pcc, in the device
+  # stage check). Only that file is listed, so nothing else of models/common (which carries a Llama licence file)
+  # is copied into code/.
+  code:
+    - models/common/utility_functions.py
+  # The port. code/ on the Hub is exactly this set plus the file above, and it is copied over /opt/tt-metal in the
+  # image. Allowlist: tt_rad_dino (package, samples, probe, tests), scripts, PYTHON.md. Nothing under refs/ or eval/
+  # ships. Never list a file tt-metal's root also has (pyproject.toml, setup.py, README.md, ...).
+  extra_code:
+    - root: code
+      paths:
+        - "tt_rad_dino"
+        - scripts
+        - PYTHON.md
+  ubuntu: "22.04"
+  python: "3.12"
+
+runtime:
+  app: "tt_rad_dino.server.app:app"
+  mesh_shape_env: TT_MESH_SHAPE
+  # On top of the kind defaults (fastapi, uvicorn, pydantic>=2, pillow) and the auto-pinned torch. numpy stays < 2 (ttnn).
+  packages:
+    - "numpy>=1.24.4,<2"
+    - huggingface_hub
+    - safetensors
+
+serve:
+  port: 20000
+  hardware: p150
+  mesh_device: P150
+  env:
+    TT_WEIGHTS_REVISION: "110cbc18d5133582e320b43d53bf5c44e410c936"
+    TT_METAL_VISIBLE_DEVICES: "0"
+    # The weights repo is public and ungated: never send a token from the mounted HF cache.
+    HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+    RAD_DINO_BACKEND: "tt"
+    # One warm-up call on the shipped sample before the server reports ready (the code default).
+    RAD_DINO_WARMUP: "1"
+
+serve_profiles:
+  - name: fast
+    description: "bfloat8_b weights for the transformer-block matmuls (patch embedding, LayerNorm and biases stay bf16), matmuls at HiFi3 and attention at HiFi2, LayerNorm at HiFi4, all with fp32 accumulation; bf16 activations"
+    env:
+      RAD_DINO_PROFILE: fast
+  - name: accurate
+    description: "bf16 weights, every matmul, attention and LayerNorm at HiFi4 with fp32 accumulation; bf16 activations"
+    env:
+      RAD_DINO_PROFILE: accurate
+# fast is the default, with bfloat8_b weights. Speed rows: card.performance.
+default_profile: fast
+
+# Build-time assertions, run inside the finished image without a device or weights.
+verify:
+  - "import tt_rad_dino.server.app as a; assert a.app"
+  - "from tt_rad_dino.server.app import parse_mesh_shape as p; assert p('1x1') == p('(1, 1)') == p('1,1') == (1, 1)"
+  - "import numpy; assert int(numpy.__version__.split('.')[0]) < 2, numpy.__version__"
+  - "import numpy, torch, PIL, safetensors, huggingface_hub, fastapi, uvicorn, pydantic"
+  - "from tt_rad_dino.api import RadDino; assert RadDino.DEFAULT_REVISION == '110cbc18d5133582e320b43d53bf5c44e410c936' and RadDino.DEFAULT_PROFILE == 'fast'"
+  - "from tt_rad_dino.tt.profiles import PROFILES; assert set(PROFILES) == {'fast', 'accurate'}"
+  - "from tt_rad_dino.api import Probe; import numpy as n; assert 0.0 < Probe.load()(n.zeros(768, n.float32))['p_pneumonia'] < 1.0"
+
+card:
+  attribution: >-
+    Derived from [microsoft/rad-dino](https://huggingface.co/microsoft/rad-dino) by Microsoft Health Futures
+    (F. Pérez-García, H. Sharma, S. Bond-Taylor et al.), unmodified weights. Paper: [Exploring Scalable Medical Image
+    Encoders Beyond Text Supervision, Nature Machine Intelligence (2025)](https://www.nature.com/articles/s42256-024-00965-w).
+    See the original model card for training and evaluation details.
+  description: >-
+    RAD-DINO, an 86.6M-parameter ViT-B/14 image encoder trained with DINOv2 self-supervision on chest X-rays. One
+    image goes in (8-bit JPEG or PNG, up to 50 Mpx, aspect ratio up to 4): it is converted to RGB, resized so its shorter edge is 518 px with bicubic
+    resampling and centre-cropped to 518 x 518, the upstream processor recipe. Out come the 768-value CLS embedding
+    of the final LayerNorm and, on request, the 37 x 37 grid of 768-value patch tokens. The package also ships a
+    logistic-regression probe on the CLS embedding, fit on 600 pediatric chest X-rays of the Kermany dataset, that
+    returns a pneumonia probability.
+  intended_use: >-
+    Research on chest X-ray representations: embedding images for retrieval, clustering, or training linear probes
+    and decoders on the CLS and patch tokens. The pneumonia probe shows that the embedding separates two classes on
+    one public dataset; it is not a classifier for patient care.
+  quickstart: |
+    Send the sample X-ray shipped in this repo (Kermany, CC BY 4.0) to `/predict` on the port the server started on:
+
+    ```bash
+    curl -sLO https://huggingface.co/1c99/rad-dino-p150/resolve/main/code/tt_rad_dino/samples/cxr_normal.jpeg
+    printf '{"image": "%s"}' "$(base64 < cxr_normal.jpeg | tr -d '\n')" > req.json
+    curl -s localhost:20000/predict -H 'Content-Type: application/json' -d @req.json
+    ```
+
+    `code/tt_rad_dino/server/client.py` in this repo (standard library only) builds the same request from any JPEG
+    or PNG, and `--patch-tokens` asks for the patch tokens.
+  usage: |
+    `POST /predict` takes one image as JSON and returns its embedding. `GET /health` and `GET /info` report the
+    server and device state; `GET /v1/models` is a stub, not a chat API.
+
+    | request field | meaning |
+    | --- | --- |
+    | `image` | base64 of the image file bytes (8-bit JPEG or PNG; grayscale is converted to RGB; 16-bit images are refused, window them to 8-bit first) |
+    | `return_patch_tokens` (optional) | `true` adds the 37 x 37 x 768 patch tokens as a base64 `.npy` (float32, 4.2 MB before base64); default `false` |
+    | `probe` (optional) | `false` skips the pneumonia probe; default `true` |
+
+    Unknown fields return 422.
+
+    Response for the sample image from the `tt` backend, `fast` profile, on the ttsim simulator (the CLS values
+    shortened):
+
+    ```json
+    {"model": "rad-dino-p150", "backend": "tt", "profile": "fast",
+     "image": {"width": 1240, "height": 1104, "mode": "L", "sha256": "a73c06abbb473b57c90374424f86f0d7876bdbdb5c3ed8c681e4bd6f09778c38"},
+     "cls": [-0.3730, 0.0282, -1.1406, "... 768 values"], "cls_norm": 15.844,
+     "probe": {"logit": 3.481, "p_pneumonia": 0.970},
+     "timing_ms": {"decode": "...", "lock_wait": "...", "preprocess": "...", "model_call": "...", "probe": "...", "total": "..."}}
+    ```
+
+    - `cls` is the CLS token after the final LayerNorm, the embedding the upstream card recommends for
+      classification, retrieval and clustering. `cls_norm` is its L2 norm.
+    - `patch_tokens` (when asked for): `{"shape": [1369, 768], "grid": [37, 37], "dtype": "float32", "format": "npy",
+      "data": "<base64>"}`; row `r * 37 + c` is the 14 x 14 pixel patch at row `r`, column `c` of the 518 x 518 crop.
+    - `probe.p_pneumonia` is `1 / (1 + exp(-logit))` of the shipped logistic-regression probe
+      (`code/tt_rad_dino/probe/`). The fp32 CPU reference itself gives the shipped NORMAL sample 0.968.
+    - `timing_ms` holds wall times in milliseconds of decoding and checking the request (before the device lock),
+      waiting for the device lock, pre-processing, the encoder call, the probe, and the whole request.
+    - Errors: 400 for an image that is not valid base64, not a JPEG or PNG file, truncated, more than 4 times longer
+      on one side than the other, or not 8-bit; 413 for a request body over 44.8 MB or an image over 32 MiB or
+      50 Mpx; 422 for a malformed request; 503 while the server starts or when 4 requests are already in progress;
+      500 with the detail when inference fails or returns a non-finite value.
+    - A Python API with the same outputs (`tt_rad_dino.RadDino`) is described in [`code/PYTHON.md`](code/PYTHON.md).
+
+    ### Example output
+
+    ![RAD-DINO on the shipped pneumonia sample: the 518 x 518 crop, the first three principal components of the patch tokens, and the cosine similarity of each patch token to the CLS embedding](media/rad_dino_cxr_pneumonia_cpu_fp32.png)
+
+    The shipped pneumonia sample, the first three principal components of its patch tokens as RGB, and the cosine
+    similarity of each patch token to the CLS embedding, from the fp32 CPU reference backend of this package.
+    Attributions: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
+  performance: |
+    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+
+    ### Speed on a p150
+
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every row with its N, p90 and evidence file.
+
+    - Encoder, device trace replay (p50, N=50): 13.1 ms (`fast`)
+    - Python `model(jpeg)` call (p50, N=50): 24.8 ms (`fast`)
+    - Served `POST /predict`, client wall (p50, N=50): 26.8 ms (`fast`)
+  limitations: |
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - Research use only. The pneumonia probe is not a pneumonia detector: it was fit on 600 pediatric images of one dataset.
+    - Frontal chest X-rays are the intended input. Images are resized and centre-cropped to 518 x 518.
+    - Batch 1, one image per request, one chip. Speed for `accurate` was not measured.
+  licensing: |
+    - Weights: [microsoft/rad-dino](https://huggingface.co/microsoft/rad-dino) at commit `110cbc18d5133582e320b43d53bf5c44e410c936`, MIT licence per its `LICENSE` file and model card, which also state the model is shared for research purposes only and not for clinical practice. Downloaded at serve time, not redistributed here.
+    - Upstream code: none vendored. The fp32 reference (`code/tt_rad_dino/reference/rad_dino.py`) re-implements the DINOv2 encoder of Hugging Face `transformers` (Apache-2.0) and reads the upstream weights directly; the device block follows `models/experimental/depth_anything_v2/tt/model_def.py` of tt-metal (Apache-2.0); the logical-1370 token upload, the LayerScale folding and the patch-embed table of `code/tt_rad_dino/tt/model.py` are reused from `ttnn_da3_metric.py` of the Depth Anything 3 p150 package (Apache-2.0); `code/scripts/container_smoke.sh` is adapted from the BEVFusion p150 package's script (Apache-2.0).
+    - Port and serving code (`code/`), including the pneumonia probe coefficients in `code/tt_rad_dino/probe/`: Apache-2.0.
+    - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
+    - Samples: `code/tt_rad_dino/samples/cxr_normal.jpeg` and `cxr_pneumonia.jpeg`, unmodified images of the Kermany pediatric chest X-ray dataset (Kermany, Zhang, Goldbaum 2018, Mendeley Data V2, doi:10.17632/rscbjbr9sj.2), CC BY 4.0; sources in `code/tt_rad_dino/samples/README.md`.
+    - Media: renders of the shipped samples, CC BY 4.0; [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
+  related: |
+    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
+    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
+    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
+  license:
+    id: mit
+  pipeline_tag: "image-feature-extraction"
+  base_model:
+    - "microsoft/rad-dino"

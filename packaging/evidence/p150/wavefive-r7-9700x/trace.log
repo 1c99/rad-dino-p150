@@ -1,0 +1,13 @@
+{"blocks": 12, "profile": "fast", "dispatch": "worker", "grid": "11x10", "simulator": false, "num_command_queues": 1, "shape": [1, 1370, 768], "bitwise_equal": {"cxr_normal": true, "cxr_pneumonia": true}, "max_abs_diff": {"cxr_normal": 0.0, "cxr_pneumonia": 0.0}, "negative_control": {"traced_pneumonia_equals_eager_normal": false, "max_abs_diff": 7.484375}, "wall_s": {"eager_cxr_normal": 0.037, "eager_cxr_pneumonia": 0.016, "capture": 0.007, "traced_cxr_normal": 0.016, "traced_cxr_pneumonia": 0.016}, "wall_label": "measured"}
+.
+=============================== warnings summary ===============================
+code/tt_rad_dino/tests/test_trace_device.py::test_traced_equals_untraced_bitwise
+  ~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+    return next(self.gen)
+
+code/tt_rad_dino/tests/test_trace_device.py::test_traced_equals_untraced_bitwise
+  ~/tt-metal/python_env/lib/python3.12/site-packages/_pytest/python.py:166: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+    result = testfunction(**testargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 2 warnings in 1.28s

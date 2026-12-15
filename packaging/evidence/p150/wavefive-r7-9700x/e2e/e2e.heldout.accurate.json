@@ -1,0 +1,28 @@
+{
+ "profile": "accurate",
+ "n": 4,
+ "images": [
+  "NORMAL2-IM-0171-0001.jpeg",
+  "NORMAL2-IM-0305-0001.jpeg",
+  "person126_bacteria_600.jpeg",
+  "person1644_virus_2844.jpeg"
+ ],
+ "metrics": {
+  "cls_cosine": 0.9999090105951278,
+  "patch_cosine_mean": 0.999837653966817,
+  "auroc_abs_delta": 0.0
+ },
+ "cls_cosine": [
+  0.9999470800631588,
+  0.999927711912775,
+  0.9999090105951278,
+  0.9999608614492229
+ ],
+ "patch_cosine_mean": [
+  0.999837653966817,
+  0.999944806302429,
+  0.9998402155737954,
+  0.9998399716762747
+ ],
+ "fail": []
+}

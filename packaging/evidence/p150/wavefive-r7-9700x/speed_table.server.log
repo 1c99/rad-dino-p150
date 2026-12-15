@@ -1,0 +1,66 @@
+INFO:     Started server process [78543]
+INFO:     Waiting for application startup.
+~/ports/rad-dino-p150/code/tt_rad_dino/api.py:184: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  enc = TtEncoder(profile, device_id, path)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:20101 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56384 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56400 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56406 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56418 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56424 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56438 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56448 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56462 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56466 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56470 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56480 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56488 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56494 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56506 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56520 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56536 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56542 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56554 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56562 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56578 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56584 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56590 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56592 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56608 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56612 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56616 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56632 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56648 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56660 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56670 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56676 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56684 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56700 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56714 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56730 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56746 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56752 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56768 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56774 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56788 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56798 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56812 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56818 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56834 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56844 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56868 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56870 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56886 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56896 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56902 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56912 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56926 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56932 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56938 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56940 - "POST /predict HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [78543]
