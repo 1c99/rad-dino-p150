@@ -1,0 +1,5 @@
+| Metric | Performance |
+|---|---:|
+| Device trace replay: patch embed + 12 blocks + final LayerNorm, input on device (`ttnn.execute_trace` + `synchronize_device`) | **13.1 ms p50** · 13.1 ms p90 · N=50 |
+| Python `model(jpeg_bytes)` call: decode + preprocess + upload + encoder + readback + probe | **24.8 ms p50** · 25.0 ms p90 · N=50 |
+| Served `POST /predict`, HTTP client wall (base64 JPEG in JSON, CLS + probe out) | **26.8 ms p50** · 28.4 ms p90 · N=50 |

@@ -1,0 +1,31 @@
+rad-dino-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, Microsoft or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment.
+
+Model weights (not included in this repository)
+  microsoft/rad-dino, commit 110cbc18d5133582e320b43d53bf5c44e410c936
+  https://huggingface.co/microsoft/rad-dino
+  MIT licence, per the LICENSE file and model card of that repository. The model card states the model is shared
+  for research purposes only and is not intended for clinical practice. The weights are downloaded from that
+  repository at run time and are not redistributed here.
+
+Third-party code used or followed
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
+  Hugging Face transformers (DINOv2 encoder, re-implemented as the fp32 reference), Apache-2.0.
+  tt-metal models/experimental/depth_anything_v2/tt/model_def.py (structure of the device block), Apache-2.0.
+  The Depth Anything 3 p150 package (token upload, LayerScale folding, patch-embed table), Apache-2.0.
+  The BEVFusion p150 package (code/scripts/container_smoke.sh), Apache-2.0.
+
+Data
+  code/tt_rad_dino/samples/cxr_normal.jpeg and cxr_pneumonia.jpeg, and the renders in media/, are from:
+  Kermany, Daniel; Zhang, Kang; Goldbaum, Michael (2018), "Labeled Optical Coherence Tomography (OCT) and Chest
+  X-Ray Images for Classification", Mendeley Data, V2, doi:10.17632/rscbjbr9sj.2, CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), via the Hugging Face mirror
+  hf-vision/chest-xray-pneumonia at c1a67c18df1a52ec332ffc00418f4eaa61a9f2bc. The samples are unmodified; the
+  renders add model outputs and are released under CC BY 4.0 with the same attribution. Sources and checksums:
+  code/tt_rad_dino/samples/README.md and media/ATTRIBUTION.md. The repository holds no patient data beyond these
+  two public, de-identified dataset images.

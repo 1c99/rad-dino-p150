@@ -1,0 +1,72 @@
+{
+ "schema": "rad-dino-p150/speed-table/1",
+ "config": {
+  "batch": 1,
+  "warm": true,
+  "num_command_queues": 1,
+  "profile": "fast",
+  "image": "cxr_normal.jpeg",
+  "device": {
+   "type": "p150",
+   "device_id": 0,
+   "grid": "11x10",
+   "dispatch": "worker",
+   "simulator": false
+  },
+  "weights": {
+   "repo": "microsoft/rad-dino",
+   "revision": "110cbc18d5133582e320b43d53bf5c44e410c936"
+  },
+  "trace_region_size": 33554432,
+  "fast_dispatch": true,
+  "simulator": false
+ },
+ "rows": [
+  {
+   "key": "device_trace",
+   "what": "Device trace replay: patch embed + 12 blocks + final LayerNorm, input on device (`ttnn.execute_trace` + `synchronize_device`)",
+   "status": "measured",
+   "warmup": 5,
+   "n": 50,
+   "p50_ms": 13.112,
+   "p90_ms": 13.121,
+   "min_ms": 13.092,
+   "max_ms": 13.158,
+   "mean_ms": 13.113,
+   "error": null
+  },
+  {
+   "key": "model_call",
+   "what": "Python `model(jpeg_bytes)` call: decode + preprocess + upload + encoder + readback + probe",
+   "status": "measured",
+   "warmup": 5,
+   "n": 50,
+   "p50_ms": 24.794,
+   "p90_ms": 24.996,
+   "min_ms": 24.508,
+   "max_ms": 25.867,
+   "mean_ms": 24.798,
+   "error": null
+  },
+  {
+   "key": "served_predict",
+   "what": "Served `POST /predict`, HTTP client wall (base64 JPEG in JSON, CLS + probe out)",
+   "status": "measured",
+   "warmup": 5,
+   "n": 50,
+   "p50_ms": 26.785,
+   "p90_ms": 28.4,
+   "min_ms": 26.203,
+   "max_ms": 30.458,
+   "mean_ms": 27.217,
+   "error": null,
+   "port": 20101
+  }
+ ],
+ "gpu": null,
+ "trace": {
+  "captured": true,
+  "cls_equal": true,
+  "patch_equal": true
+ }
+}

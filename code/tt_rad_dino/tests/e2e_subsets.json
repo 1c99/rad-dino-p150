@@ -1,0 +1,62 @@
+{
+ "dataset": {
+  "repo": "hf-vision/chest-xray-pneumonia",
+  "revision": "c1a67c18df1a52ec332ffc00418f4eaa61a9f2bc",
+  "license": "CC BY 4.0"
+ },
+ "rule": "eval.py --limit 4: per split, the 2 lowest-sha256 images of each label; the same images the committed ttsim eval runs used",
+ "splits": {
+  "gate": [
+   {
+    "kermany_split": "test",
+    "filename": "IM-0039-0001.jpeg",
+    "label": "NORMAL",
+    "sha256": "036e1379d119953bb9cbd82e6018822a3bdfd7a3f88c64baf53a7e1a31d165af"
+   },
+   {
+    "kermany_split": "test",
+    "filename": "IM-0067-0001.jpeg",
+    "label": "NORMAL",
+    "sha256": "00a87cc00b02c4a95ddb8afd5deaa0304f6f46c6d4e828045b1b184b6f717415"
+   },
+   {
+    "kermany_split": "test",
+    "filename": "person1653_virus_2858.jpeg",
+    "label": "PNEUMONIA",
+    "sha256": "0066170eaa91d425e95bdd6384c97e51823c1062f465565cfc5e64ec61ea7217"
+   },
+   {
+    "kermany_split": "test",
+    "filename": "person47_virus_99.jpeg",
+    "label": "PNEUMONIA",
+    "sha256": "00e5d129f01c4cfde70a326037d0d0a7c8c0996cfc56fbe18bdd532ec844780f"
+   }
+  ],
+  "heldout": [
+   {
+    "kermany_split": "test",
+    "filename": "NORMAL2-IM-0171-0001.jpeg",
+    "label": "NORMAL",
+    "sha256": "01c0fd86393c1d436b164335ea4f020d44805f4d08ae9cae9adbd58ec79defc6"
+   },
+   {
+    "kermany_split": "test",
+    "filename": "NORMAL2-IM-0305-0001.jpeg",
+    "label": "NORMAL",
+    "sha256": "048319d1dbffbad8a6f30497b2e544b4acff1d4ae28a2ab1550c008b4b3d33da"
+   },
+   {
+    "kermany_split": "test",
+    "filename": "person126_bacteria_600.jpeg",
+    "label": "PNEUMONIA",
+    "sha256": "0011f2ca9802c97b1f1b83f5aa8458a3a3a39239809aefdbd251f3a026058e13"
+   },
+   {
+    "kermany_split": "test",
+    "filename": "person1644_virus_2844.jpeg",
+    "label": "PNEUMONIA",
+    "sha256": "00b902736ee2da017487edd348d27b1bdef2ba5bec89039b8be42af5f97d6401"
+   }
+  ]
+ }
+}

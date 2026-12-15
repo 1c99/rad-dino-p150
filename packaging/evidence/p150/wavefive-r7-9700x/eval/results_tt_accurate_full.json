@@ -1,0 +1,100 @@
+{
+ "backend": "tt",
+ "weights": {
+  "repo": "microsoft/rad-dino",
+  "revision": "110cbc18d5133582e320b43d53bf5c44e410c936"
+ },
+ "dataset": {
+  "repo": "hf-vision/chest-xray-pneumonia",
+  "revision": "c1a67c18df1a52ec332ffc00418f4eaa61a9f2bc",
+  "license": "CC BY 4.0"
+ },
+ "probe": {
+  "file": "eval/probe_fp32.json",
+  "C": 0.03162277660168379,
+  "fit_on": "cpu_fp32 CLS embeddings of probe_train"
+ },
+ "env": {
+  "torch": "2.11.0+cpu",
+  "threads": 12,
+  "batch": 8,
+  "host": "Linux x86_64 x86_64"
+ },
+ "command": "python code/scripts/eval.py --backend tt --profile accurate --splits gate,heldout --out ~/ports/rad-dino-p150/packaging/evidence/p150/wavefive-r7-9700x/eval/results_tt_accurate_full.json",
+ "profile": "accurate",
+ "limit": null,
+ "splits": {
+  "gate": {
+   "n": 279,
+   "n_pneumonia": 167,
+   "n_normal": 112,
+   "seconds_per_image": 0.03205145648745465,
+   "cached": false,
+   "encoder_digest": "7d87ac71eb86",
+   "auroc": 0.9879704875962361,
+   "ci95_bootstrap": [
+    0.9774755644617135,
+    0.9962341207415677
+   ],
+   "n_boot": 2000,
+   "accuracy_at_p0.5": 0.931899641577061,
+   "vs_cpu_fp32": {
+    "auroc_fp32": 0.9878100940975192,
+    "auroc_delta": 0.00016039349871688202,
+    "cls_cosine": {
+     "mean": 0.9999406933784485,
+     "min": 0.9997536540031433
+    },
+    "patch_cosine_per_image_mean": {
+     "mean": 0.99986593641453,
+     "min": 0.99793409860576
+    },
+    "patch_cosine_per_image_min": {
+     "mean": 0.9902645457809033,
+     "min": 0.5199896446593837
+    },
+    "p_pneumonia_abs_delta": {
+     "mean": 0.0023824036096402887,
+     "max": 0.0264418722744032
+    },
+    "decision_flips_at_p0.5": 2
+   }
+  },
+  "heldout": {
+   "n": 345,
+   "n_pneumonia": 223,
+   "n_normal": 122,
+   "seconds_per_image": 0.03156113035652263,
+   "cached": false,
+   "encoder_digest": "7d87ac71eb86",
+   "auroc": 0.9947805631110784,
+   "ci95_bootstrap": [
+    0.989257159061797,
+    0.998833441863529
+   ],
+   "n_boot": 2000,
+   "accuracy_at_p0.5": 0.9536231884057971,
+   "vs_cpu_fp32": {
+    "auroc_fp32": 0.9947438065132691,
+    "auroc_delta": 3.675659780932872e-05,
+    "cls_cosine": {
+     "mean": 0.9999417066574097,
+     "min": 0.9998590350151062
+    },
+    "patch_cosine_per_image_mean": {
+     "mean": 0.9998487895576674,
+     "min": 0.9964925204362155
+    },
+    "patch_cosine_per_image_min": {
+     "mean": 0.9883101718404212,
+     "min": 0.4983741548977385
+    },
+    "p_pneumonia_abs_delta": {
+     "mean": 0.0019531062732426132,
+     "max": 0.024996191833813075
+    },
+    "decision_flips_at_p0.5": 0
+   }
+  }
+ }
+}
