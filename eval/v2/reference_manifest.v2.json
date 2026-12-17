@@ -1,0 +1,145 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "rad-dino-p150",
+ "port_commit": "331d757df0a3594d5d80aea9959375f840706921",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "numpy": "1.26.4",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": []
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "sample",
+   "status": "ok",
+   "path": "eval/cache/v2/sample.fp32.safetensors",
+   "sha256": "69d139afe7f9c006c623c534c2c3b6ae7ebbac9a3172611b72d2d859577a2431",
+   "bytes": 4208860,
+   "tensor_sha256": "390f4b413f087a25e585a2ce1da084a45b5d9ce2027089fc0d1b5ddb92fa4404"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.fp32.safetensors",
+   "sha256": "af079b37e9bdd0aea87567c3a3fc02a9251c505354f5ed7dd1d7ea6c70e6d0ed",
+   "bytes": 16834792,
+   "tensor_sha256": "1b1cb6b9211de924950df7d728ac498529447df5bebee1665ed855174d00e246"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.fp32.safetensors",
+   "sha256": "3e91da9a71d883ebf45189e9c869292d56de2af4db753e3484244f5f62c1e67f",
+   "bytes": 16834792,
+   "tensor_sha256": "955a9ee60d4e1c8bdf715887f3ca658d5cfd1a5169db1bb65bf30c43680b0493"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "sample",
+   "status": "ok",
+   "path": "eval/cache/v2/sample.bf16.safetensors",
+   "sha256": "e08a2567b307bb7e4f416daa0415652564ce03e051fff1a6212cf5f745b4c4b5",
+   "bytes": 4208860,
+   "tensor_sha256": "f675d4cdedceebdd67c1e062552a9dd047f3eaa91d814f4052ba8063f77d78dc"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.bf16.safetensors",
+   "sha256": "c089dce0243e16c0810c16cb71a685a11215f42765e8b74791b35cabbca89ac3",
+   "bytes": 16834792,
+   "tensor_sha256": "293e425501a5d9d5afda6a6d23ff40dc4ad7f6c1663735f2cec5cc9a237fa751"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.bf16.safetensors",
+   "sha256": "8bae8113897d98de808b4a1e7ed1a59bc0da86f793f97978c102d981c68f6083",
+   "bytes": 16834792,
+   "tensor_sha256": "d393b9f71e8c1f87d363850e890f7df1260f3845f6407efaf30fb2420c1989b0"
+  }
+ ],
+ "inputs": {
+  "sample": {
+   "n": 1,
+   "images": [
+    "cxr_normal.jpeg"
+   ],
+   "labels": [
+    0
+   ],
+   "sha256": [
+    "a73c06abbb473b57c90374424f86f0d7876bdbdb5c3ed8c681e4bd6f09778c38"
+   ]
+  },
+  "gate": {
+   "n": 4,
+   "images": [
+    "IM-0039-0001.jpeg",
+    "IM-0067-0001.jpeg",
+    "person1653_virus_2858.jpeg",
+    "person47_virus_99.jpeg"
+   ],
+   "labels": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sha256": [
+    "036e1379d119953bb9cbd82e6018822a3bdfd7a3f88c64baf53a7e1a31d165af",
+    "00a87cc00b02c4a95ddb8afd5deaa0304f6f46c6d4e828045b1b184b6f717415",
+    "0066170eaa91d425e95bdd6384c97e51823c1062f465565cfc5e64ec61ea7217",
+    "00e5d129f01c4cfde70a326037d0d0a7c8c0996cfc56fbe18bdd532ec844780f"
+   ]
+  },
+  "heldout": {
+   "n": 4,
+   "images": [
+    "NORMAL2-IM-0171-0001.jpeg",
+    "NORMAL2-IM-0305-0001.jpeg",
+    "person126_bacteria_600.jpeg",
+    "person1644_virus_2844.jpeg"
+   ],
+   "labels": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sha256": [
+    "01c0fd86393c1d436b164335ea4f020d44805f4d08ae9cae9adbd58ec79defc6",
+    "048319d1dbffbad8a6f30497b2e544b4acff1d4ae28a2ab1550c008b4b3d33da",
+    "0011f2ca9802c97b1f1b83f5aa8458a3a3a39239809aefdbd251f3a026058e13",
+    "00b902736ee2da017487edd348d27b1bdef2ba5bec89039b8be42af5f97d6401"
+   ]
+  }
+ },
+ "created": "2026-12-15T14:41:34+09:00"
+}

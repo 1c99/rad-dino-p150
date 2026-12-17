@@ -23,7 +23,7 @@ import torch
 import torch.nn.functional as F
 from safetensors.torch import load_file
 
-from tt_rad_dino.host.postprocess import pcc
+from tt_rad_dino._vendor.tt_med_common.metrics import pcc
 from tt_rad_dino.reference import rad_dino
 from tt_rad_dino.reference.rad_dino import NUM_LAYERS, load_reference
 

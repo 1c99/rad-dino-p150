@@ -13,10 +13,7 @@ MAX_BODY_BYTES gets 413 before it is parsed, whether or not it declares a Conten
 
 from __future__ import annotations
 
-import base64
-import binascii
 import contextlib
-import json
 import math
 import os
 import re
@@ -28,6 +25,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict
 
 from tt_rad_dino import PACKAGE_REPO, __version__
+from tt_rad_dino._vendor.tt_med_common.server import BodyLimit, decode_base64
 
 MODEL_NAME = "rad-dino-p150"
 TASK = "chest X-ray image embedding (CLS + patch tokens) with a pneumonia linear probe"
@@ -53,39 +51,6 @@ class PredictRequest(BaseModel):
     probe: bool = True
 
 
-class BodyLimit:
-    """ASGI middleware: 413 for a request body over MAX_BODY_BYTES, by Content-Length or by counting the stream."""
-
-    def __init__(self, app):
-        self.app = app
-
-    async def __call__(self, scope, receive, send):
-        if scope["type"] != "http":
-            return await self.app(scope, receive, send)
-        limit = MAX_BODY_BYTES
-        length = dict(scope["headers"]).get(b"content-length")
-        if length is not None and int(length) > limit:
-            return await self._reject(send, limit)
-        seen = 0
-
-        async def counted():
-            nonlocal seen
-            message = await receive()
-            seen += len(message.get("body", b""))
-            if seen > limit:
-                raise HTTPException(413, f"request body over {limit} bytes")
-            return message
-
-        await self.app(scope, counted, send)
-
-    @staticmethod
-    async def _reject(send, limit: int) -> None:
-        body = json.dumps({"detail": f"request body over {limit} bytes"}).encode()
-        await send({"type": "http.response.start", "status": 413,
-                    "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())]})
-        await send({"type": "http.response.body", "body": body})
-
-
 def _default_factory():
     from tt_rad_dino.api import RadDino
 
@@ -106,14 +71,7 @@ class State:
 
 def _decode_image(b64: str):
     """base64 -> a decoded, checked, pre-processed image (`api.prepare`), before the device lock is taken."""
-    try:
-        raw = base64.b64decode(b64, validate=True)
-    except (binascii.Error, ValueError) as e:
-        raise HTTPException(400, f"image: not valid base64 ({e})") from None
-    if not raw:
-        raise HTTPException(400, "image: empty")
-    if len(raw) > MAX_IMAGE_BYTES:
-        raise HTTPException(413, f"image: {len(raw)} bytes, limit {MAX_IMAGE_BYTES}")
+    raw = decode_base64(b64, MAX_IMAGE_BYTES)
     from tt_rad_dino.api import InputError, prepare
 
     try:
@@ -159,7 +117,7 @@ def create_app() -> FastAPI:
                     model.close()
 
     app = FastAPI(title=MODEL_NAME, version=__version__, lifespan=lifespan)
-    app.add_middleware(BodyLimit)
+    app.add_middleware(BodyLimit, limit=MAX_BODY_BYTES)
     app.state.rad_dino = state
 
     async def health() -> dict:

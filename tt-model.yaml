@@ -32,6 +32,8 @@ source:
   # stage check). Only that file is listed, so nothing else of models/common (which carries a Llama licence file)
   # is copied into code/.
   code:
+    # models/common/utility_functions.py (and the other models/common shims) re-export this top-level tt-metal package.
+    - tt_py_test_utils_common
     - models/common/utility_functions.py
   # The port. code/ on the Hub is exactly this set plus the file above, and it is copied over /opt/tt-metal in the
   # image. Allowlist: tt_rad_dino (package, samples, probe, tests), scripts, PYTHON.md. Nothing under refs/ or eval/
@@ -93,7 +95,8 @@ card:
   attribution: >-
     Derived from [microsoft/rad-dino](https://huggingface.co/microsoft/rad-dino) by Microsoft Health Futures
     (F. Pérez-García, H. Sharma, S. Bond-Taylor et al.), unmodified weights. Paper: [Exploring Scalable Medical Image
-    Encoders Beyond Text Supervision, Nature Machine Intelligence (2025)](https://www.nature.com/articles/s42256-024-00965-w).
+    Encoders Beyond Text Supervision, Nature Machine Intelligence (2025)](https://www.nature.com/articles/s42256-024-00965-w),
+    preprint [arXiv:2401.10815](https://arxiv.org/abs/2401.10815).
     See the original model card for training and evaluation details.
   description: >-
     RAD-DINO, an 86.6M-parameter ViT-B/14 image encoder trained with DINOv2 self-supervision on chest X-rays. One
@@ -106,6 +109,8 @@ card:
     Research on chest X-ray representations: embedding images for retrieval, clustering, or training linear probes
     and decoders on the CLS and patch tokens. The pneumonia probe shows that the embedding separates two classes on
     one public dataset; it is not a classifier for patient care.
+  prerequisites: |
+    - 0.35 GB of free disk for the weights download (`microsoft/rad-dino`, `model.safetensors`)
   quickstart: |
     Send the sample X-ray shipped in this repo (Kermany, CC BY 4.0) to `/predict` on the port the server started on:
 
@@ -129,14 +134,15 @@ card:
 
     Unknown fields return 422.
 
-    Response for the sample image from the `tt` backend, `fast` profile, on the ttsim simulator (the CLS values
-    shortened):
+    Response for the sample image from the `tt` backend, `fast` profile, served on the p150a of the WAVEFIVE test PC (the CLS
+    values shortened; the full response is `packaging/evidence/p150/wavefive-r7-9700x/served/smoke.fast.json` of
+    release v0.1.0):
 
     ```json
     {"model": "rad-dino-p150", "backend": "tt", "profile": "fast",
      "image": {"width": 1240, "height": 1104, "mode": "L", "sha256": "a73c06abbb473b57c90374424f86f0d7876bdbdb5c3ed8c681e4bd6f09778c38"},
-     "cls": [-0.3730, 0.0282, -1.1406, "... 768 values"], "cls_norm": 15.844,
-     "probe": {"logit": 3.481, "p_pneumonia": 0.970},
+     "cls": [-0.3574, 0.0221, -1.1250, "... 768 values"], "cls_norm": 15.854,
+     "probe": {"logit": 3.464, "p_pneumonia": 0.970},
      "timing_ms": {"decode": "...", "lock_wait": "...", "preprocess": "...", "model_call": "...", "probe": "...", "total": "..."}}
     ```
 
@@ -162,7 +168,7 @@ card:
     similarity of each patch token to the CLS embedding, from the fp32 CPU reference backend of this package.
     Attributions: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
   performance: |
-    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-15: port verdict FAIL; `accurate` 9 PASS; `fast` 7 PASS, 2 FAIL. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/rad-dino-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 
@@ -175,10 +181,10 @@ card:
     - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
     - Research use only. The pneumonia probe is not a pneumonia detector: it was fit on 600 pediatric images of one dataset.
     - Frontal chest X-rays are the intended input. Images are resized and centre-cropped to 518 x 518.
-    - Batch 1, one image per request, one chip. Speed for `accurate` was not measured.
+    - Batch 1, one image per request, one chip. The speed table has no `accurate` numbers; a comparison of both profiles on a loaded host is in `docs/DEVICE_PATCH_EMBED_TEST.md`.
   licensing: |
     - Weights: [microsoft/rad-dino](https://huggingface.co/microsoft/rad-dino) at commit `110cbc18d5133582e320b43d53bf5c44e410c936`, MIT licence per its `LICENSE` file and model card, which also state the model is shared for research purposes only and not for clinical practice. Downloaded at serve time, not redistributed here.
-    - Upstream code: none vendored. The fp32 reference (`code/tt_rad_dino/reference/rad_dino.py`) re-implements the DINOv2 encoder of Hugging Face `transformers` (Apache-2.0) and reads the upstream weights directly; the device block follows `models/experimental/depth_anything_v2/tt/model_def.py` of tt-metal (Apache-2.0); the logical-1370 token upload, the LayerScale folding and the patch-embed table of `code/tt_rad_dino/tt/model.py` are reused from `ttnn_da3_metric.py` of the Depth Anything 3 p150 package (Apache-2.0); `code/scripts/container_smoke.sh` is adapted from the BEVFusion p150 package's script (Apache-2.0).
+    - Upstream code: none vendored. The fp32 reference (`code/tt_rad_dino/reference/rad_dino.py`) re-implements the DINOv2 encoder of Hugging Face `transformers` (Apache-2.0) and reads the upstream weights directly; the device block follows `models/experimental/depth_anything_v2/tt/model_def.py` of tt-metal (Apache-2.0). The host weight layout (patch embed as one matmul with an additive table, LayerScale folded in fp32) is the shared `tt_med_common.vit_weights` of the tt-med ports, vendored under `code/tt_rad_dino/_vendor/` (Apache-2.0).
     - Port and serving code (`code/`), including the pneumonia probe coefficients in `code/tt_rad_dino/probe/`: Apache-2.0.
     - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
     - Samples: `code/tt_rad_dino/samples/cxr_normal.jpeg` and `cxr_pneumonia.jpeg`, unmodified images of the Kermany pediatric chest X-ray dataset (Kermany, Zhang, Goldbaum 2018, Mendeley Data V2, doi:10.17632/rscbjbr9sj.2), CC BY 4.0; sources in `code/tt_rad_dino/samples/README.md`.

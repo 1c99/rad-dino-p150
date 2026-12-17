@@ -1,8 +1,8 @@
 # Python API: RAD-DINO (microsoft/rad-dino) on Blackhole
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
-> test's reference check, the device accuracy tests) need those files.
+> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
+> with those files (the smoke test's reference check, the device accuracy tests) need them.
 
 
 Use this API from Python code (a pipeline, a notebook, a feature-extraction job). You do not need the HTTP server: the server calls this API, so `POST /predict` returns exactly what `model(...).to_dict()` returns, plus the server's request-decode time.
@@ -98,11 +98,11 @@ python -m pytest -q code/tt_rad_dino/tests/test_pcc_device.py -k "fast and chain
 python -m pytest -q code/tt_rad_dino/tests/test_e2e_device.py -k "sample and fast"    # device: end to end vs cpu_fp32
 ```
 
-The frozen gates ship with the accuracy results in v0.2. The split cases of `test_e2e_device.py` read the Kermany test split (`code/scripts/fetch_samples.sh`).
+The v1 frozen gates are not part of the public release; accuracy check v2 results are in `docs/ACCURACY.md`. The split cases of `test_e2e_device.py` read the Kermany test split (`code/scripts/fetch_samples.sh`).
 
 ## Limits
 
 - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
-- Not run on Tenstorrent hardware: the device numbers of this package come from the ttsim simulator.
+- The device numbers of this package come from the p150a of the WAVEFIVE test PC.
 - Batch 1, one image per call, one chip.
 - The pneumonia probe is a linear probe fit on 600 pediatric images of one dataset; it is not a pneumonia detector.

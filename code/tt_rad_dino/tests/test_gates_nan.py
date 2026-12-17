@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 import torch
 
-from tt_rad_dino.gates import e2e_failures, loosened, worst
+from tt_rad_dino._vendor.tt_med_common.gates import e2e_failures, loosened, worst
 from tt_rad_dino.tt import stage_check as sc
 
 NAN = math.nan
