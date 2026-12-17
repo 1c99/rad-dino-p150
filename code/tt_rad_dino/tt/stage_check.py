@@ -16,8 +16,8 @@ from pathlib import Path
 
 import torch
 
-from tt_rad_dino.gates import passes
-from tt_rad_dino.host.postprocess import cosine, pcc
+from tt_rad_dino._vendor.tt_med_common.gates import passes
+from tt_rad_dino._vendor.tt_med_common.metrics import cosine, pcc, stage_metrics
 from tt_rad_dino.reference.rad_dino import NUM_LAYERS
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -25,15 +25,6 @@ RESULTS = Path(os.environ.get("RAD_DINO_STAGE_OUT", ROOT / "eval" / "sim"))
 GATES = ROOT / "code" / "tt_rad_dino" / "tests" / "test_pcc_device.gates.json"
 PERTURB = 0.05
 STAGES = ["embeddings"] + [f"block{i:02d}{s}" for i in range(NUM_LAYERS) for s in (".attn", ".mlp", "")] + ["final_norm"]
-
-
-def stage_metrics(golden: torch.Tensor, actual: torch.Tensor) -> dict:
-    if golden.shape != actual.shape:
-        raise ValueError(f"shape {tuple(actual.shape)} != golden {tuple(golden.shape)}")
-    g, a = golden.double(), actual.double()
-    err = a - g
-    return {"pcc": pcc(g, a), "nrmse": float(err.pow(2).mean().sqrt() / g.std()), "max_abs": float(err.abs().max()),
-            "golden_absmax": float(g.abs().max())}
 
 
 def task_metrics(golden_final: torch.Tensor, final: torch.Tensor) -> dict:
@@ -72,7 +63,8 @@ def load_golden(sample: str) -> dict[str, torch.Tensor]:
 
 
 def run_case(device, ref, profile_name: str, sample: str, mode: str) -> dict:
-    from tt_rad_dino.tt.model import TtRadDino, to_host
+    from tt_rad_dino.tt.model import TtRadDino
+    from tt_rad_dino._vendor.tt_med_common.vit import to_host
     from tt_rad_dino.tt.profiles import PROFILES
 
     g = load_golden(sample)
@@ -116,7 +108,8 @@ def run_poison(device, ref, profile_name: str, sample: str) -> dict:
     """Block 0 on the golden input: clean, then with the 6 tile-pad rows of qkv set to 30 and to NaN.
     30 in K gives logits ~1e2, so an unmasked pad key would dominate its softmax row: the 1370 real rows must not
     change at all. NaN is the positive control that the poison reaches SDPA (masked logits still see NaN)."""
-    from tt_rad_dino.tt.model import TtRadDino, to_host
+    from tt_rad_dino.tt.model import TtRadDino
+    from tt_rad_dino._vendor.tt_med_common.vit import to_host
     from tt_rad_dino.tt.profiles import PROFILES
 
     g = load_golden(sample)

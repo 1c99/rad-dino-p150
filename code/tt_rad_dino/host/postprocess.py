@@ -21,15 +21,3 @@ def patch_grid(patch: torch.Tensor) -> torch.Tensor:
         raise ValueError(f"expected {GRID * GRID} patch tokens, got {n}")
     return patch.transpose(1, 2).reshape(b, c, GRID, GRID)
 
-
-def cosine(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
-    """Cosine similarity over the last dim, computed in float64."""
-    return torch.nn.functional.cosine_similarity(a.double(), b.double(), dim=-1)
-
-
-def pcc(golden: torch.Tensor, actual: torch.Tensor) -> float:
-    """Pearson correlation of the flattened tensors in float64 (the quantity ttnn.comparison.comp_pcc reports).
-    NaN for a constant or non-finite input; the gates (tt_rad_dino.gates.passes) count NaN as a failure."""
-    g, a = golden.double().flatten(), actual.double().flatten()
-    g, a = g - g.mean(), a - a.mean()
-    return float((g @ a) / (g.norm() * a.norm()))

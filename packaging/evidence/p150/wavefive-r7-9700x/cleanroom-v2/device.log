@@ -1,0 +1,27 @@
+~/ports/rad-dino-p150/code/tt_rad_dino/api.py:184: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  enc = TtEncoder(profile, device_id, path)
+device fast sample: 0.1s
+device fast gate: 0.2s
+device fast heldout: 0.1s
+device accurate sample: 0.1s
+device accurate gate: 0.1s
+device accurate heldout: 0.1s
+rad-dino-p150: v2 verdict FAIL {'PASS': 16, 'FAIL': 2, 'INCONCLUSIVE': 0, 'NO-DATA': 0, 'NOT-GATED': 0}
+  FAIL         fast:sample.cls_cosine: d_device 0.000159947 > 1.5 * 4.73086e-05 + 1e-05
+  PASS         fast:sample.patch_cosine_mean: d_device 0.000191984 <= 1.5 * 0.000134029 + 1e-05
+  PASS         fast:sample.p_pneumonia_abs_err: d_device 0.00139129 <= 1.5 * 0.00190742 + 0.002
+  PASS         fast:gate.cls_cosine: d_device 0.000175135 <= 1.5 * 0.000122701 + 1e-05
+  PASS         fast:gate.patch_cosine_mean: d_device 0.000186804 <= 1.5 * 0.000248403 + 1e-05
+  PASS         fast:gate.auroc_abs_delta: d_device 0 <= 1.5 * 0 + 0.002
+  FAIL         fast:heldout.cls_cosine: d_device 0.000163465 > 1.5 * 9.27177e-05 + 1e-05
+  PASS         fast:heldout.patch_cosine_mean: d_device 0.000246514 <= 1.5 * 0.000286594 + 1e-05
+  PASS         fast:heldout.auroc_abs_delta: d_device 0 <= 1.5 * 0 + 0.002
+  PASS         accurate:sample.cls_cosine: d_device 5.09951e-05 <= 1.5 * 4.73086e-05 + 1e-05
+  PASS         accurate:sample.patch_cosine_mean: d_device 0.000118755 <= 1.5 * 0.000134029 + 1e-05
+  PASS         accurate:sample.p_pneumonia_abs_err: d_device 0.00225532 <= 1.5 * 0.00190742 + 0.002
+  PASS         accurate:gate.cls_cosine: d_device 6.24703e-05 <= 1.5 * 0.000122701 + 1e-05
+  PASS         accurate:gate.patch_cosine_mean: d_device 0.000124959 <= 1.5 * 0.000248403 + 1e-05
+  PASS         accurate:gate.auroc_abs_delta: d_device 0 <= 1.5 * 0 + 0.002
+  PASS         accurate:heldout.cls_cosine: d_device 9.09948e-05 <= 1.5 * 9.27177e-05 + 1e-05
+  PASS         accurate:heldout.patch_cosine_mean: d_device 0.000162346 <= 1.5 * 0.000286594 + 1e-05
+  PASS         accurate:heldout.auroc_abs_delta: d_device 0 <= 1.5 * 0 + 0.002

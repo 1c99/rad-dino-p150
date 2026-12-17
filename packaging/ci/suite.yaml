@@ -1,0 +1,22 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-10 p150a runs.
+schema: tt-med-ci/1
+port: rad-dino-p150
+env:
+  PYTHONPATH: "{repo}/code"
+  HF_HUB_OFFLINE: "1"
+  RAD_DINO_DATA: "{data}"
+  RAD_DINO_GOLDENS: "{data}/goldens_mac"
+device_suite:
+  - step: device
+    pytest: ["-q", "-m", "device", "code/tt_rad_dino/tests"]
+    env: {RAD_DINO_E2E_OUT: "{out}/e2e", RAD_DINO_TRACE_OUT: "{out}/trace_equal.json", RAD_DINO_STAGE_OUT: "{out}/stage"}
+    timeout_min: 30
+bench:
+  - run: fast
+    argv: ["python", "code/scripts/bench.py", "--backend", "tt", "--profile", "fast", "--speed-table", "--iters", "50",
+           "--warmup", "5", "--skip-served", "--out", "{out}"]
+    metrics:
+      - {name: device_trace_p50, path: [rows, {key: device_trace}, p50_ms], unit: ms, better: lower, n: 50,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed_table.json}
+      - {name: model_call_p50, path: [rows, {key: model_call}, p50_ms], unit: ms, better: lower, n: 50,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed_table.json}

@@ -1,7 +1,7 @@
-"""Release v0.1: the frozen gates, fp32 reference outputs, goldens and accuracy records are not in this repository.
+"""Release v0.2: the v1 frozen gates, fp32 reference outputs, goldens and v1 accuracy records are not in this repository.
 
-Accuracy validation is in progress; the pass criteria and fp32 reference outputs ship with the
-results in v0.2. A host test that stops because one of those files is missing is reported as skipped with the path,
+Accuracy check v2 results and their evidence ship (docs/ACCURACY.md); the v1 files that older host tests
+read do not. A host test that stops because one of those files is missing is reported as skipped with the path,
 not as a failure. Any other error still fails the test.
 """
 from __future__ import annotations
@@ -12,13 +12,12 @@ from pathlib import Path
 
 import pytest
 
-REASON = "requires validation references not shipped in v0.1 (gates and references ship with the results in v0.2)"
+REASON = "requires v1 validation files not shipped in this release (accuracy check v2 results: docs/ACCURACY.md)"
 NOT_SHIPPED = (
     "*.gates.json", "*.reference.json", "*.reference.seg.nii.gz", "*goldens*", "*/eval/*", "*/packaging/evidence/*",
     "*/packaging/upstream/*/evidence/*", "*/docs/implementation-parity.md", "*/packaging/card_tables.md",
     "*.card.tmpl.yaml", "*/media/demo_transcript.md",
 )
-WAVEFIVE = "*/packaging/evidence/p150/wavefive-r7-9700x/*"
 # Tests that need a file or registry field this release leaves out but do not stop on a missing file (they check that
 # committed records exist, or run a subprocess that does). Filled in per repo by ports/tools/v01_public.py.
 REQUIRES_EXCLUDED: tuple[str, ...] = ()
@@ -26,13 +25,13 @@ REQUIRES_EXCLUDED: tuple[str, ...] = ()
 
 def pytest_collection_modifyitems(config, items):
     for item in items:
-        if item.nodeid in REQUIRES_EXCLUDED:
+        if item.nodeid in REQUIRES_EXCLUDED or f"code/{item.nodeid}" in REQUIRES_EXCLUDED:   # rootdir code/
             item.add_marker(pytest.mark.skip(reason=REASON))
 
 
 def _not_shipped(name: str) -> str | None:
     path = Path(name).absolute().as_posix()
-    if any(fnmatch.fnmatch(path, p) for p in NOT_SHIPPED) and not fnmatch.fnmatch(path, WAVEFIVE):
+    if any(fnmatch.fnmatch(path, p) for p in NOT_SHIPPED):
         return path
     return None
 

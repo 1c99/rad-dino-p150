@@ -83,7 +83,6 @@ def speed_table(a, raw: bytes, sim: bool) -> dict:
     from tt_rad_dino.host.preprocess import preprocess
     from tt_rad_dino.server.client import build_request
     from tt_rad_dino.tt.device import TRACE_REGION_ENV
-    from tt_rad_dino.tt.model import im2col
     from tt_rad_dino.tt.trace import DEFAULT_TRACE_REGION_SIZE, TracedEncoder
 
     os.environ.setdefault(TRACE_REGION_ENV, str(DEFAULT_TRACE_REGION_SIZE))
@@ -107,7 +106,7 @@ def speed_table(a, raw: bytes, sim: bool) -> dict:
         model = m._encode.model
         enc = TracedEncoder(model)
         try:
-            cols = im2col(torch.from_numpy(preprocess(raw))[None].float())
+            cols = model.trace_input(torch.from_numpy(preprocess(raw))[None].float())
             enc.capture(cols)
             tok = enc.run_cols(cols)[0].numpy()
             trace = {"captured": True, "cls_equal": bool((tok[0] == ref.cls).all()),
@@ -122,7 +121,8 @@ def speed_table(a, raw: bytes, sim: bool) -> dict:
     gpu = None
     if a.compare_gpu:
         gpu = speed.compare_gpu(torch.from_numpy(preprocess(raw))[None].float(), a.iters, a.warmup)
-    cfg = {"profile": info["profile"], "image": a.image.name, "device": info["device"], "weights": info["weights"],
+    cfg = {"profile": info["profile"], "patch_embed": getattr(model, "patch_embed", "host"), "image": a.image.name,
+           "device": info["device"], "weights": info["weights"],
            "trace_region_size": int(os.environ[TRACE_REGION_ENV]),
            "fast_dispatch": not os.environ.get("TT_METAL_SLOW_DISPATCH_MODE"), "simulator": sim}
     return {**speed.table(rows, cfg, gpu), "trace": trace}

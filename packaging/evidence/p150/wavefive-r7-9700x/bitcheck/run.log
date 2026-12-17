@@ -1,0 +1,43 @@
+Preparing worktree (detached HEAD 38b5139)
+HEAD is now at 38b5139 Hugging Face package card: gated-access and disk prerequisites, ship the three scripts the docs name
+Preparing worktree (detached HEAD 408adb8)
+HEAD is now at 408adb8 test_gates_frozen: compare with freeze commits that exist in this history
+Preparing worktree (detached HEAD dc32526)
+HEAD is now at dc32526 Hugging Face package card: arXiv link, weights prerequisite, ship the two scripts SERVING.md and PYTHON.md run
+== rad-dino-p150 old 2026-12-17T14:05:32+09:00
+~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  return next(self.gen)
+fast 80 outputs hashed
+accurate 80 outputs hashed
+== rad-dino-p150 new 2026-12-17T14:05:40+09:00
+~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  return next(self.gen)
+fast 80 outputs hashed
+accurate 80 outputs hashed
+== h-optimus-0-p150 old 2026-12-17T14:05:46+09:00
+~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  return next(self.gen)
+fast 126 outputs hashed
+accurate 126 outputs hashed
+== h-optimus-0-p150 new 2026-12-17T14:06:04+09:00
+~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  return next(self.gen)
+fast 126 outputs hashed
+accurate 126 outputs hashed
+== midnight-p150 old 2026-12-17T14:06:20+09:00
+~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  return next(self.gen)
+fast 126 outputs hashed
+accurate 126 outputs hashed
+== midnight-p150 new 2026-12-17T14:06:43+09:00
+~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  return next(self.gen)
+fast 126 outputs hashed
+accurate 126 outputs hashed
+rad-dino-p150 new run: {'port': {'dirty': False, 'head': 'c5c74d345b970f1c2fe7795a4ca26cbb7c9e6c05'}, 'tt_metal': {'dirty': False, 'head': '18b718f8cc9c9f15ecec754e28489d1dc915dd81'}}
+rad-dino-p150 BIT-IDENTICAL {'accurate': 80, 'fast': 80}
+h-optimus-0-p150 new run: {'port': {'dirty': False, 'head': 'dd805a2a8261dd367fcf47d35ca9417ea4a03d99'}, 'tt_metal': {'dirty': False, 'head': '18b718f8cc9c9f15ecec754e28489d1dc915dd81'}}
+h-optimus-0-p150 BIT-IDENTICAL {'accurate': 126, 'fast': 126}
+midnight-p150 new run: {'port': {'dirty': False, 'head': '440dc37fb72b5791c58604f7295b1287021ccb26'}, 'tt_metal': {'dirty': False, 'head': '18b718f8cc9c9f15ecec754e28489d1dc915dd81'}}
+midnight-p150 BIT-IDENTICAL {'accurate': 126, 'fast': 126}
+DONE 2026-12-17T14:07:04+09:00

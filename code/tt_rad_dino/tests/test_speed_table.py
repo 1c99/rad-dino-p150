@@ -127,6 +127,9 @@ class FakeModel:
         self.calls += 1
         return self.tt.add(self.tt.mul(cols, 2.0), self.one)
 
+    def trace_input(self, pixels):
+        return torch.zeros(1, 1370, 768)
+
 
 def traced(blocks=None):
     tt = FakeTtnn()
@@ -395,9 +398,6 @@ def run_speed_table(monkeypatch, tmp_path, *, encode_ok=True, ref_patch=1.0):
 
     tt, events = FakeTtnn(), []
     monkeypatch.setitem(sys.modules, "ttnn", tt)
-    fake_model_mod = types.ModuleType("tt_rad_dino.tt.model")
-    fake_model_mod.im2col = lambda px: torch.zeros(1, 1370, 768)
-    monkeypatch.setitem(sys.modules, "tt_rad_dino.tt.model", fake_model_mod)
 
     model = FakeModel(tt)
     model.one = FakeTensor(torch.ones(1), True)

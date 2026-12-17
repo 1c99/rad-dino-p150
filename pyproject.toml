@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tt-rad-dino"
-version = "0.1.0"
+version = "0.2.0"
 description = "RAD-DINO (microsoft/rad-dino, DINOv2 ViT-B/14 chest X-ray encoder) on a Tenstorrent Blackhole p150, with an fp32 CPU reference backend"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
@@ -27,7 +27,7 @@ where = ["code"]
 include = ["tt_rad_dino*"]
 
 [tool.setuptools.package-data]
-tt_rad_dino = ["samples/*", "probe/*", "tests/*.json", "tests/goldens/manifest.json"]
+tt_rad_dino = ["_vendor/*.json", "_vendor/tt_med_common/kernels/*.cpp", "samples/*", "probe/*", "tests/*.json", "tests/goldens/manifest.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["code/tt_rad_dino/tests"]

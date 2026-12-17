@@ -1,4 +1,4 @@
-"""The card's speed table: three warm batch-1 rows, as in the sam3 p150 package, and the optional GPU comparison.
+"""The card's speed table: three warm batch-1 rows (device trace replay, traced call, Python call) and the optional GPU comparison.
 
 A table is `{"schema", "config", "rows": [row x 3], "gpu"}`; a row is `{key, what, status, warmup, n, p50_ms,
 p90_ms, min_ms, max_ms, mean_ms, error}` with status `measured` (a p150), `sim` (ttsim: not a speed), `failed` or
@@ -14,7 +14,8 @@ import subprocess
 import sys
 import time
 
-import numpy as np
+
+from tt_rad_dino._vendor.tt_med_common.bench import summarize, time_ms, trace_replay_ms  # noqa: F401
 
 SCHEMA = "rad-dino-p150/speed-table/1"
 ROWS = {
@@ -27,35 +28,6 @@ NOT_YET_RUN = "runs on p150; not yet run"
 PRIVATE_PORT = 20101
 READY_POLL_S = 10.0  # served(): /health is polled in slices this long, so a server that died is seen within one
 SHARED_PORT = 20000
-
-
-def summarize(ms: list[float]) -> dict:
-    if not ms:
-        raise ValueError("no samples")
-    a = np.asarray(ms, dtype=float)
-    r = lambda v: round(float(v), 3)  # noqa: E731
-    return {"n": len(a), "p50_ms": r(np.percentile(a, 50)), "p90_ms": r(np.percentile(a, 90)), "min_ms": r(a.min()),
-            "max_ms": r(a.max()), "mean_ms": r(a.mean())}
-
-
-def time_ms(fn, n: int, warmup: int, clock=time.perf_counter) -> list[float]:
-    out = []
-    for i in range(warmup + n):
-        t0 = clock()
-        fn()
-        dt = (clock() - t0) * 1e3
-        if i >= warmup:
-            out.append(dt)
-    return out
-
-
-def trace_replay_ms(ttnn, device, trace_id, n: int, warmup: int, cq_id: int = 0, clock=time.perf_counter) -> list[float]:
-    """Device-only time of one replay: non-blocking execute_trace, then wait for the device. No H2D, no readback."""
-    def once():
-        ttnn.execute_trace(device, trace_id, cq_id=cq_id, blocking=False)
-        ttnn.synchronize_device(device)
-
-    return time_ms(once, n, warmup, clock)
 
 
 def row(key: str, ms: list[float], *, warmup: int, simulator: bool, **extra) -> dict:

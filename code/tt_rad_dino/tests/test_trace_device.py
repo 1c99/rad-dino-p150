@@ -21,7 +21,8 @@ ttnn = pytest.importorskip("ttnn")
 from tt_rad_dino.host.preprocess import preprocess  # noqa: E402
 from tt_rad_dino.reference.rad_dino import NUM_LAYERS, load_reference  # noqa: E402
 from tt_rad_dino.tt.device import open_p150, resolve_dispatch, weights_path  # noqa: E402
-from tt_rad_dino.tt.model import TtRadDino, im2col, to_host  # noqa: E402
+from tt_rad_dino.tt.model import TtRadDino, im2col  # noqa: E402
+from tt_rad_dino._vendor.tt_med_common.vit import to_host  # noqa: E402
 from tt_rad_dino.tt.profiles import PROFILES  # noqa: E402
 from tt_rad_dino.tt.trace import DEFAULT_TRACE_REGION_SIZE, TracedEncoder  # noqa: E402
 
@@ -49,7 +50,10 @@ def test_traced_equals_untraced_bitwise():
             if BLOCKS == NUM_LAYERS:
                 eager[k] = model.forward(p)["final_norm"]
             else:
-                cols = ttnn.from_torch(im2col(p), dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
+                if model.pixel_embed is None:
+                    cols = ttnn.from_torch(im2col(p), dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
+                else:  # RAD_DINO_PATCH_EMBED=device (prototype): ROW_MAJOR pixels
+                    cols = model.pixel_embed.upload(p)
                 y = model.encode_cols(cols, blocks=BLOCKS)
                 eager[k] = to_host(y)
                 ttnn.deallocate(y)
@@ -58,19 +62,20 @@ def test_traced_equals_untraced_bitwise():
         enc = TracedEncoder(model, blocks=BLOCKS)
         try:
             t0 = time.perf_counter()
-            enc.capture(im2col(px["cxr_normal"]))
+            enc.capture(model.trace_input(px["cxr_normal"]))
             wall["capture"] = time.perf_counter() - t0
             traced = {}
             for k, p in px.items():
                 t0 = time.perf_counter()
-                traced[k] = enc.run_cols(im2col(p))
+                traced[k] = enc.run_cols(model.trace_input(p))
                 wall[f"traced_{k}"] = time.perf_counter() - t0
         finally:
             enc.close()
         grid = dev.compute_with_storage_grid_size()
     equal = {k: bool(torch.equal(traced[k], eager[k])) for k in px}
     cross = bool(torch.equal(traced["cxr_pneumonia"], eager["cxr_normal"]))
-    res = {"blocks": BLOCKS, "profile": PROFILE, "dispatch": resolve_dispatch(), "grid": f"{grid.x}x{grid.y}",
+    res = {"blocks": BLOCKS, "profile": PROFILE, "patch_embed": model.patch_embed, "dispatch": resolve_dispatch(),
+           "grid": f"{grid.x}x{grid.y}",
            "simulator": bool(os.environ.get("TT_METAL_SIMULATOR")), "num_command_queues": 1,
            "shape": list(traced["cxr_normal"].shape), "bitwise_equal": equal,
            "max_abs_diff": {k: float((traced[k] - eager[k]).abs().max()) for k in px},

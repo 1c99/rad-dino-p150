@@ -15,10 +15,10 @@ The SDPA accumulator is the error source of the isolated block, not the weights 
 
 Why fast's matmuls are HiFi3, not HiFi2 (measured, chained cxr_normal, eval/sim/variants.fast.chained_*.json):
 with SDPA fixed, HiFi2 matmuls still fail final_norm (0.999106). bf16 weights at HiFi2: 0.999179 (fails).
-HiFi2 with DA3's weight debias 0.002: 0.999128 (fails; the knob was removed after this run). bf8 weights at HiFi4: 0.999808, at HiFi3: 0.999803 (pass).
+HiFi2 with a 0.002 relative weight debias: 0.999128 (fails; the knob was removed after this run). bf8 weights at HiFi4: 0.999808, at HiFi3: 0.999803 (pass).
 Isolated blocks do not show this (ln_pcc >= 0.99997 for every variant): HiFi2's error compounds over 12 blocks.
 
-Known artifact of fast (not fixed): model.block_tensors folds LayerScale (lambda1 / lambda2, whose max/min ratio is
+Known artifact of fast (not fixed): weights.block_tensors folds LayerScale (lambda1 / lambda2, whose max/min ratio is
 22 to 7e4 per tensor) into the proj_w / fc2_w output columns before the bfloat8_b upload. bfloat8_b shares one
 exponent per 16 values of a tile row, here 16 adjacent output columns, so a column scaled far below its neighbours
 loses its mantissa. A host emulation on the pinned weights flushes 36 to 47 of the 18,432 folded columns to zero
@@ -29,34 +29,7 @@ weight_dtype_overrides=(("proj_w", "bfloat16"), ("fc2_w", "bfloat16")), then re-
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
-class Kernel:
-    fidelity: str
-    fp32_acc: bool
-    approx: bool = False
-
-
-HIFI4_FP32 = Kernel("HiFi4", True)
-HIFI3_FP32 = Kernel("HiFi3", True)
-HIFI2_FP32 = Kernel("HiFi2", True)
-
-
-@dataclass(frozen=True)
-class Profile:
-    name: str
-    weight_dtype: str
-    matmul: Kernel
-    layernorm: Kernel
-    sdpa: Kernel | None  # None = the op's own default config
-    embed_weight_dtype: str = "bfloat16"
-    weight_dtype_overrides: tuple[tuple[str, str], ...] = ()  # (matmul weight name, dtype) pairs that differ
-
-    def dtype_of(self, weight: str) -> str:
-        return dict(self.weight_dtype_overrides).get(weight, self.weight_dtype)
-
+from tt_rad_dino._vendor.tt_med_common.vit import HIFI2_FP32, HIFI3_FP32, HIFI4_FP32, Profile
 
 PROFILES: dict[str, Profile] = {
     "accurate": Profile("accurate", weight_dtype="bfloat16", matmul=HIFI4_FP32, layernorm=HIFI4_FP32, sdpa=HIFI4_FP32),

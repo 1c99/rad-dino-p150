@@ -6,7 +6,7 @@ import torch
 from safetensors.torch import load_file
 
 from tt_rad_dino.host.preprocess import batch
-from tt_rad_dino.host.postprocess import cosine
+from tt_rad_dino._vendor.tt_med_common.metrics import cosine
 from tt_rad_dino.reference.rad_dino import (
     NUM_LAYERS,
     WEIGHTS_REPO,

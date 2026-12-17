@@ -27,7 +27,7 @@ pytestmark = pytest.mark.device
 ttnn = pytest.importorskip("ttnn")
 
 from tt_rad_dino import RadDino  # noqa: E402
-from tt_rad_dino.gates import e2e_failures, worst  # noqa: E402
+from tt_rad_dino._vendor.tt_med_common.gates import e2e_failures, worst  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 GATES = json.loads((HERE / "test_e2e_device.gates.json").read_text())["gates"]

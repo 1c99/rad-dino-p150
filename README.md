@@ -26,7 +26,7 @@ Microsoft's RAD-DINO chest X-ray encoder running on one Tenstorrent Blackhole p1
 
 Source: [`speed_table.json`](packaging/evidence/p150/wavefive-r7-9700x/speed_table.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/rad-dino-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a**.
+Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 
 Every speed row with its N, p90 and evidence file: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
@@ -58,21 +58,46 @@ RAD_DINO_BACKEND=tt python -m uvicorn --port 20000 --lifespan on tt_rad_dino.ser
 
 More: [PYTHON.md](PYTHON.md) (Python API), [SERVING.md](SERVING.md) (HTTP server).
 
-## Validation
+## Accuracy
 
-**Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.**
+This check asks one question: does the p150a give the same answer as the same model on a CPU? It does not measure how often the model is right on real cases (clinical or task accuracy).
+
+Accuracy check v2 compares each p150a output with the fp32 output of the same model on a CPU.
+The p150a computes in lower precision than an fp32 CPU, so its answer differs a little from the fp32 answer. To judge how much difference is normal, the same model also ran in bf16 on the CPU. How far that bf16 CPU answer lands from the fp32 answer (`e_ref`) is the **bf16 envelope**: how much the answer naturally moves at bf16 precision. A row passes when the p150a's distance from the fp32 answer (`d_device`) is at most 1.5 x `e_ref` plus a small floor; together that is the `bound`. The rule, the factor and the floors were fixed before anything was measured ([pre-registration](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_PREREG.md)). An [addendum](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_1_ADDENDUM.md) of 2026-12-16 added two rules. It changed no constant and re-scored no result, and it discloses two ports measured before it.
+
+| profile | rows | PASS | FAIL | NO-DATA | NOT-GATED | INCONCLUSIVE |
+| --- | --- | --- | --- | --- | --- | --- |
+| `accurate` | 9 | 9 | 0 | 0 | 0 | 0 |
+| `fast` | 9 | 7 | 2 | 0 | 0 | 0 |
+
+Port verdict: **FAIL** (one failed row makes the port FAIL). Scored on 2026-12-15 on the WAVEFIVE p150a, code at `b838464`.
+
+Rows that did not pass:
+
+- `fast`, sample, cls_cosine: device vs fp32 0.99984, d_device 0.0001599 > bound 8.096e-05 (e_ref 4.731e-05): **FAIL**, outside the bf16 envelope (by design: bfloat8_b (bfp8) block weights); `accurate` passes this row.
+- `fast`, heldout, cls_cosine: device vs fp32 0.999837, d_device 0.0001635 > bound 0.0001491 (e_ref 9.272e-05): **FAIL**, outside the bf16 envelope (by design: bfloat8_b (bfp8) block weights); `accurate` passes this row.
+
+`fast` uses bfloat8_b (bfp8) block weights, which are less precise than bf16 by design, so its rows can fall outside the bf16 envelope. Its agreement with fp32 is the `device vs fp32` value.
+
+The Python class defaults to `fast`, which misses 2 rows of the bf16 envelope. For answers inside the envelope, pass `profile="accurate"`. The speed table measures `fast` only. A comparison of both profiles on a loaded host is in `docs/DEVICE_PATCH_EMBED_TEST.md`.
+
+This run used the code at commit `b838464`. The code changed after the run. On the same card, every device output of both profiles (80 outputs per profile) is bit-identical before (`408adb8`) and after (`c5c74d3`) the change, so the result still holds ([`bitcheck/`](packaging/evidence/p150/wavefive-r7-9700x/bitcheck/README.md)).
+
+The speed numbers above come from separate runs, not from this check. Commit hashes on this page (for example `b838464`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
+
+Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cleanroom-v2/results.json`](packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.json), [`eval/v2/reference_manifest.v2.json`](eval/v2/reference_manifest.v2.json) (reference manifest).
 
 ## Limitations
 
 - Research use only. The pneumonia probe is not a pneumonia detector: it was fit on 600 pediatric images of one dataset.
 - Frontal chest X-rays are the intended input. Images are resized and centre-cropped to 518 x 518.
-- Batch 1, one image per request, one chip. Speed for `accurate` was not measured.
+- Batch 1, one image per request, one chip. The speed table has no `accurate` numbers; a comparison of both profiles on a loaded host is in `docs/DEVICE_PATCH_EMBED_TEST.md`.
 
 ## Citation
 
 Cite the RAD-DINO paper: F. Pérez-García, H. Sharma, S. Bond-Taylor et al.,
 [Exploring Scalable Medical Image Encoders Beyond Text Supervision](https://www.nature.com/articles/s42256-024-00965-w),
-Nature Machine Intelligence (2025).
+Nature Machine Intelligence (2025); preprint [arXiv:2401.10815](https://arxiv.org/abs/2401.10815).
 
 ## Model licence and weights
 

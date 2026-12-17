@@ -1,7 +1,7 @@
 import pytest
 import torch
 
-from tt_rad_dino.host.postprocess import GRID, cosine, patch_grid, split_tokens
+from tt_rad_dino.host.postprocess import GRID, patch_grid, split_tokens
 
 
 def test_split_tokens_takes_cls_first():
@@ -24,16 +24,3 @@ def test_wrong_token_counts_are_rejected():
     with pytest.raises(ValueError):
         patch_grid(torch.zeros(1, GRID * GRID + 1, 4))
 
-
-def test_cosine_detects_a_flipped_embedding():
-    a = torch.randn(3, 768)
-    assert torch.allclose(cosine(a, a), torch.ones(3, dtype=torch.float64))
-    assert torch.allclose(cosine(a, -a), -torch.ones(3, dtype=torch.float64))
-
-
-def test_pcc_is_one_for_affine_copies_and_low_for_noise():
-    from tt_rad_dino.host.postprocess import pcc
-
-    x = torch.randn(1000)
-    assert abs(pcc(x, 3 * x + 1) - 1) < 1e-12
-    assert abs(pcc(x, torch.randn(1000))) < 0.2

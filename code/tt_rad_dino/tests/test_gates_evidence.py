@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from tt_rad_dino.gates import passes
+from tt_rad_dino._vendor.tt_med_common.gates import passes
 
 HERE = Path(__file__).resolve().parent
 SIM = HERE.parents[2] / "eval" / "sim"

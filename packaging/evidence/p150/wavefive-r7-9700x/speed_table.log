@@ -1,6 +1,0 @@
-~/ports/rad-dino-p150/code/tt_rad_dino/api.py:184: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
-  enc = TtEncoder(profile, device_id, path)
-device_trace    measured  p50     13.112 ms  p90     13.121 ms  n=50
-model_call      measured  p50     24.794 ms  p90     24.996 ms  n=50
-served_predict  measured  p50     26.785 ms  p90     28.400 ms  n=50
-trace {"captured": true, "cls_equal": true, "patch_equal": true} gpu null

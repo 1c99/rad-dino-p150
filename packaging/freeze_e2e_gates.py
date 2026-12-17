@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
-from tt_rad_dino import gates  # noqa: E402
+from tt_rad_dino._vendor.tt_med_common import gates  # noqa: E402
 GATES = ROOT / "code/tt_rad_dino/tests/test_e2e_device.gates.json"
 PROFILES = ("fast", "accurate")
 

@@ -1,8 +1,8 @@
 # Serving RAD-DINO (microsoft/rad-dino) on Blackhole with tt-model-manager
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
-> test's reference check, the device accuracy tests) need those files.
+> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
+> with those files (the smoke test's reference check, the device accuracy tests) need them.
 
 
 This repo is the authoring source of the tt-model container package `1c99/rad-dino-p150` (`kind: tt-dit-server`, schema 5.1): `tt-model.yaml` is the manifest, `code/` the port, and `code/tt_rad_dino/server/app.py` the ASGI app uvicorn runs. Weights are a pinned pointer, never baked into the image.
@@ -131,7 +131,7 @@ The 503 limit is checked after the request body is read and parsed, so each open
 
 ## 4. Caveats
 
-- Not run on Tenstorrent hardware. The `tt` backend ran on the ttsim simulator only.
+- The `tt` backend ran on the p150a of the WAVEFIVE test PC; `docs/PERFORMANCE.md` has the speed.
 - Batch 1: one lock serialises the model calls, one image per request, one chip.
 - The pneumonia probe is a linear probe fit on 600 pediatric images of one dataset; it is not a pneumonia detector.
 - `tt-model package --container` and `container_smoke.sh` need amd64 and Docker and have not been run for this package.
