@@ -2,7 +2,7 @@
 
 `RadDino` and `RadDinoOutput` load on first access, so importing the package (and the server app) imports no torch."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 PACKAGE_REPO = "1c99/rad-dino-p150"
 
 __all__ = ["RadDino", "RadDinoOutput", "PACKAGE_REPO", "__version__"]

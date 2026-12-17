@@ -6,6 +6,19 @@ All notable changes to rad-dino-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
+### Removed
+
+- Not listed in the 0.2.0 entry: 0.2.0 stopped shipping the development evidence of 0.1.0 under `packaging/evidence/`
+  (device test logs, per-stage and end-to-end PCC records, gate checks, served smoke tests, earlier runs). The release
+  ships the speed files its docs read and the accuracy check v2 evidence.
+
+### Fixed
+
+- README and model card: they said `docs/PERFORMANCE.md` gives every speed row with its N, p90 and evidence file,
+  which not every page does; they now say it gives every speed row and how it was measured.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
