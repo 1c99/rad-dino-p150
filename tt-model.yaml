@@ -50,8 +50,11 @@ source:
 runtime:
   app: "tt_rad_dino.server.app:app"
   mesh_shape_env: TT_MESH_SHAPE
-  # On top of the kind defaults (fastapi, uvicorn, pydantic>=2, pillow) and the auto-pinned torch. numpy stays < 2 (ttnn).
+  # On top of the kind defaults (fastapi, uvicorn, pydantic>=2, pillow) and the pinned torch. numpy stays < 2 (ttnn).
+  # torch==2.11.0 (CPU wheel) is the WAVEFIVE reference environment and tt-metal 18b718f8's own pin. tt-model reads
+  # that pin only from a local tt-metal tree; source.tt_metal here is a git ref, so it is pinned explicitly.
   packages:
+    - "torch==2.11.0"
     - "numpy>=1.24.4,<2"
     - huggingface_hub
     - safetensors
@@ -90,6 +93,7 @@ verify:
   - "from tt_rad_dino.api import RadDino; assert RadDino.DEFAULT_REVISION == '110cbc18d5133582e320b43d53bf5c44e410c936' and RadDino.DEFAULT_PROFILE == 'fast'"
   - "from tt_rad_dino.tt.profiles import PROFILES; assert set(PROFILES) == {'fast', 'accurate'}"
   - "from tt_rad_dino.api import Probe; import numpy as n; assert 0.0 < Probe.load()(n.zeros(768, n.float32))['p_pneumonia'] < 1.0"
+  - "import torch; assert torch.__version__ == '2.11.0+cpu', torch.__version__"
 
 card:
   attribution: >-
@@ -172,7 +176,7 @@ card:
 
     ### Speed on a p150
 
-    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every speed row and how it was measured.
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/rad-dino-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/rad-dino-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
     - Encoder, device trace replay (p50, N=50): 13.1 ms (`fast`)
     - Python `model(jpeg)` call (p50, N=50): 24.8 ms (`fast`)
@@ -190,11 +194,12 @@ card:
     - Samples: `code/tt_rad_dino/samples/cxr_normal.jpeg` and `cxr_pneumonia.jpeg`, unmodified images of the Kermany pediatric chest X-ray dataset (Kermany, Zhang, Goldbaum 2018, Mendeley Data V2, doi:10.17632/rscbjbr9sj.2), CC BY 4.0; sources in `code/tt_rad_dino/samples/README.md`.
     - Media: renders of the shipped samples, CC BY 4.0; [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
   related: |
-    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
-    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
-    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
-    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
+    - [1c99/gr00t-h-p150](https://huggingface.co/1c99/gr00t-h-p150): GR00T-H-N1.7 surgical vision-language-action policy on the p150.
+    - [1c99/cosmos-h-dreams-p150](https://huggingface.co/1c99/cosmos-h-dreams-p150): Cosmos-H-Dreams surgical world model on the p150.
+    - [1c99/nnunet-resenc-p150](https://huggingface.co/1c99/nnunet-resenc-p150): nnU-Net ResEnc 3D CT and MR segmentation on the p150.
+    - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
+    - [1c99/fast-foundationstereo-p150](https://huggingface.co/1c99/fast-foundationstereo-p150): C-Fast-FoundationStereo stereo disparity network on the p150.
   license:
     id: mit
   pipeline_tag: "image-feature-extraction"
