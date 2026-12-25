@@ -55,7 +55,7 @@ RAD_DINO_BACKEND=tt RAD_DINO_PROFILE=fast python -m uvicorn --host 127.0.0.1 --p
 python code/tt_rad_dino/server/smoke_test.py --url http://127.0.0.1:20000 --wait 1800 --expect-backend tt --profile fast
 ```
 
-Served on the p150a of the WAVEFIVE test PC; speed in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+Served on the p150a of the test PC; speed in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## 2. Package, serve, push (Docker)
 
@@ -131,7 +131,7 @@ The 503 limit is checked after the request body is read and parsed, so each open
 
 ## 4. Caveats
 
-- The `tt` backend ran on the p150a of the WAVEFIVE test PC; `docs/PERFORMANCE.md` has the speed.
+- The `tt` backend ran on the p150a of the test PC; `docs/PERFORMANCE.md` has the speed.
 - Batch 1: one lock serialises the model calls, one image per request, one chip.
 - The pneumonia probe is a linear probe fit on 600 pediatric images of one dataset; it is not a pneumonia detector.
 - `tt-model package --container` and `container_smoke.sh` need amd64 and Docker and have not been run for this package.

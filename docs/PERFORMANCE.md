@@ -1,6 +1,6 @@
 # RAD-DINO on Tenstorrent p150a: performance
 
-Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`).
+Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`).
 Each cell is read from the evidence file named under its table.
 
 Warm, batch 1, the NORMAL sample (`cxr_normal.jpeg`), `fast` profile, 1 command queue, fast dispatch with

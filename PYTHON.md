@@ -103,6 +103,6 @@ The v1 frozen gates are not part of the public release; accuracy check v2 result
 ## Limits
 
 - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
-- The device numbers of this package come from the p150a of the WAVEFIVE test PC.
+- The device numbers of this package come from the p150a of the test PC.
 - Batch 1, one image per call, one chip.
 - The pneumonia probe is a linear probe fit on 600 pediatric images of one dataset; it is not a pneumonia detector.

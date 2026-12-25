@@ -1,6 +1,6 @@
 # Card test: shared host weight layout and the device patch embed prototype
 
-Two checks on the WAVEFIVE p150a (tt-metal `18b718f8`, worker dispatch), both run on 2026-12-17. Commit hashes on
+Two checks on the test PC's p150a (tt-metal `18b718f8`, worker dispatch), both run on 2026-12-17. Commit hashes on
 this page are from the development history, which is not public.
 
 ## 1. Bit identity of the default path
