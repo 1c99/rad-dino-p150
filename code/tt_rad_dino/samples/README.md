@@ -1,6 +1,6 @@
 # Samples
 
-> **Release v0.2.** The `*.reference.json` files described here are not in this release. Accuracy check v2
+> **Release v0.3.** The `*.reference.json` files described here are not in this release. Accuracy check v2
 > results are in `docs/ACCURACY.md`.
 
 

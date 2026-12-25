@@ -1,0 +1,54 @@
+
+person153_bacteria_726.jpeg: p_fp32 0.5247 slope 0.249 bound 0.00431 (e_ref 0.00154)
+  bf16                       dlogit +0.0062 = ch38 +0.0349 + rest -0.0287 | dp 0.00154 d/bound 0.36
+  mirror_res32_ln32          dlogit +0.0161 = ch38 +0.0002 + rest +0.0160 | dp 0.00402 d/bound 0.93
+  dev:accurate               dlogit +0.1064 = ch38 +0.0349 + rest +0.0716 | dp 0.02644 d/bound 6.14
+  dev:accurate+ln32          dlogit +0.0691 = ch38 -0.0020 + rest +0.0710 | dp 0.01719 d/bound 3.99
+  dev:accurate+res32         dlogit +0.0643 = ch38 +0.0349 + rest +0.0294 | dp 0.01599 d/bound 3.71
+  dev:accurate+res32+ln32    dlogit +0.0163 = ch38 -0.0142 + rest +0.0305 | dp 0.00407 d/bound 0.94
+  dev:fast                   dlogit +0.0798 = ch38 +0.0349 + rest +0.0449 | dp 0.01985 d/bound 4.61
+  dev:fast+ln32              dlogit +0.0320 = ch38 -0.0142 + rest +0.0462 | dp 0.00797 d/bound 1.85
+  dev:fast+res32             dlogit +0.0620 = ch38 +0.0349 + rest +0.0272 | dp 0.01544 d/bound 3.59
+  dev:fast+res32+ln32        dlogit +0.0142 = ch38 -0.0142 + rest +0.0285 | dp 0.00355 d/bound 0.82
+  arm base:fast              dlogit +0.0798 = ch38 +0.0349 + rest +0.0449 | dp 0.01985 d/bound 4.61
+  arm base:accurate          dlogit +0.1064 = ch38 +0.0349 + rest +0.0716 | dp 0.02644 d/bound 6.14
+  arm A:fast                 dlogit +0.0320 = ch38 -0.0142 + rest +0.0462 | dp 0.00797 d/bound 1.85
+  arm A:accurate             dlogit +0.0691 = ch38 -0.0020 + rest +0.0710 | dp 0.01719 d/bound 3.99
+  arm B2:fast                dlogit +0.0105 = ch38 -0.0142 + rest +0.0248 | dp 0.00262 d/bound 0.61
+  arm B2:accurate            dlogit +0.0241 = ch38 -0.0142 + rest +0.0383 | dp 0.00600 d/bound 1.39
+
+person124_bacteria_592.jpeg: p_fp32 0.8518 slope 0.126 bound 0.00907 (e_ref 0.00471)
+  bf16                       dlogit +0.0378 = ch38 +0.0747 + rest -0.0369 | dp 0.00471 d/bound 0.52
+  mirror_res32_ln32          dlogit +0.0044 = ch38 +0.0009 + rest +0.0035 | dp 0.00055 d/bound 0.06
+  dev:accurate               dlogit +0.0714 = ch38 +0.0747 + rest -0.0033 | dp 0.00880 d/bound 0.97
+  dev:accurate+ln32          dlogit -0.0105 = ch38 -0.0112 + rest +0.0007 | dp 0.00133 d/bound 0.15
+  dev:accurate+res32         dlogit +0.0506 = ch38 +0.0379 + rest +0.0127 | dp 0.00628 d/bound 0.69
+  dev:accurate+res32+ln32    dlogit +0.0060 = ch38 -0.0112 + rest +0.0172 | dp 0.00076 d/bound 0.08
+  dev:fast                   dlogit +0.0815 = ch38 +0.0747 + rest +0.0068 | dp 0.01000 d/bound 1.10
+  dev:fast+ln32              dlogit -0.0004 = ch38 -0.0112 + rest +0.0107 | dp 0.00005 d/bound 0.01
+  dev:fast+res32             dlogit +0.0405 = ch38 +0.0379 + rest +0.0026 | dp 0.00505 d/bound 0.56
+  dev:fast+res32+ln32        dlogit -0.0044 = ch38 -0.0112 + rest +0.0068 | dp 0.00055 d/bound 0.06
+  arm base:fast              dlogit +0.0815 = ch38 +0.0747 + rest +0.0068 | dp 0.01000 d/bound 1.10
+  arm base:accurate          dlogit +0.0714 = ch38 +0.0747 + rest -0.0033 | dp 0.00880 d/bound 0.97
+  arm A:fast                 dlogit -0.0004 = ch38 -0.0112 + rest +0.0107 | dp 0.00005 d/bound 0.01
+  arm A:accurate             dlogit -0.0105 = ch38 -0.0112 + rest +0.0007 | dp 0.00133 d/bound 0.15
+  arm B2:fast                dlogit +0.0076 = ch38 -0.0112 + rest +0.0188 | dp 0.00096 d/bound 0.11
+  arm B2:accurate            dlogit +0.0043 = ch38 -0.0112 + rest +0.0154 | dp 0.00054 d/bound 0.06
+
+signed dlogit outside ch38, all 89 images: mean / rms
+  bf16                       mean +0.0075 rms 0.0314
+  mirror_res32_ln32          mean +0.0041 rms 0.0104
+  dev:accurate               mean +0.0175 rms 0.0330
+  dev:accurate+ln32          mean +0.0183 rms 0.0332
+  dev:accurate+res32         mean +0.0135 rms 0.0192
+  dev:accurate+res32+ln32    mean +0.0142 rms 0.0197
+  dev:fast                   mean +0.0184 rms 0.0294
+  dev:fast+ln32              mean +0.0188 rms 0.0298
+  dev:fast+res32             mean +0.0134 rms 0.0204
+  dev:fast+res32+ln32        mean +0.0140 rms 0.0213
+  arm base:fast              mean +0.0184 rms 0.0294
+  arm base:accurate          mean +0.0175 rms 0.0330
+  arm A:fast                 mean +0.0188 rms 0.0298
+  arm A:accurate             mean +0.0183 rms 0.0332
+  arm B2:fast                mean +0.0133 rms 0.0211
+  arm B2:accurate            mean +0.0157 rms 0.0214

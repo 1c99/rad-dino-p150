@@ -74,14 +74,14 @@ serve:
 
 serve_profiles:
   - name: fast
-    description: "bfloat8_b weights for the transformer-block matmuls (patch embedding, LayerNorm and biases stay bf16), matmuls at HiFi3 and attention at HiFi2, LayerNorm at HiFi4, all with fp32 accumulation; bf16 activations"
+    description: "bf16 weights, matmuls and LayerNorm at HiFi4 and attention at HiFi2, all with fp32 accumulation; bf16 matmul inputs, fp32 residual stream"
     env:
       RAD_DINO_PROFILE: fast
   - name: accurate
-    description: "bf16 weights, every matmul, attention and LayerNorm at HiFi4 with fp32 accumulation; bf16 activations"
+    description: "bf16 weights, every matmul, attention and LayerNorm at HiFi4 with fp32 accumulation; bf16 matmul inputs, fp32 residual stream"
     env:
       RAD_DINO_PROFILE: accurate
-# fast is the default, with bfloat8_b weights. Speed rows: card.performance.
+# fast is the default; it differs from accurate only in the attention fidelity. Speed rows: card.performance.
 default_profile: fast
 
 # Build-time assertions, run inside the finished image without a device or weights.
@@ -140,7 +140,7 @@ card:
 
     Response for the sample image from the `tt` backend, `fast` profile, served on the p150a of the test PC (the CLS
     values shortened; the full response is `packaging/evidence/p150/wavefive-r7-9700x/served/smoke.fast.json` of
-    release v0.1.0):
+    release v0.1.0, whose precision settings differ from this one's):
 
     ```json
     {"model": "rad-dino-p150", "backend": "tt", "profile": "fast",
@@ -174,18 +174,24 @@ card:
   performance: |
     Accuracy check v2 on the test PC's p150a, scored 2026-12-15: port verdict FAIL; `accurate` 9 PASS; `fast` 7 PASS, 2 FAIL. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/rad-dino-p150/blob/main/docs/ACCURACY.md
 
+    That result, **FAIL** 16/18, is for releases up to 0.2.2. 0.3.0 changes the outputs of both profiles (fp32 residual stream and final LayerNorm, bf16 weights in `fast`). A separate pre-registered check of the same rule on 16 fresh Kermany test images (2026-12-25) passed 60 of 60 rows in each profile; the 0.1.0 to 0.2.2 settings passed 41 of 60 (`fast`) and 59 of 60 (`accurate`) on the same images.
+
+    The frozen check above, re-run once on the fixed code (2026-12-26, p150a): **PASS** 18/18 (`fast` 9/9, `accurate` 9/9, largest d / bound 0.469, no row PASS -> FAIL). The 2026-12-15 result, **FAIL** 16/18, stays first on record. This is a re-measurement, not a held-out test: the rows that failed were the target of the root-cause work, so the held-out evidence is the fresh check (60/60 per profile). It ran on development commit `fdf58db`; on the same card, the release runtime code (run on `code/` tree `d25e8dbe` (working commit `a043e7d`); its runtime files are identical to those of `code/` tree `8e2b6fc` (the two trees differ only in two docs, the two `v2_fresh*.py` check scripts and their tests); the only later change under `code/` is the name of one metadata key served by `/info` (and its test)) gives bit-identical outputs to that commit on the two shipped samples and the 32 fresh images (the gate and heldout images of this check were not compared). One deviation from the record's environment: the device process ran without the canonical CPU variables; scoring the saved device outputs again with them gave identical rows. Evidence: `packaging/evidence/p150/wavefive-r7-9700x/g1-frozen-v2-rerun-2026-12-26/`.
+
     ### Speed on a p150
 
-    Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/rad-dino-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/rad-dino-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
+    Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated, on 2026-12-26. 0.2.2 and 0.3.0 ran alternately, 4 pairs; each figure is the median of the 4 run p50 values. One long-running background job was on the host, and no image build, test run or compile was seen during any block; the blocks used stayed at or under a 1-minute load average of 3.03 on 16 threads. Each number is read from the evidence at https://github.com/1c99/rad-dino-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/rad-dino-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
-    - Encoder, device trace replay (p50, N=50): 13.1 ms (`fast`)
-    - Python `model(jpeg)` call (p50, N=50): 24.8 ms (`fast`)
-    - Served `POST /predict`, client wall (p50, N=50): 26.8 ms (`fast`)
+    0.3.0 is slower than 0.2.2 on every row (p50, 0.2.2 to 0.3.0): encoder trace replay 13.1 to 14.3 ms (`fast`) and 13.8 to 14.7 ms (`accurate`), Python `model(jpeg)` call 25.6 to 27.6 ms (`fast`) and 26.4 to 27.5 ms (`accurate`), served `POST /predict` 28.0 to 29.9 ms (`fast`) and 28.4 to 29.8 ms (`accurate`).
+
+    - Encoder, device trace replay (p50, N=50): 14.3 ms (`fast`), 14.7 ms (`accurate`); 0.2.2: 13.1 and 13.8 ms
+    - Python `model(jpeg)` call (p50, N=50): 27.6 ms (`fast`), 27.5 ms (`accurate`); 0.2.2: 25.6 and 26.4 ms
+    - Served `POST /predict`, client wall (p50, N=50): 29.9 ms (`fast`), 29.8 ms (`accurate`); 0.2.2: 28.0 and 28.4 ms
   limitations: |
     - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
     - Research use only. The pneumonia probe is not a pneumonia detector: it was fit on 600 pediatric images of one dataset.
     - Frontal chest X-rays are the intended input. Images are resized and centre-cropped to 518 x 518.
-    - Batch 1, one image per request, one chip. The speed table has no `accurate` numbers; a comparison of both profiles on a loaded host is in `docs/DEVICE_PATCH_EMBED_TEST.md`.
+    - Batch 1, one image per request, one chip.
   licensing: |
     - Weights: [microsoft/rad-dino](https://huggingface.co/microsoft/rad-dino) at commit `110cbc18d5133582e320b43d53bf5c44e410c936`, MIT licence per its `LICENSE` file and model card, which also state the model is shared for research purposes only and not for clinical practice. Downloaded at serve time, not redistributed here.
     - Upstream code: none vendored. The fp32 reference (`code/tt_rad_dino/reference/rad_dino.py`) re-implements the DINOv2 encoder of Hugging Face `transformers` (Apache-2.0) and reads the upstream weights directly; the device block follows `models/experimental/depth_anything_v2/tt/model_def.py` of tt-metal (Apache-2.0). The host weight layout (patch embed as one matmul with an additive table, LayerScale folded in fp32) is the shared `tt_med_common.vit_weights` of the tt-med ports, vendored under `code/tt_rad_dino/_vendor/` (Apache-2.0).

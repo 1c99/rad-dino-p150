@@ -1,0 +1,22 @@
+final LN ch38: weight fp32 -0.000527 bf16 -0.000526 | bias fp32 0.290215 bf16 0.291016 | probe mean 0.282834 scale 5.396e-04 coef +0.0271 v +50.262
+probe scale: ch38 rank from smallest 0; median 3.993e-01
+
+person124_bacteria_592.jpeg: block11 CLS ch38 fp32 +225.98293 bf16 +225.00000; xhat fp32 +12.42971
+  fp32 golden                          +0.283669  -> ch38 logit shift +0.0000
+  bf16 ref output                      +0.285156  -> ch38 logit shift +0.0747
+  fp32 x, fp32 params, fp32 out        +0.283669  -> ch38 logit shift +0.0000
+  fp32 x, fp32 params, bf16 out        +0.283203  -> ch38 logit shift -0.0234
+  fp32 x, bf16 params, fp32 out        +0.284472  -> ch38 logit shift +0.0404
+  fp32 x, bf16 params, bf16 out        +0.285156  -> ch38 logit shift +0.0747
+  bf16 x(ref), fp32 params, fp32 out   +0.283687  -> ch38 logit shift +0.0009
+  bf16 x(ref), bf16 params, fp32 out   +0.284490  -> ch38 logit shift +0.0413
+
+NORMAL2-IM-0352-0001.jpeg: block11 CLS ch38 fp32 +242.78262 bf16 +242.00000; xhat fp32 +14.66030
+  fp32 golden                          +0.282494  -> ch38 logit shift +0.0000
+  bf16 ref output                      +0.283203  -> ch38 logit shift +0.0356
+  fp32 x, fp32 params, fp32 out        +0.282494  -> ch38 logit shift +0.0000
+  fp32 x, fp32 params, bf16 out        +0.283203  -> ch38 logit shift +0.0356
+  fp32 x, bf16 params, fp32 out        +0.283298  -> ch38 logit shift +0.0404
+  fp32 x, bf16 params, bf16 out        +0.283203  -> ch38 logit shift +0.0356
+  bf16 x(ref), fp32 params, fp32 out   +0.282521  -> ch38 logit shift +0.0013
+  bf16 x(ref), bf16 params, fp32 out   +0.283324  -> ch38 logit shift +0.0417

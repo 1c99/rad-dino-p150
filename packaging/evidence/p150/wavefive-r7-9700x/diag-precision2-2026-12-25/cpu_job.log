@@ -1,0 +1,14 @@
+Fri Dec 25 03:41:51 PM KST 2026
+/dev/nvme0n1p2     1832G 1576G      163G  91% /
+1/89 17s
+11/89 215s
+21/89 343s
+31/89 464s
+41/89 596s
+51/89 712s
+61/89 827s
+71/89 928s
+81/89 1039s
+wrote <job>/cpu_diag.npz 1135s
+CPU_EXIT 0
+Fri Dec 25 04:00:50 PM KST 2026

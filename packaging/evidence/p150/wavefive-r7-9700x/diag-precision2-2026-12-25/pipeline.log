@@ -1,0 +1,24 @@
+15:41:51 cpu_job start
+16:00:50 card attempt 1
+16:00:50 p150 lock busy
+16:02:50 card attempt 2
+16:02:50 p150 lock busy
+16:04:50 card attempt 3
+16:04:50 p150 lock busy
+16:06:50 card attempt 4
+16:06:50 p150 lock busy
+16:08:50 card attempt 5
+16:08:50 p150 lock busy
+16:10:50 card attempt 6
+16:10:50 p150 lock busy
+16:12:50 card attempt 7
+16:12:50 p150 lock busy
+16:14:50 card attempt 8
+16:14:50 p150 lock busy
+16:16:50 card attempt 9
+16:16:50 p150 lock busy
+16:18:50 card attempt 10
+16:18:50 p150 lock busy
+16:20:50 card attempt 11
+16:23:08 card_job rc=0
+PIPELINE_DONE

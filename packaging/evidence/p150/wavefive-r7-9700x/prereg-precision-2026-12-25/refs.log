@@ -1,0 +1,11 @@
+base de498676a1eacc99ce7ac9a67b2552dadf850375  new 837a10f65cf54bb11f8738907261a1d569c41d7e
+/dev/nvme0n1p2     1832G 1661G       79G  96% /
+pool 345, eligible 337, groups {'fresh0': [0, 1, 8, 9], 'fresh1': [2, 3, 10, 11], 'fresh2': [4, 5, 12, 13], 'fresh3': [6, 7, 14, 15]}
+Thu Dec 24 04:40:58 PM KST 2026
+fp32: n=16 28.7s tensor_sha256=d7bd3acde81e95b3
+bf16: n=16 62.9s tensor_sha256=0cb49c2437c3c2c2
+wrote eval/v2/fresh-2026-12-25/reference_manifest.v2.json
+Thu Dec 24 04:42:32 PM KST 2026
+/dev/nvme0n1p2     1832G 1657G       83G  96% /
+REFS_DONE
+REFS_EXIT 0

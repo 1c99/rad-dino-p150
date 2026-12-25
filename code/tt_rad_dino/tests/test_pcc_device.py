@@ -19,7 +19,7 @@ from tt_rad_dino.reference.rad_dino import load_reference  # noqa: E402
 from tt_rad_dino.tt import stage_check as sc  # noqa: E402
 from tt_rad_dino.tt.device import open_p150, weights_path  # noqa: E402
 
-SAMPLES = ["cxr_normal", "cxr_pneumonia", "cxr_pneumonia_2"]  # validation split: fast's precision was tuned on these
+SAMPLES = ["cxr_normal", "cxr_pneumonia", "cxr_pneumonia_2"]  # validation split: 0.1.0 fast was tuned on them
 HELDOUT = ["heldout_normal", "heldout_pneumonia"]  # held-out split (e2e_subsets.json): out-of-sample for the stage gates
 PROFILES = ["accurate", "fast"]
 GATES = json.loads(sc.GATES.read_text())

@@ -149,3 +149,24 @@ def test_info_precision_names_every_weight_dtype(profile):
     assert row["patch_embed_weights"] == p.embed_weight_dtype == "bfloat16"
     assert row["matmul_weights"] == p.weight_dtype
     assert row["matmul_weight_overrides"] == dict(p.weight_dtype_overrides)
+    assert row["block_activations"] == "bfloat16", "the matmul inputs inside the blocks"
+    assert "activations" not in row, "a bare key would read as covering the fp32 residual stream too"
+    assert row["residual"] == row["final_norm"] == "float32"
+
+
+@pytest.mark.parametrize("profile", ["fast", "accurate"])
+def test_folded_layerscale_weights_keep_a_per_value_exponent(profile):
+    """weights.block_tensors folds LayerScale into proj_w / fc2_w, whose output columns then differ in scale by up to
+    about 7e4. A block-float format (bfloat8_b, bfloat4_b: one exponent per 16 values) flushes the small columns; that
+    failed the v2 CLS rows of the 0.1.0 fast profile. No profile may store these two weights in such a format."""
+    from tt_rad_dino.tt.profiles import PROFILES
+
+    p = PROFILES[profile]
+    for weight in ("proj_w", "fc2_w"):
+        assert p.dtype_of(weight) in ("bfloat16", "float32"), f"{profile}: {weight} as {p.dtype_of(weight)}"
+
+
+def test_profiles_test_covers_every_profile():
+    from tt_rad_dino.tt.profiles import PROFILES
+
+    assert sorted(PROFILES) == ["accurate", "fast"]

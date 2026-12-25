@@ -1,0 +1,108 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "rad-dino-p150",
+ "port_commit": "837a10f65cf54bb11f8738907261a1d569c41d7e",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "numpy": "1.26.4",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": []
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "fresh-2026-12-25",
+   "status": "ok",
+   "path": "eval/cache/v2-fresh-2026-12-25/ref.fp32.safetensors",
+   "sha256": "762ac0da48b7f264fbf7a1d244d60ebc7d4b7c5414155283b427d745c459fb2c",
+   "bytes": 67338528,
+   "tensor_sha256": "d7bd3acde81e95b3fe2150e28d44e9e3b609188e2d7c04b1784eb931e8da4694"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "fresh-2026-12-25",
+   "status": "ok",
+   "path": "eval/cache/v2-fresh-2026-12-25/ref.bf16.safetensors",
+   "sha256": "9dcde9ea4aac1816b9e64bbacb6e26a43feac98b973d08bd29ad2234465a2813",
+   "bytes": 67338528,
+   "tensor_sha256": "0cb49c2437c3c2c280521ecd83786304d0f85a61bdceb8625ff50bc036a58ad1"
+  }
+ ],
+ "inputs": {
+  "fresh-2026-12-25": {
+   "n": 16,
+   "images": [
+    "NORMAL2-IM-0238-0001.jpeg",
+    "NORMAL2-IM-0237-0001.jpeg",
+    "NORMAL2-IM-0132-0001.jpeg",
+    "NORMAL2-IM-0347-0001.jpeg",
+    "NORMAL2-IM-0229-0001.jpeg",
+    "NORMAL2-IM-0141-0001.jpeg",
+    "NORMAL2-IM-0267-0001.jpeg",
+    "NORMAL2-IM-0352-0001.jpeg",
+    "person100_bacteria_479.jpeg",
+    "person124_bacteria_592.jpeg",
+    "person1_virus_7.jpeg",
+    "person22_virus_55.jpeg",
+    "person121_bacteria_576.jpeg",
+    "person55_virus_110.jpeg",
+    "person1657_virus_2864.jpeg",
+    "person56_virus_112.jpeg"
+   ],
+   "labels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sha256": [
+    "05e7a6e94e6d99fab5ce91a72f134ee113f294e76ab3c60baa878efd068fe85d",
+    "05f4dcb417b5aa7951b2ff9ad3523dc7740227ac1ebe8754f8004a5e2eaaa149",
+    "06459d0427c0345671e853253d1b37b3b545db2379b267cac4345e310fc8cff8",
+    "06ddc86bac9b0c8b6fdabe8d1b69b6c9cd0dc5f0197a8cf9056d064ee84d8d64",
+    "077cfa804985c9032311725b347c44bde958fad7b78832a0fedad7f55c8410c6",
+    "09243f360dc56f8b5513afb152c348f41a2af0b47dd42c4e1f17713e6b6c36b3",
+    "098546dad09a43daea8b83c0ab00f5fc5c67812f83f23bee9d70224601d58c9d",
+    "1aa2861aa60a0a03d23a55b81c50a186f2e05fc51bd47c22d03598211c293102",
+    "0267d78a39cae2c3712d164db1e8cf595d9bb7849c571099cc58506f0d83ab9b",
+    "029868c1f29b8203a23e36cccc7e9924998ca9726c0c1755c13afb580227b0d4",
+    "080a3d4b578b4b3c8172b8c75cbb40bedbb071e7c63ffa631f38b1a31857a25a",
+    "09156e5fd095c2e36569fd6eb17f075afc5474736f5ab346d977976f49f2f56a",
+    "09206ffe61816d99e86380ccb6e2ebbff60ca2194d814a483f628690c739551e",
+    "0cd683ccdbe1a7c3827c1ba6e9d004cb6ea3c7e1784385a84fece18513ed3c00",
+    "0dde6f12edf2c513b930bea3fbae2b8e39f393fd814560ceeed00fc1c9a8e281",
+    "0df8b23400330b618b01f0302085f38c4f0f009143daea5c8e329a7e38210d00"
+   ]
+  }
+ },
+ "created": "2026-12-24T16:42:31+09:00"
+}

@@ -1,0 +1,237 @@
+{
+ "name": "fresh-2026-12-25",
+ "kermany_split": "test",
+ "pool": "eval/splits.json heldout",
+ "pool_size": 345,
+ "eligible": 337,
+ "excluded": [
+  [
+   "DEV",
+   "NORMAL2-IM-1427-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1430-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1431-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1436-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1437-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1438-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1440-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1442-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "person1946_bacteria_4874.jpeg"
+  ],
+  [
+   "DEV",
+   "person1946_bacteria_4875.jpeg"
+  ],
+  [
+   "DEV",
+   "person1947_bacteria_4876.jpeg"
+  ],
+  [
+   "DEV",
+   "person1949_bacteria_4880.jpeg"
+  ],
+  [
+   "DEV",
+   "person1950_bacteria_4881.jpeg"
+  ],
+  [
+   "DEV",
+   "person1951_bacteria_4882.jpeg"
+  ],
+  [
+   "DEV",
+   "person1952_bacteria_4883.jpeg"
+  ],
+  [
+   "DEV",
+   "person1954_bacteria_4886.jpeg"
+  ],
+  [
+   "cross-split duplicate (gate)",
+   "NORMAL2-IM-0096-0001.jpeg"
+  ],
+  [
+   "cross-split duplicate (heldout)",
+   "NORMAL2-IM-0095-0001.jpeg"
+  ],
+  [
+   "e2e_subsets gate",
+   "IM-0039-0001.jpeg"
+  ],
+  [
+   "e2e_subsets gate",
+   "IM-0067-0001.jpeg"
+  ],
+  [
+   "e2e_subsets gate",
+   "person1653_virus_2858.jpeg"
+  ],
+  [
+   "e2e_subsets gate",
+   "person47_virus_99.jpeg"
+  ],
+  [
+   "e2e_subsets heldout",
+   "NORMAL2-IM-0171-0001.jpeg"
+  ],
+  [
+   "e2e_subsets heldout",
+   "NORMAL2-IM-0305-0001.jpeg"
+  ],
+  [
+   "e2e_subsets heldout",
+   "person126_bacteria_600.jpeg"
+  ],
+  [
+   "e2e_subsets heldout",
+   "person1644_virus_2844.jpeg"
+  ]
+ ],
+ "images": [
+  {
+   "filename": "NORMAL2-IM-0238-0001.jpeg",
+   "label": 0,
+   "sha256": "05e7a6e94e6d99fab5ce91a72f134ee113f294e76ab3c60baa878efd068fe85d",
+   "patient": "IM-0238"
+  },
+  {
+   "filename": "NORMAL2-IM-0237-0001.jpeg",
+   "label": 0,
+   "sha256": "05f4dcb417b5aa7951b2ff9ad3523dc7740227ac1ebe8754f8004a5e2eaaa149",
+   "patient": "IM-0237"
+  },
+  {
+   "filename": "NORMAL2-IM-0132-0001.jpeg",
+   "label": 0,
+   "sha256": "06459d0427c0345671e853253d1b37b3b545db2379b267cac4345e310fc8cff8",
+   "patient": "IM-0132"
+  },
+  {
+   "filename": "NORMAL2-IM-0347-0001.jpeg",
+   "label": 0,
+   "sha256": "06ddc86bac9b0c8b6fdabe8d1b69b6c9cd0dc5f0197a8cf9056d064ee84d8d64",
+   "patient": "IM-0347"
+  },
+  {
+   "filename": "NORMAL2-IM-0229-0001.jpeg",
+   "label": 0,
+   "sha256": "077cfa804985c9032311725b347c44bde958fad7b78832a0fedad7f55c8410c6",
+   "patient": "IM-0229"
+  },
+  {
+   "filename": "NORMAL2-IM-0141-0001.jpeg",
+   "label": 0,
+   "sha256": "09243f360dc56f8b5513afb152c348f41a2af0b47dd42c4e1f17713e6b6c36b3",
+   "patient": "IM-0141"
+  },
+  {
+   "filename": "NORMAL2-IM-0267-0001.jpeg",
+   "label": 0,
+   "sha256": "098546dad09a43daea8b83c0ab00f5fc5c67812f83f23bee9d70224601d58c9d",
+   "patient": "IM-0267"
+  },
+  {
+   "filename": "NORMAL2-IM-0352-0001.jpeg",
+   "label": 0,
+   "sha256": "1aa2861aa60a0a03d23a55b81c50a186f2e05fc51bd47c22d03598211c293102",
+   "patient": "IM-0352"
+  },
+  {
+   "filename": "person100_bacteria_479.jpeg",
+   "label": 1,
+   "sha256": "0267d78a39cae2c3712d164db1e8cf595d9bb7849c571099cc58506f0d83ab9b",
+   "patient": "person100"
+  },
+  {
+   "filename": "person124_bacteria_592.jpeg",
+   "label": 1,
+   "sha256": "029868c1f29b8203a23e36cccc7e9924998ca9726c0c1755c13afb580227b0d4",
+   "patient": "person124"
+  },
+  {
+   "filename": "person1_virus_7.jpeg",
+   "label": 1,
+   "sha256": "080a3d4b578b4b3c8172b8c75cbb40bedbb071e7c63ffa631f38b1a31857a25a",
+   "patient": "person1"
+  },
+  {
+   "filename": "person22_virus_55.jpeg",
+   "label": 1,
+   "sha256": "09156e5fd095c2e36569fd6eb17f075afc5474736f5ab346d977976f49f2f56a",
+   "patient": "person22"
+  },
+  {
+   "filename": "person121_bacteria_576.jpeg",
+   "label": 1,
+   "sha256": "09206ffe61816d99e86380ccb6e2ebbff60ca2194d814a483f628690c739551e",
+   "patient": "person121"
+  },
+  {
+   "filename": "person55_virus_110.jpeg",
+   "label": 1,
+   "sha256": "0cd683ccdbe1a7c3827c1ba6e9d004cb6ea3c7e1784385a84fece18513ed3c00",
+   "patient": "person55"
+  },
+  {
+   "filename": "person1657_virus_2864.jpeg",
+   "label": 1,
+   "sha256": "0dde6f12edf2c513b930bea3fbae2b8e39f393fd814560ceeed00fc1c9a8e281",
+   "patient": "person1657"
+  },
+  {
+   "filename": "person56_virus_112.jpeg",
+   "label": 1,
+   "sha256": "0df8b23400330b618b01f0302085f38c4f0f009143daea5c8e329a7e38210d00",
+   "patient": "person56"
+  }
+ ],
+ "groups": {
+  "fresh0": [
+   0,
+   1,
+   8,
+   9
+  ],
+  "fresh1": [
+   2,
+   3,
+   10,
+   11
+  ],
+  "fresh2": [
+   4,
+   5,
+   12,
+   13
+  ],
+  "fresh3": [
+   6,
+   7,
+   14,
+   15
+  ]
+ }
+}

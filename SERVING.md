@@ -1,6 +1,6 @@
 # Serving RAD-DINO (microsoft/rad-dino) on Blackhole with tt-model-manager
 
-> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> **Release v0.3.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
 > this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
 > with those files (the smoke test's reference check, the device accuracy tests) need them.
 

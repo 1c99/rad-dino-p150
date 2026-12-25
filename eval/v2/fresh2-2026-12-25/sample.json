@@ -1,0 +1,657 @@
+{
+ "name": "fresh2-2026-12-25",
+ "kermany_split": "test",
+ "pool": "eval/splits.json heldout",
+ "pool_size": 345,
+ "eligible": 301,
+ "excluded": [
+  [
+   "DEV",
+   "NORMAL2-IM-1427-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1430-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1431-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1436-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1437-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1438-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1440-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "NORMAL2-IM-1442-0001.jpeg"
+  ],
+  [
+   "DEV",
+   "person1946_bacteria_4874.jpeg"
+  ],
+  [
+   "DEV",
+   "person1946_bacteria_4875.jpeg"
+  ],
+  [
+   "DEV",
+   "person1947_bacteria_4876.jpeg"
+  ],
+  [
+   "DEV",
+   "person1949_bacteria_4880.jpeg"
+  ],
+  [
+   "DEV",
+   "person1950_bacteria_4881.jpeg"
+  ],
+  [
+   "DEV",
+   "person1951_bacteria_4882.jpeg"
+  ],
+  [
+   "DEV",
+   "person1952_bacteria_4883.jpeg"
+  ],
+  [
+   "DEV",
+   "person1954_bacteria_4886.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "NORMAL2-IM-1427-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "NORMAL2-IM-1430-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "NORMAL2-IM-1431-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "NORMAL2-IM-1436-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "NORMAL2-IM-1437-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "NORMAL2-IM-1438-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "NORMAL2-IM-1440-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "NORMAL2-IM-1442-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "person1946_bacteria_4874.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "person1946_bacteria_4875.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "person1947_bacteria_4876.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "person1949_bacteria_4880.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "person1950_bacteria_4881.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "person1951_bacteria_4882.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "person1952_bacteria_4883.jpeg"
+  ],
+  [
+   "arena2 diagnosis DEV16",
+   "person1954_bacteria_4886.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "IM-0005-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "IM-0033-0001-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "IM-0037-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "IM-0043-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "IM-0046-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "IM-0081-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "IM-0084-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "IM-0086-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0012-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0033-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0051-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0059-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0086-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0120-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0129-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0251-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0256-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0282-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0302-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0303-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0319-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0323-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0351-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "NORMAL2-IM-0359-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person103_bacteria_489.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person128_bacteria_608.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person134_bacteria_641.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person136_bacteria_654.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person147_bacteria_707.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person150_bacteria_717.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person152_bacteria_721.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person152_bacteria_722.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person153_bacteria_726.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person157_bacteria_735.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person159_bacteria_747.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person1627_virus_2819.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person1649_virus_2850.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person1656_virus_2862.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person1659_virus_2867.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person1660_virus_2869.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person1668_virus_2882.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person19_virus_50.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person24_virus_58.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person39_virus_85.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person52_virus_106.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person75_virus_136.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person78_bacteria_382.jpeg"
+  ],
+  [
+   "arena2 diagnosis GATEHALF48",
+   "person99_bacteria_474.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "NORMAL2-IM-0132-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "NORMAL2-IM-0141-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "NORMAL2-IM-0229-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "NORMAL2-IM-0237-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "NORMAL2-IM-0238-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "NORMAL2-IM-0267-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "NORMAL2-IM-0347-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "NORMAL2-IM-0352-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "person100_bacteria_479.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "person121_bacteria_576.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "person124_bacteria_592.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "person1657_virus_2864.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "person1_virus_7.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "person22_virus_55.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "person55_virus_110.jpeg"
+  ],
+  [
+   "arena2 diagnosis PREREG16",
+   "person56_virus_112.jpeg"
+  ],
+  [
+   "arena2 diagnosis RECORD9",
+   "IM-0039-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis RECORD9",
+   "IM-0067-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis RECORD9",
+   "NORMAL2-IM-0171-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis RECORD9",
+   "NORMAL2-IM-0305-0001.jpeg"
+  ],
+  [
+   "arena2 diagnosis RECORD9",
+   "cxr_normal.jpeg"
+  ],
+  [
+   "arena2 diagnosis RECORD9",
+   "person126_bacteria_600.jpeg"
+  ],
+  [
+   "arena2 diagnosis RECORD9",
+   "person1644_virus_2844.jpeg"
+  ],
+  [
+   "arena2 diagnosis RECORD9",
+   "person1653_virus_2858.jpeg"
+  ],
+  [
+   "arena2 diagnosis RECORD9",
+   "person47_virus_99.jpeg"
+  ],
+  [
+   "cross-split duplicate (gate)",
+   "NORMAL2-IM-0096-0001.jpeg"
+  ],
+  [
+   "cross-split duplicate (heldout)",
+   "NORMAL2-IM-0095-0001.jpeg"
+  ],
+  [
+   "e2e_subsets gate",
+   "IM-0039-0001.jpeg"
+  ],
+  [
+   "e2e_subsets gate",
+   "IM-0067-0001.jpeg"
+  ],
+  [
+   "e2e_subsets gate",
+   "person1653_virus_2858.jpeg"
+  ],
+  [
+   "e2e_subsets gate",
+   "person47_virus_99.jpeg"
+  ],
+  [
+   "e2e_subsets heldout",
+   "NORMAL2-IM-0171-0001.jpeg"
+  ],
+  [
+   "e2e_subsets heldout",
+   "NORMAL2-IM-0305-0001.jpeg"
+  ],
+  [
+   "e2e_subsets heldout",
+   "person126_bacteria_600.jpeg"
+  ],
+  [
+   "e2e_subsets heldout",
+   "person1644_virus_2844.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "NORMAL2-IM-0132-0001.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "NORMAL2-IM-0141-0001.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "NORMAL2-IM-0229-0001.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "NORMAL2-IM-0237-0001.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "NORMAL2-IM-0238-0001.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "NORMAL2-IM-0267-0001.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "NORMAL2-IM-0347-0001.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "NORMAL2-IM-0352-0001.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "person100_bacteria_479.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "person121_bacteria_576.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "person124_bacteria_592.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "person1657_virus_2864.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "person1_virus_7.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "person22_virus_55.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "person55_virus_110.jpeg"
+  ],
+  [
+   "first fresh sample",
+   "person56_virus_112.jpeg"
+  ]
+ ],
+ "images": [
+  {
+   "filename": "NORMAL2-IM-0361-0001.jpeg",
+   "label": 0,
+   "sha256": "1c66b1830670a0d1aee471f6feba5af84d7f2926888b14f3c654306b18c0404c",
+   "patient": "IM-0361"
+  },
+  {
+   "filename": "NORMAL2-IM-0079-0001.jpeg",
+   "label": 0,
+   "sha256": "1d14b06e9837eae4c935cec40198f32e00bca73a9db4b9e60389be1451250786",
+   "patient": "IM-0079"
+  },
+  {
+   "filename": "NORMAL2-IM-0019-0001.jpeg",
+   "label": 0,
+   "sha256": "1e054ed36680f5f2847833e9a877c6cfd364ee79b1eeb4a31d84729a1d5443eb",
+   "patient": "IM-0019"
+  },
+  {
+   "filename": "NORMAL2-IM-0123-0001.jpeg",
+   "label": 0,
+   "sha256": "1f5f318a79b80bdc09dcbed55e3e81d7d96e8567a2d25b6b7834c36cb26563f5",
+   "patient": "IM-0123"
+  },
+  {
+   "filename": "NORMAL2-IM-0292-0001.jpeg",
+   "label": 0,
+   "sha256": "220c68fda9b7f3e5b2194744215f0805a4bbb148c1c8a471635ec90857ecb1dc",
+   "patient": "IM-0292"
+  },
+  {
+   "filename": "NORMAL2-IM-0300-0001.jpeg",
+   "label": 0,
+   "sha256": "2306c4ea7f32bba10cc43056c2131acae2affc5de35b08e7c49f1ef6e7edc20d",
+   "patient": "IM-0300"
+  },
+  {
+   "filename": "IM-0103-0001.jpeg",
+   "label": 0,
+   "sha256": "2399707ead03e0f2824d43ba34b2a292e8c0fc3d204e3e2f6c783f846fe86fd8",
+   "patient": "IM-0103"
+  },
+  {
+   "filename": "NORMAL2-IM-0333-0001.jpeg",
+   "label": 0,
+   "sha256": "23a6157210bf7a7f0df93de9e79e559b6767c1c72db0756d9af0e49046545903",
+   "patient": "IM-0333"
+  },
+  {
+   "filename": "person1670_virus_2886.jpeg",
+   "label": 1,
+   "sha256": "0e8582417d50888342cb42499fba95c5d9a1a51b5e974fa32ab3efb8b7866ae6",
+   "patient": "person1670"
+  },
+  {
+   "filename": "person3_virus_16.jpeg",
+   "label": 1,
+   "sha256": "107bd49e81e389e4b8fc942e1547f27fd1a75786ce5d0f84a1ef55cd720c4d7e",
+   "patient": "person3"
+  },
+  {
+   "filename": "person94_bacteria_457.jpeg",
+   "label": 1,
+   "sha256": "1095da09d8f8846bcf17b78bbb81986c814e471c2db600e76a487b0a8d54221e",
+   "patient": "person94"
+  },
+  {
+   "filename": "person154_bacteria_728.jpeg",
+   "label": 1,
+   "sha256": "1120184e63aa90eb602383a4fdcbd2204361bb30d0c67667fb8d1a90a1ccff69",
+   "patient": "person154"
+  },
+  {
+   "filename": "person1651_virus_2855.jpeg",
+   "label": 1,
+   "sha256": "12d1f61650c0cc88af53f4e68ecc54893632e73855d56f776dbae5a911f04d0b",
+   "patient": "person1651"
+  },
+  {
+   "filename": "person139_bacteria_666.jpeg",
+   "label": 1,
+   "sha256": "1454a05d539624c11b2442e90eb9f31759a9c8792febf07b456fa2368793a19e",
+   "patient": "person139"
+  },
+  {
+   "filename": "person46_virus_96.jpeg",
+   "label": 1,
+   "sha256": "17f40e197e6107e5d99d9569360f0ccd5b26c321b2800b84e9fc9c190ff59c34",
+   "patient": "person46"
+  },
+  {
+   "filename": "person34_virus_76.jpeg",
+   "label": 1,
+   "sha256": "193162bacaa068abd86ab75670d37fa74a92156568b0382f251791ae8390a3f1",
+   "patient": "person34"
+  }
+ ],
+ "groups": {
+  "fresh2_0": [
+   0,
+   1,
+   8,
+   9
+  ],
+  "fresh2_1": [
+   2,
+   3,
+   10,
+   11
+  ],
+  "fresh2_2": [
+   4,
+   5,
+   12,
+   13
+  ],
+  "fresh2_3": [
+   6,
+   7,
+   14,
+   15
+  ]
+ }
+}

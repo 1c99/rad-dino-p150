@@ -6,7 +6,39 @@ All notable changes to rad-dino-p150 are listed here. The format follows
 
 ## [Unreleased]
 
-- Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
+## [0.3.0] - 2026-12-26
+
+Both profiles give different outputs from 0.2.2.
+
+### Changed
+
+- Both profiles carry the residual stream and the final LayerNorm (weight, bias and output) in fp32. Every matmul still
+  reads bf16.
+- `fast` keeps bf16 block weights and runs the matmuls at HiFi4 (before: bfloat8_b and HiFi3). It now differs from
+  `accurate` only in the attention fidelity (HiFi2).
+- `profile_row` (served in `/info`) has two new keys, `residual` and `final_norm`, and its `activations` key is renamed
+  `block_activations`: the bf16 matmul inputs inside the blocks. The residual stream and the final LayerNorm are fp32.
+  The accuracy, identity and speed runs ran before this rename, which changes no computation.
+- The speed table is measured again on a quiet host, for both profiles ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)).
+  0.3.0 is slower than 0.2.2 on every row (p50, 0.2.2 to 0.3.0): encoder trace replay 13.1 to 14.3 ms (`fast`) and 13.8 to 14.7 ms (`accurate`), Python `model(jpeg)` call 25.6 to 27.6 ms (`fast`) and 26.4 to 27.5 ms (`accurate`), served `POST /predict` 28.0 to 29.9 ms (`fast`) and 28.4 to 29.8 ms (`accurate`).
+- The accuracy check v2 result of 2026-12-15, **FAIL** 16/18, stays first on record. The same frozen check, re-run once on
+  the fixed code (2026-12-26): **PASS** 18/18 rows. It is a re-measurement, not a held-out test, and it ran on development
+  commit `fdf58db` (`packaging/evidence/p150/wavefive-r7-9700x/g1-frozen-v2-rerun-2026-12-26/`).
+- Docs call the machine the numbers were measured on "the test PC".
+
+### Fixed
+
+- `fast`: bfloat8_b shares one exponent per 16 output columns, where the folded LayerScale factors differ widely, so
+  columns were lost and the accuracy check v2 failed `fast` on the CLS embedding (2026-12-15).
+- On a second pre-registered sample of 16 fresh images, both profiles pass all 60 rows of the accuracy check v2 rule
+  (2026-12-25). The check of 2026-12-15 (FAIL, 16 of 18 rows) stays first on record; its one re-run is listed under Changed
+  ([docs/ACCURACY.md](docs/ACCURACY.md)).
+
+### Added
+
+- The two pre-registrations (in their result folders), their samples
+  and reference manifests under `eval/v2/`, their runners (`code/scripts/v2_fresh.py`, `v2_fresh2.py`), results and
+  diagnosis under `packaging/evidence/p150/wavefive-r7-9700x/`.
 
 ## [0.2.2] - 2026-12-20
 

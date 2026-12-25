@@ -1,6 +1,6 @@
 # Python API: RAD-DINO (microsoft/rad-dino) on Blackhole
 
-> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> **Release v0.3.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
 > this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
 > with those files (the smoke test's reference check, the device accuracy tests) need them.
 
@@ -56,10 +56,10 @@ RadDino.from_pretrained(model_id=None, *, revision=None, profile=None, backend=N
 
 Order of work: the weights are resolved first (`weights_dir`, then `RAD_DINO_WEIGHTS_DIR`, then the HF snapshot at the pinned revision), then the device opens and the weights are uploaded, then the warm-up call runs. A `tt` failure raises; there is no fallback to the CPU. The class carries `DEFAULT_REPO`, `DEFAULT_REVISION`, `DEFAULT_PROFILE`, `MODEL_NAME` and `ENV_PREFIX` (`RAD_DINO`).
 
-| profile | matmul weights | matmuls | attention (SDPA) | LayerNorm | activations |
+| profile | matmul weights | matmuls | attention (SDPA) | LayerNorm | residual stream / matmul inputs |
 |---|---|---|---|---|---|
-| `fast` | bfloat8_b | HiFi3, fp32 accumulation | HiFi2, fp32 accumulation | HiFi4, fp32 accumulation | bf16 |
-| `accurate` | bf16 | HiFi4, fp32 accumulation | HiFi4, fp32 accumulation | HiFi4, fp32 accumulation | bf16 |
+| `fast` | bf16 | HiFi4, fp32 accumulation | HiFi2, fp32 accumulation | HiFi4, fp32 accumulation | fp32 / bf16 |
+| `accurate` | bf16 | HiFi4, fp32 accumulation | HiFi4, fp32 accumulation | HiFi4, fp32 accumulation | fp32 / bf16 |
 
 The table lives in `code/tt_rad_dino/tt/profiles.py`; the device graph reads nothing else.
 

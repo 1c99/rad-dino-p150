@@ -1,10 +1,10 @@
 {
  "schema": "tt-medical-build-info/1",
  "bundle": "rad-dino-p150",
- "recorded_at": "2026-12-18T05:56:44Z",
+ "recorded_at": "2026-12-25T20:05:23Z",
  "image": null,
  "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
- "code_sha256": "316696ff3d97c47702a4e10cee27c3b071a78341f281f017414bf2190cd32d68",
+ "code_sha256": "f5deaab15e477ac36e7d530a29f8704d35c5fd7d76f1145ee363064fe253d8a7",
  "tt_metal": {
   "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
   "describe": "v0.81.0-rc1",

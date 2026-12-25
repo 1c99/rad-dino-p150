@@ -25,9 +25,9 @@ Every reference was recomputed from scratch on the test PC, which is why the evi
 - Metrics by type: similarity: `cls_cosine`, `patch_cosine_mean`; abs_unitless: `p_pneumonia_abs_err`, `auroc_abs_delta`. Each name says what is compared with fp32 (`cosine`, `pcc`: similarity, 1 is identical; `dice`, `agreement`: overlap, 1 is identical; `err`, `delta`, `nrmse`, `mm`, `deg`: an error, 0 is identical).
 - Commit hashes on this page (for example `b838464`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
 
-`fast` uses bfloat8_b (bfp8) block weights, which are less precise than bf16 by design. A `fast` row outside the bf16 envelope keeps its FAIL; the note says whether `accurate` passes the same row.
+The code scored on 2026-12-15 (releases up to 0.2.2) used bfloat8_b (bfp8) block weights in `fast`, which are less precise than bf16 by design. A `fast` row outside the bf16 envelope keeps its FAIL; the note says whether `accurate` passes the same row.
 
-The Python class defaults to `fast`, which misses 2 rows of the bf16 envelope. For answers inside the envelope, pass `profile="accurate"`. The speed table measures `fast` only. A comparison of both profiles on a loaded host is in `docs/DEVICE_PATCH_EMBED_TEST.md`.
+0.3.0 changes the outputs of both profiles. The tables below do not describe it; see [0.3.0: fresh check](#030-fresh-check-2026-12-25) and [0.3.0: the frozen check, re-run](#030-the-frozen-check-re-run-2026-12-26).
 
 ## `accurate` profile
 
@@ -63,7 +63,37 @@ The Python class defaults to `fast`, which misses 2 rows of the bf16 envelope. F
 
 ## Code after the run
 
-This run used the code at commit `b838464`. The code changed after the run. On the same card, every device output of both profiles (80 outputs per profile) is bit-identical before (`408adb8`) and after (`c5c74d3`) the change, so the result still holds ([`bitcheck/`](../packaging/evidence/p150/wavefive-r7-9700x/bitcheck/README.md)).
+This run used the code at commit `b838464`. The code changed after the run. On the same card, every device output of both profiles (80 outputs per profile) is bit-identical before (`408adb8`) and after (`c5c74d3`) the change, so the result held through 0.2.2 ([`bitcheck/`](../packaging/evidence/p150/wavefive-r7-9700x/bitcheck/README.md)).
+
+## 0.3.0: fresh check (2026-12-25)
+
+The record stays first: the check of 2026-12-15 above, **FAIL** 16/18. What follows are later, separate measurements.
+
+0.3.0 carries the residual stream and the final LayerNorm in fp32 in both profiles, and `fast` keeps bf16 weights. It
+was checked with the same v2 rule on 16 Kermany test images that no earlier run, tuning or diagnosis of this port had
+used, fixed by a [pre-registration](../packaging/evidence/p150/wavefive-r7-9700x/prereg-precision-fresh2-2026-12-25/PREREG_PRECISION_FRESH2.md) committed before any output for them existed.
+Each profile has 60 rows: 4 groups of 4 images, and each image alone.
+
+| precision settings, on these 16 images | `fast` rows PASS | `accurate` rows PASS |
+| --- | --- | --- |
+| 0.1.0 to 0.2.2 | 41 of 60 | 59 of 60 |
+| 0.3.0 | 60 of 60 | 60 of 60 |
+
+- This is a separate check on a new sample. It is not a re-score of the result above, which stays FAIL.
+- An [earlier pre-registration](../packaging/evidence/p150/wavefive-r7-9700x/prereg-precision-2026-12-25/PREREG_PRECISION_2026-12-25.md) (run 2026-12-24) tested the `fast` weight change
+  alone on 16 other images. Each profile still failed one row there (59 of 60). That result stays on record.
+- One kind of row can still fail: a single image's pneumonia probability where the bf16 CPU reference's own error
+  happens to cancel. One such row failed on the already-used images of the diagnosis.
+- The scored runs used the development tree. On the same p150a, the release runtime code (run on `code/` tree `d25e8dbe` (working commit `a043e7d`); its runtime files are identical to those of `code/` tree `8e2b6fc` (the two trees differ only in two docs, the two `v2_fresh*.py` check scripts and their tests); the only later change under `code/` is the name of one metadata key served by `/info` (and its test))
+  gives bit-identical outputs to the scored code: every stage of the two shipped samples, and the CLS embedding, patch tokens and probe logit of all 32
+  images of both fresh samples, in both profiles ([`identity/`](../packaging/evidence/p150/wavefive-r7-9700x/identity-v030-2026-12-26/)).
+
+Every row: [`results.json`](../packaging/evidence/p150/wavefive-r7-9700x/prereg-precision-fresh2-2026-12-25/results.json), summary in
+[`RESULT.md`](../packaging/evidence/p150/wavefive-r7-9700x/prereg-precision-fresh2-2026-12-25/RESULT.md).
+
+## 0.3.0: the frozen check, re-run (2026-12-26)
+
+The frozen check above, re-run once on the fixed code (2026-12-26, p150a): **PASS** 18/18 (`fast` 9/9, `accurate` 9/9, largest d / bound 0.469, no row PASS -> FAIL). The 2026-12-15 result, **FAIL** 16/18, stays first on record. This is a re-measurement, not a held-out test: the rows that failed were the target of the root-cause work, so the held-out evidence is the fresh check (60/60 per profile). It ran on development commit `fdf58db`; on the same card, the release runtime code (run on `code/` tree `d25e8dbe` (working commit `a043e7d`); its runtime files are identical to those of `code/` tree `8e2b6fc` (the two trees differ only in two docs, the two `v2_fresh*.py` check scripts and their tests); the only later change under `code/` is the name of one metadata key served by `/info` (and its test)) gives bit-identical outputs to that commit on the two shipped samples and the 32 fresh images (the gate and heldout images of this check were not compared). One deviation from the record's environment: the device process ran without the canonical CPU variables; scoring the saved device outputs again with them gave identical rows. Every row: [`RESULT.md`](../packaging/evidence/p150/wavefive-r7-9700x/g1-frozen-v2-rerun-2026-12-26/RESULT.md) and [`results.json`](../packaging/evidence/p150/wavefive-r7-9700x/g1-frozen-v2-rerun-2026-12-26/results.json).
 
 ## Evidence
 

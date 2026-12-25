@@ -1,0 +1,42 @@
+queued for the card Thu Dec 24 04:46:22 PM KST 2026
+=== 16:59:48 tt-metal 18b718f8cc9c; base de49867; new 9fac971
+/dev/nvme0n1p2     1832G 1592G      147G  92% /
+=== 16:59:48 v2 fresh device fast_0.1.0
+device fast_0.1.0 (base de49867, fast): 5.3s cls 7aafc653e4e04264
+=== 16:59:56 v2 fresh device accurate_base
+device accurate_base (base de49867, accurate): 3.7s cls 1d655eb25f9192dd
+=== 17:00:02 v2 fresh device fast
+device fast (head 9fac971, fast): 3.1s cls 6ea458d96a1b750a
+=== 17:00:08 v2 fresh device accurate
+device accurate (head 9fac971, accurate): 4.0s cls 1d655eb25f9192dd
+DEVICE_V2_DONE
+=== 17:00:14 secondary: bitcheck base / new (every stage + traced, two validation samples)
+fast 80 outputs hashed
+accurate 80 outputs hashed
+fast 80 outputs hashed
+accurate 80 outputs hashed
+=== 17:00:32 secondary: v1 stage gates, all cases
+.................                                                        [100%]
+17 passed in 89.62s (0:01:29)
+=== 17:02:05 secondary: trace == eager, fast
+.                                                                        [100%]
+1 passed in 4.10s
+=== 17:02:13 secondary: trace == eager, accurate
+.                                                                        [100%]
+1 passed in 4.42s
+=== 17:02:21 secondary: v1 e2e, every split, both profiles
+......                                                                   [100%]
+6 passed in 120.26s (0:02:00)
+=== 17:04:25 done
+/dev/nvme0n1p2     1832G 1593G      146G  92% /
+DEVICE_DONE
+DEVICE_JOB_EXIT 0 Thu Dec 24 05:04:25 PM KST 2026
+SCORE_EXIT 0 Thu Dec 24 05:04:39 PM KST 2026
+verdict PASS; v2 per tag {'fast_0.1.0': 'FAIL', 'fast': 'FAIL', 'accurate': 'FAIL'}; counts {'fast_0.1.0': {'PASS': 40, 'FAIL': 20}, 'fast': {'PASS': 59, 'FAIL': 1}, 'accurate': {'PASS': 59, 'FAIL': 1}}
+  P1_new_fast_cls_rows_not_pass: []
+  P2_pass_to_fail: []
+  P3_accurate_bit_identical: True
+  power_old_fast_cls_fails: ['fast_0.1.0:fresh0.cls_cosine', 'fast_0.1.0:fresh1.cls_cosine', 'fast_0.1.0:fresh2.cls_cosine', 'fast_0.1.0:fresh3.cls_cosine', 'fast_0.1.0:one:NORMAL2-IM-0132-0001.jpeg.cls_cosine', 'fast_0.1.0:one:NORMAL2-IM-0141-0001.jpeg.cls_cosine', 'fast_0.1.0:one:NORMAL2-IM-0229-0001.jpeg.cls_cosine', 'fast_0.1.0:one:NORMAL2-IM-0238-0001.jpeg.cls_cosine', 'fast_0.1.0:one:NORMAL2-IM-0267-0001.jpeg.cls_cosine', 'fast_0.1.0:one:NORMAL2-IM-0347-0001.jpeg.cls_cosine', 'fast_0.1.0:one:NORMAL2-IM-0352-0001.jpeg.cls_cosine', 'fast_0.1.0:one:person100_bacteria_479.jpeg.cls_cosine', 'fast_0.1.0:one:person121_bacteria_576.jpeg.cls_cosine', 'fast_0.1.0:one:person124_bacteria_592.jpeg.cls_cosine', 'fast_0.1.0:one:person1657_virus_2864.jpeg.cls_cosine', 'fast_0.1.0:one:person1_virus_7.jpeg.cls_cosine', 'fast_0.1.0:one:person22_virus_55.jpeg.cls_cosine', 'fast_0.1.0:one:person55_virus_110.jpeg.cls_cosine', 'fast_0.1.0:one:person56_virus_112.jpeg.cls_cosine']
+  rows_inconclusive_or_no_data: []
+  FAIL  fast_0.1.0:fresh0.cls_cosine: d_device 0.000155271 > 1.5 * 8.96511e-05 + 1e-05
+  PASS  fast_0.1.0:fresh0.patch_cosine_mean: d_device 0.000433585 <= 1.5 * 0.000480541 + 1e-05

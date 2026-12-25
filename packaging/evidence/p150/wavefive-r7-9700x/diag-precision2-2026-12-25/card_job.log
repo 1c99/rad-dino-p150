@@ -1,0 +1,45 @@
+=== 16:20:50 tt-metal 18b718f8cc9c; trees: base=d1e46e7 A=1b7f072 B1=7a6adb7 B2=c9a10d0 
+/dev/nvme0n1p2     1832G 1543G      196G  89% /
+=== 16:20:50 dev_diag (levers, stagewise, iso) on the base tree
+accurate               89 images 10s out DataType.BFLOAT16 | CLS 1-cos mean 5.935e-05 max 1.179e-04 | patch mean 1.489e-04
+accurate+ln32          89 images 6s out DataType.FLOAT32 | CLS 1-cos mean 5.582e-05 max 1.132e-04 | patch mean 1.454e-04
+accurate+res32         89 images 6s out DataType.FLOAT32 | CLS 1-cos mean 3.035e-05 max 6.145e-05 | patch mean 1.242e-04
+accurate+res32+ln32    89 images 4s out DataType.FLOAT32 | CLS 1-cos mean 2.790e-05 max 5.994e-05 | patch mean 1.218e-04
+fast                   89 images 5s out DataType.BFLOAT16 | CLS 1-cos mean 6.655e-05 max 1.102e-04 | patch mean 1.581e-04
+fast+ln32              89 images 4s out DataType.FLOAT32 | CLS 1-cos mean 6.283e-05 max 1.043e-04 | patch mean 1.543e-04
+fast+res32             89 images 5s out DataType.FLOAT32 | CLS 1-cos mean 3.910e-05 max 7.131e-05 | patch mean 1.314e-04
+fast+res32+ln32        89 images 5s out DataType.FLOAT32 | CLS 1-cos mean 3.664e-05 max 7.014e-05 | patch mean 1.288e-04
+iso done
+repro accurate: 16/16 CLS equal, 16/16 patch equal
+repro fast: 16/16 CLS equal, 16/16 patch equal
+wrote <job>/dev_diag.npz
+=== 16:22:00 arm_check base
+base fast: 89 images 6s | CLS 1-cos mean 6.655e-05 max 1.102e-04 | patch mean 1.581e-04
+base accurate: 89 images 5s | CLS 1-cos mean 5.935e-05 max 1.179e-04 | patch mean 1.489e-04
+wrote <job>/arm_base.npz
+=== 16:22:12 arm_check A
+A fast: 89 images 5s | CLS 1-cos mean 6.283e-05 max 1.043e-04 | patch mean 1.543e-04
+A accurate: 89 images 5s | CLS 1-cos mean 5.582e-05 max 1.132e-04 | patch mean 1.454e-04
+wrote <job>/arm_A.npz
+=== 16:22:24 arm_check B1
+B1 fast: 89 images 6s | CLS 1-cos mean 6.283e-05 max 1.043e-04 | patch mean 1.543e-04
+B1 accurate: 89 images 5s | CLS 1-cos mean 5.582e-05 max 1.132e-04 | patch mean 1.454e-04
+wrote <job>/arm_B1.npz
+=== 16:22:36 arm_check B2
+B2 fast: 89 images 6s | CLS 1-cos mean 3.686e-05 max 7.688e-05 | patch mean 1.297e-04
+B2 accurate: 89 images 5s | CLS 1-cos mean 2.797e-05 max 5.775e-05 | patch mean 1.225e-04
+wrote <job>/arm_B2.npz
+=== 16:22:49 trace == eager A fast
+.                                                                        [100%]
+1 passed in 1.84s
+=== 16:22:54 trace == eager A accurate
+.                                                                        [100%]
+1 passed in 1.84s
+=== 16:22:59 trace == eager B2 fast
+.                                                                        [100%]
+1 passed in 1.92s
+=== 16:23:03 trace == eager B2 accurate
+.                                                                        [100%]
+1 passed in 1.80s
+=== 16:23:08 done
+CARD_DONE

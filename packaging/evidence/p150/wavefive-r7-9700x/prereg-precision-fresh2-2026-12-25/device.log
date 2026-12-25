@@ -1,0 +1,36 @@
+=== 17:15:26 tt-metal 18b718f8cc9c; head 6f5375a code 83ebb98; base1 d1e46e7; base0 de49867
+/dev/nvme0n1p2     1832G 1548G      191G  90% /
+=== 17:15:26 v2 fresh2 device fast_0.1.0
+device fast_0.1.0 (base0 de49867, fast): 7.3s cls b516bd415959ca6f
+=== 17:15:36 v2 fresh2 device fast_base
+device fast_base (base1 d1e46e7, fast): 2.9s cls 7cba9833ab91f5b5
+=== 17:15:41 v2 fresh2 device accurate_base
+device accurate_base (base1 d1e46e7, accurate): 3.1s cls 7bd3c87a771ea4c4
+=== 17:15:46 v2 fresh2 device fast
+device fast (head 6f5375a, fast): 3.2s cls 77e3fa0a185776a5
+=== 17:15:51 v2 fresh2 device accurate
+device accurate (head 6f5375a, accurate): 2.8s cls 178d4f86a88ccec8
+DEVICE_V2_DONE 5/5
+=== 17:15:56 score (once)
+SCORE_EXIT 0
+verdict PASS; v2 per tag {'fast_0.1.0': 'FAIL', 'fast_base': 'FAIL', 'accurate_base': 'FAIL', 'fast': 'PASS', 'accurate': 'PASS'}; counts {'fast_0.1.0': {'PASS': 41, 'FAIL': 19}, 'fast_base': {'PASS': 59, 'FAIL': 1}, 'accurate_base': {'PASS': 59, 'FAIL': 1}, 'fast': {'PASS': 60, 'FAIL': 0}, 'accurate': {'PASS': 60, 'FAIL': 0}}
+  P1_head_rows_not_pass: []
+  P2_pass_to_fail: []
+  rows_inconclusive_or_no_data: []
+  FAIL  fast_0.1.0:fresh2_0.cls_cosine: d_device 0.000182395 > 1.5 * 0.000105142 + 1e-05
+  PASS  fast_0.1.0:fresh2_0.patch_cosine_mean: d_device 0.000157792 <= 1.5 * 0.000194705 + 1e-05
+=== 17:16:02 secondary: v1 stage gates, all cases
+.................                                                        [100%]
+17 passed in 37.77s
+=== 17:16:43 secondary: trace == eager, fast
+.                                                                        [100%]
+1 passed in 2.88s
+=== 17:16:48 secondary: trace == eager, accurate
+.                                                                        [100%]
+1 passed in 3.13s
+=== 17:16:55 secondary: v1 e2e, every split, both profiles
+......                                                                   [100%]
+6 passed in 66.71s (0:01:06)
+=== 17:18:04 secondary done
+/dev/nvme0n1p2     1832G 1549G      191G  90% /
+FRESH2_DONE

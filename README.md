@@ -12,19 +12,21 @@ Microsoft's RAD-DINO chest X-ray encoder running on one Tenstorrent Blackhole p1
 ## What it does
 
 - Embeds one chest X-ray (JPEG or PNG) into the 768-value CLS embedding of RAD-DINO, a ViT-B/14 trained with DINOv2 self-supervision. The 37 x 37 patch tokens are available on request.
-- Runs the TTNN port on the p150a (`tt`) or the fp32 PyTorch reference on any CPU (`cpu_fp32`), in two precision profiles: `fast` (bfloat8_b block weights, the default) and `accurate` (bf16, HiFi4).
+- Runs the TTNN port on the p150a (`tt`) or the fp32 PyTorch reference on any CPU (`cpu_fp32`), in two precision profiles: `fast` (the default, attention at HiFi2) and `accurate` (attention at HiFi4). Both keep bf16 weights and an fp32 residual stream.
 - Serves `POST /predict`, `GET /health` and `GET /info` with FastAPI.
 - Ships a pneumonia linear probe on the CLS embedding, for demonstration only.
 
 ## Results on Tenstorrent p150a
 
-| measurement | fast | accurate | unit |
-| --- | --- | --- | --- |
-| Encoder, device trace replay (p50, N=50) | 13.1 | not measured | ms |
-| Python `model(jpeg)` call (p50, N=50) | 24.8 | not measured | ms |
-| Served `POST /predict`, client wall (p50, N=50) | 26.8 | not measured | ms |
+| measurement (p50, N=50) | `fast` 0.2.2 | `fast` 0.3.0 | `accurate` 0.2.2 | `accurate` 0.3.0 | unit |
+| --- | --- | --- | --- | --- | --- |
+| Encoder, device trace replay | 13.1 | 14.3 | 13.8 | 14.7 | ms |
+| Python `model(jpeg)` call | 25.6 | 27.6 | 26.4 | 27.5 | ms |
+| Served `POST /predict`, client wall | 28.0 | 29.9 | 28.4 | 29.8 | ms |
 
-Source: [`speed_table.json`](packaging/evidence/p150/wavefive-r7-9700x/speed_table.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/rad-dino-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
+0.3.0 is slower than 0.2.2 on every row (p50, 0.2.2 to 0.3.0): encoder trace replay 13.1 to 14.3 ms (`fast`) and 13.8 to 14.7 ms (`accurate`), Python `model(jpeg)` call 25.6 to 27.6 ms (`fast`) and 26.4 to 27.5 ms (`accurate`), served `POST /predict` 28.0 to 29.9 ms (`fast`) and 28.4 to 29.8 ms (`accurate`).
+
+Measured 2026-12-26 on the test PC's p150a: 0.2.2 and 0.3.0 ran alternately, 4 pairs, one process per block of `code/scripts/bench.py --speed-table` (N=50 after 5 warm-up calls); each cell is the median of the 4 run p50 values. One long-running background job was on the host, and no image build, test run or compile was seen during any block. The 16 blocks (one version and profile each) started at a 1-minute load average under 2.5 on 16 threads, and the blocks used stayed at or under 3.03. One block rose above 3 and was repeated once; the repeat is used as measured. Every run: [`packaging/evidence/p150/wavefive-r7-9700x/speed-v030-quiet-2026-12-26/`](packaging/evidence/p150/wavefive-r7-9700x/speed-v030-quiet-2026-12-26/). An earlier A/B run of the same day, with more load on the host, is kept as a raw record in [`speed-v030-2026-12-26/`](packaging/evidence/p150/wavefive-r7-9700x/speed-v030-2026-12-26/) and is not used here.
 
 Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 
@@ -77,13 +79,41 @@ Rows that did not pass:
 - `fast`, sample, cls_cosine: device vs fp32 0.99984, d_device 0.0001599 > bound 8.096e-05 (e_ref 4.731e-05): **FAIL**, outside the bf16 envelope (by design: bfloat8_b (bfp8) block weights); `accurate` passes this row.
 - `fast`, heldout, cls_cosine: device vs fp32 0.999837, d_device 0.0001635 > bound 0.0001491 (e_ref 9.272e-05): **FAIL**, outside the bf16 envelope (by design: bfloat8_b (bfp8) block weights); `accurate` passes this row.
 
-`fast` uses bfloat8_b (bfp8) block weights, which are less precise than bf16 by design, so its rows can fall outside the bf16 envelope. Its agreement with fp32 is the `device vs fp32` value.
+In the code that was scored, `fast` used bfloat8_b (bfp8) block weights, which are less precise than bf16 by design, so its rows could fall outside the bf16 envelope. Its agreement with fp32 is the `device vs fp32` value.
 
-The Python class defaults to `fast`, which misses 2 rows of the bf16 envelope. For answers inside the envelope, pass `profile="accurate"`. The speed table measures `fast` only. A comparison of both profiles on a loaded host is in `docs/DEVICE_PATCH_EMBED_TEST.md`.
+This run used the code at commit `b838464`. The code changed after the run. On the same card, every device output of both profiles (80 outputs per profile) is bit-identical before (`408adb8`) and after (`c5c74d3`) the change, so the result held through 0.2.2 ([`bitcheck/`](packaging/evidence/p150/wavefive-r7-9700x/bitcheck/README.md)). 0.3.0 changes the outputs of both profiles, so this result does not describe 0.3.0.
 
-This run used the code at commit `b838464`. The code changed after the run. On the same card, every device output of both profiles (80 outputs per profile) is bit-identical before (`408adb8`) and after (`c5c74d3`) the change, so the result still holds ([`bitcheck/`](packaging/evidence/p150/wavefive-r7-9700x/bitcheck/README.md)).
+### 0.3.0: a separate check on fresh images (2026-12-25)
 
-The speed numbers above come from separate runs, not from this check. Commit hashes on this page (for example `b838464`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
+The record stays first: the check of 2026-12-15 above, **FAIL** 16/18. What follows are later, separate measurements.
+
+0.3.0 carries the residual stream and the final LayerNorm in fp32 in both profiles, and `fast` keeps bf16 weights. It
+was checked with the same v2 rule on 16 Kermany test images that no earlier run, tuning or diagnosis of this port had
+used, fixed by a [pre-registration](packaging/evidence/p150/wavefive-r7-9700x/prereg-precision-fresh2-2026-12-25/PREREG_PRECISION_FRESH2.md) committed before any output for them existed.
+Each profile has 60 rows: 4 groups of 4 images, and each image alone.
+
+| precision settings, on these 16 images | `fast` rows PASS | `accurate` rows PASS |
+| --- | --- | --- |
+| 0.1.0 to 0.2.2 | 41 of 60 | 59 of 60 |
+| 0.3.0 | 60 of 60 | 60 of 60 |
+
+- This is a separate check on a new sample. It is not a re-score of the result above, which stays FAIL.
+- An [earlier pre-registration](packaging/evidence/p150/wavefive-r7-9700x/prereg-precision-2026-12-25/PREREG_PRECISION_2026-12-25.md) (run 2026-12-24) tested the `fast` weight change
+  alone on 16 other images. Each profile still failed one row there (59 of 60). That result stays on record.
+- One kind of row can still fail: a single image's pneumonia probability where the bf16 CPU reference's own error
+  happens to cancel. One such row failed on the already-used images of the diagnosis.
+- The scored runs used the development tree. On the same p150a, the release runtime code (run on `code/` tree `d25e8dbe` (working commit `a043e7d`); its runtime files are identical to those of `code/` tree `8e2b6fc` (the two trees differ only in two docs, the two `v2_fresh*.py` check scripts and their tests); the only later change under `code/` is the name of one metadata key served by `/info` (and its test))
+  gives bit-identical outputs to the scored code: every stage of the two shipped samples, and the CLS embedding, patch tokens and probe logit of all 32
+  images of both fresh samples, in both profiles ([`identity/`](packaging/evidence/p150/wavefive-r7-9700x/identity-v030-2026-12-26/)).
+
+Every row: [`results.json`](packaging/evidence/p150/wavefive-r7-9700x/prereg-precision-fresh2-2026-12-25/results.json), summary in
+[`RESULT.md`](packaging/evidence/p150/wavefive-r7-9700x/prereg-precision-fresh2-2026-12-25/RESULT.md).
+
+### 0.3.0: the frozen check, re-run (2026-12-26)
+
+The frozen check above, re-run once on the fixed code (2026-12-26, p150a): **PASS** 18/18 (`fast` 9/9, `accurate` 9/9, largest d / bound 0.469, no row PASS -> FAIL). The 2026-12-15 result, **FAIL** 16/18, stays first on record. This is a re-measurement, not a held-out test: the rows that failed were the target of the root-cause work, so the held-out evidence is the fresh check (60/60 per profile). It ran on development commit `fdf58db`; on the same card, the release runtime code (run on `code/` tree `d25e8dbe` (working commit `a043e7d`); its runtime files are identical to those of `code/` tree `8e2b6fc` (the two trees differ only in two docs, the two `v2_fresh*.py` check scripts and their tests); the only later change under `code/` is the name of one metadata key served by `/info` (and its test)) gives bit-identical outputs to that commit on the two shipped samples and the 32 fresh images (the gate and heldout images of this check were not compared). One deviation from the record's environment: the device process ran without the canonical CPU variables; scoring the saved device outputs again with them gave identical rows. Every row: [`RESULT.md`](packaging/evidence/p150/wavefive-r7-9700x/g1-frozen-v2-rerun-2026-12-26/RESULT.md) and [`results.json`](packaging/evidence/p150/wavefive-r7-9700x/g1-frozen-v2-rerun-2026-12-26/results.json).
+
+The speed numbers above come from separate runs, not from these checks. Commit hashes on this page (for example `b838464`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
 
 Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cleanroom-v2/results.json`](packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.json), [`eval/v2/reference_manifest.v2.json`](eval/v2/reference_manifest.v2.json) (reference manifest).
 
@@ -91,7 +121,7 @@ Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cl
 
 - Research use only. The pneumonia probe is not a pneumonia detector: it was fit on 600 pediatric images of one dataset.
 - Frontal chest X-rays are the intended input. Images are resized and centre-cropped to 518 x 518.
-- Batch 1, one image per request, one chip. The speed table has no `accurate` numbers; a comparison of both profiles on a loaded host is in `docs/DEVICE_PATCH_EMBED_TEST.md`.
+- Batch 1, one image per request, one chip.
 
 ## Citation
 

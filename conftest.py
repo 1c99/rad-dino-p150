@@ -1,4 +1,4 @@
-"""Release v0.2: the v1 frozen gates, fp32 reference outputs, goldens and v1 accuracy records are not in this repository.
+"""Release v0.3: the v1 frozen gates, fp32 reference outputs, goldens and v1 accuracy records are not in this repository.
 
 Accuracy check v2 results and their evidence ship (docs/ACCURACY.md); the v1 files that older host tests
 read do not. A host test that stops because one of those files is missing is reported as skipped with the path,

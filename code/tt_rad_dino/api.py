@@ -28,7 +28,7 @@ import torch
 
 from tt_rad_dino.host.preprocess import InputError, load_image, preprocess
 from tt_rad_dino.reference.rad_dino import EMBED_DIM, GRID, WEIGHTS_FILENAME, WEIGHTS_REPO, WEIGHTS_REVISION, load_reference
-from tt_rad_dino.tt.profiles import PROFILES
+from tt_rad_dino.tt.profiles import PROFILES, RESIDUAL
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 PROBE_FILE = PACKAGE_DIR / "probe" / "pneumonia_probe.json"
@@ -263,4 +263,5 @@ def profile_row(name: str) -> dict:
     return {"name": p.name, "matmul_weights": p.weight_dtype, "matmul_weight_overrides": dict(p.weight_dtype_overrides),
             "patch_embed_weights": p.embed_weight_dtype, "other_weights": "bfloat16",
             "matmul": kern(p.matmul), "sdpa": kern(p.sdpa),
-            "layernorm": kern(p.layernorm), "activations": "bfloat16"}
+            "layernorm": kern(p.layernorm), "block_activations": "bfloat16", "residual": RESIDUAL,
+            "final_norm": RESIDUAL}

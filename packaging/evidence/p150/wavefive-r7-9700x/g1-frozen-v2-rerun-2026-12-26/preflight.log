@@ -1,0 +1,13 @@
+module code/scripts/cleanroom_v2_port.py
+package code/tt_rad_dino/__init__.py
+manifest_sha256 e5603faaf3cebd0af3946adb51d973a36bdd8daf83384fd7f0867534cb2ff4b8
+manifest_problems []
+sample n 1 inputs_match_manifest True
+gate n 4 inputs_match_manifest True
+heldout n 4 inputs_match_manifest True
+fp32 sample file_sha_match True
+fp32 gate file_sha_match True
+fp32 heldout file_sha_match True
+bf16 sample file_sha_match True
+bf16 gate file_sha_match True
+bf16 heldout file_sha_match True

@@ -1,7 +1,8 @@
 """RAD-DINO encoder in TTNN: device patch embed, 12 DINOv2 blocks, final LayerNorm, on one Blackhole p150.
 
 The block is the shared `tt_med_common.vit.ViTBlock` (vendored under `tt_rad_dino._vendor`) with SPEC below: GELU MLP,
-ttnn.linear matmuls, bf16 residual, SDPA in 128-token chunks. This module keeps RAD-DINO's weight mapping and forward.
+ttnn.linear matmuls, fp32 residual (tt/profiles.py), SDPA in 128-token chunks. This module keeps RAD-DINO's weight
+mapping and forward.
 
 Sequence handling: the token tensor keeps logical length 1370 (tile-padded to 1376) from the first upload to the
 last readback. SDPA reads the K logical length and fills the 6 padded key columns with -inf itself
@@ -28,6 +29,7 @@ import ttnn
 
 from tt_rad_dino.reference.rad_dino import EMBED_DIM, LN_EPS, NUM_HEADS, NUM_LAYERS, RadDinoReference
 from tt_rad_dino._vendor.tt_med_common.vit import Profile, ViTBlock, ViTSpec, to_host
+from tt_rad_dino.tt.profiles import RESIDUAL
 from tt_rad_dino.tt.weights import TOKENS, block_tensors, embed_tables, im2col
 
 __all__ = ["MATMUL_WEIGHTS", "PATCH_EMBED_ENV", "SPEC", "TOKENS", "TtRadDino", "im2col", "patch_embed_mode", "to_host"]
@@ -44,7 +46,8 @@ def patch_embed_mode(mode: str | None = None) -> str:
         raise ValueError(f"{PATCH_EMBED_ENV}={mode!r}: expected one of {PATCH_EMBED_MODES}")
     return mode
 
-SPEC = ViTSpec(heads=NUM_HEADS, head_dim=EMBED_DIM // NUM_HEADS, ln_eps=LN_EPS, tokens=TOKENS, sdpa_chunk=128)
+SPEC = ViTSpec(heads=NUM_HEADS, head_dim=EMBED_DIM // NUM_HEADS, ln_eps=LN_EPS, tokens=TOKENS, residual=RESIDUAL,
+               sdpa_chunk=128)
 
 MATMUL_WEIGHTS = ("qkv_w", "proj_w", "fc1_w", "fc2_w")
 
@@ -79,10 +82,11 @@ class TtRadDino:
         self.blocks = [{k: up(v, getattr(ttnn, profile.dtype_of(k)) if k in MATMUL_WEIGHTS else ttnn.bfloat16, k)
                         for k, v in block_tensors(b).items()}
                        for b in ref.blocks]
-        self.norm_w, self.norm_b = up(ref.norm.weight.detach().float()), up(ref.norm.bias.detach().float())
+        res = getattr(ttnn, RESIDUAL)
+        self.norm_w, self.norm_b = up(ref.norm.weight.detach().float(), res), up(ref.norm.bias.detach().float(), res)
 
     def upload_tokens(self, x: torch.Tensor):
-        return ttnn.from_torch(x.float(), dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=self.device)
+        return ttnn.from_torch(x.float(), dtype=getattr(ttnn, RESIDUAL), layout=ttnn.TILE_LAYOUT, device=self.device)
 
     def trace_input(self, pixels: torch.Tensor) -> torch.Tensor:
         """The host tensor the trace input buffer holds: im2col columns (host patch embed) or the pixels (device)."""

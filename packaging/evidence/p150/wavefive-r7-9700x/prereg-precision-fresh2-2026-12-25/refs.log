@@ -1,0 +1,7 @@
+Fri Dec 25 04:36:16 PM KST 2026
+/dev/nvme0n1p2     1832G 1547G      192G  89% /
+fp32: n=16 67.0s tensor_sha256=26390b957f99d0b1
+bf16: n=16 138.0s tensor_sha256=eb601423a4df2b7b
+wrote eval/v2/fresh2-2026-12-25/reference_manifest.v2.json
+REFS_EXIT 0
+Fri Dec 25 04:39:43 PM KST 2026
