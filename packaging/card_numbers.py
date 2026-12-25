@@ -66,7 +66,7 @@ def wrong_image_control(p150: bool = False) -> dict:
 
 
 def p150_rows(r: Rows) -> None:
-    """Device-side numbers measured on the WAVEFIVE test PC (p150a), from packaging/evidence/p150/wavefive-r7-9700x/."""
+    """Device-side numbers measured on the test PC (p150a), from packaging/evidence/p150/wavefive-r7-9700x/."""
     for p in PROFILES:
         rel = f"{P150}/e2e/e2e.sample.{p}.json"
         for k in ("cls_cosine", "patch_cosine_mean", "p_pneumonia_abs_err"):
