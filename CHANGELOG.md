@@ -6,6 +6,15 @@ All notable changes to rad-dino-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- 2026-12-27: `docs/ENGINEERING.md`, what changed up to 0.3.0 and why. No code change.
+  - Accuracy: the first verdict of check v2 is **FAIL** 16/18 (2026-12-15). Fixes: bf16 block weights in `fast`; fp32 residual
+    stream and final LayerNorm in both profiles. A first fresh check of the `fast` weight
+    change alone (2026-12-24): `fast` 59/60, the unchanged `accurate` 59/60. Fresh check (2026-12-25): 60/60 rows per
+    profile. Re-measured on the fixed code with the original frozen check (2026-12-26): PASS 18/18, not a held-out test.
+  - Speed: 0.3.0 is slower than 0.2.2. Served `POST /predict`, p50: 28.0 to 29.9 ms (`fast`), 28.4 to 29.8 ms (`accurate`).
+
 ## [0.3.0] - 2026-12-26
 
 Both profiles give different outputs from 0.2.2.
