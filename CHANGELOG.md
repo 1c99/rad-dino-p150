@@ -6,6 +6,11 @@ All notable changes to rad-dino-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section
+  4(d)).
+
 ### Added
 
 - 2026-12-27: `docs/ENGINEERING.md`, what changed up to 0.3.0 and why. No code change.
