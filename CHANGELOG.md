@@ -6,13 +6,9 @@ All notable changes to rad-dino-p150 are listed here. The format follows
 
 ## [Unreleased]
 
-### Changed
-
-- docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section
-  4(d)).
-
 ### Added
 
+- docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
 - 2026-12-27: `docs/ENGINEERING.md`, what changed up to 0.3.0 and why. No code change.
   - Accuracy: the first verdict of check v2 is **FAIL** 16/18 (2026-12-15). Fixes: bf16 block weights in `fast`; fp32 residual
     stream and final LayerNorm in both profiles. A first fresh check of the `fast` weight
