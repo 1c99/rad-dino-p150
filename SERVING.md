@@ -10,7 +10,7 @@ This repo is the authoring source of the tt-model container package `1c99/rad-di
 | item | value |
 |---|---|
 | tt-metal | `https://github.com/tenstorrent/tt-metal.git` @ `18b718f8cc9c9f15ecec754e28489d1dc915dd81` (v0.81.0-rc1), unmodified |
-| weights | `microsoft/rad-dino` @ `110cbc18d5133582e320b43d53bf5c44e410c936`, file `model.safetensors` (86.6M float32 parameters, 347 MB), MIT, public and ungated |
+| weights | `microsoft/rad-dino` @ `110cbc18d5133582e320b43d53bf5c44e410c936`, file `model.safetensors` (86.6M float32 parameters, 346 MB), MIT, public and ungated |
 | app | `tt_rad_dino.server.app:app` (uvicorn; the ASGI lifespan does weights, then device open and upload, then one warm-up call) |
 | device recipe | `ttnn.open_device(device_id, l1_small_size=32768)` plus `dispatch_core_config=DispatchCoreConfig(DispatchCoreType.ETH)` when the dispatch mode is `eth` (`code/tt_rad_dino/tt/device.py`, `TT_DISPATCH_CORE_TYPE` below): 12x10 compute grid with ETH dispatch, 11x10 with worker dispatch |
 | hardware | one Blackhole p150 (`hardware: p150`, `mesh_device: P150`, `TT_MESH_SHAPE=1x1`) |
@@ -22,6 +22,7 @@ This repo is the authoring source of the tt-model container package `1c99/rad-di
 
 ```bash
 pip install -e ".[server,test,eval]"
+python code/scripts/make_samples.py   # writes the reference the smoke test reads; it is not shipped
 RAD_DINO_BACKEND=cpu_fp32 RAD_DINO_PROFILE=fast \
   python -m uvicorn --host 127.0.0.1 --port 20101 --lifespan on tt_rad_dino.server.app:app &
 S=$!
@@ -30,7 +31,7 @@ python code/tt_rad_dino/server/smoke_test.py --url http://127.0.0.1:20101 --wait
 R=$?; kill -TERM $S; wait $S; echo exit=$R
 ```
 
-The smoke test prints one `PASS ...` or `FAIL ...` line. On the `cpu_fp32` backend the CLS embedding must match `code/tt_rad_dino/samples/cxr_normal.reference.json` within 1e-4.
+The smoke test prints one `PASS ...` or `FAIL ...` line. It compares with `code/tt_rad_dino/samples/cxr_normal.reference.json`, which is not in this release; without that file it stops with `FileNotFoundError`. `code/scripts/make_samples.py` writes the file on your machine with the fp32 CPU reference: it reads the model weights and the validation split of the Kermany dataset (downloading what is not cached) and rewrites the two sample JPEGs with the same bytes. On the `cpu_fp32` backend the CLS embedding must match it within 1e-4. Both sides then run on your machine, so this checks the server path, not agreement with a shipped reference. The smoke tests in 1.2 and 1.3 and in `container_smoke.sh` read the same file, so create it in that checkout first.
 
 ### 1.2 The ttsim simulator, `tt` backend
 
@@ -64,20 +65,24 @@ TTM=<tt-model-manager checkout>
 # offline validation (seconds; no Docker, no device): must print VALID
 $TTM/.venv/bin/python -c "from tt_kernel.container_manifest import load_container_manifest as L; m=L('tt-model.yaml', check_sources=True); p=m.resolve_profile(); print('VALID', m.name, m.kind, p.hardware, p.mesh_device)"
 
-# build                                        requires amd64 + Docker; not run
+# build                                        requires amd64 + Docker
 tt-model package --container tt-model.yaml --out <out>
 
-# serve + smoke + stop, once per serve profile  requires amd64 + Docker + p150; not run
+# serve + smoke + stop, once per serve profile  requires amd64 + Docker + p150
 bash code/scripts/container_smoke.sh <out>/rad-dino-p150 --profile fast
 bash code/scripts/container_smoke.sh <out>/rad-dino-p150 --profile accurate
 
 # publish: overlay the hand-written docs, the pip project and the build record onto the staged dir, then push
-#                                              requires the owner; not run
+#                                              requires the owner
 rsync -a PYTHON.md SERVING.md tt-model.yaml pyproject.toml build_info.json examples media patches <out>/rad-dino-p150/
 tt-model push <out>/rad-dino-p150 --publish
 ```
 
 Before publishing, `build_info.json` is rewritten from the real build.
+
+The v0.3.0 package was built from the `v0.3.0` tag and published on 2026-12-27. Its served smoke test passed in both
+profiles that day with the development repository's `container_smoke.sh`, which holds the stored reference. 0.3.1
+has no new image.
 
 The published README.md is generated from the `card:` block of `tt-model.yaml` by `tt-model package`; the README.md of this directory is developer documentation and is never uploaded.
 
@@ -134,4 +139,5 @@ The 503 limit is checked after the request body is read and parsed, so each open
 - The `tt` backend ran on the p150a of the test PC; `docs/PERFORMANCE.md` has the speed.
 - Batch 1: one lock serialises the model calls, one image per request, one chip.
 - The pneumonia probe is a linear probe fit on 600 pediatric images of one dataset; it is not a pneumonia detector.
-- `tt-model package --container` and `container_smoke.sh` need amd64 and Docker and have not been run for this package.
+- `tt-model package --container` and `container_smoke.sh` need amd64 and Docker. The v0.3.0 package was built and
+  published that way; 0.3.1 has no new image.

@@ -6,6 +6,8 @@ All notable changes to rad-dino-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
 ### Added
 
 - docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
@@ -15,6 +17,21 @@ All notable changes to rad-dino-p150 are listed here. The format follows
     change alone (2026-12-24): `fast` 59/60, the unchanged `accurate` 59/60. Fresh check (2026-12-25): 60/60 rows per
     profile. Re-measured on the fixed code with the original frozen check (2026-12-26): PASS 18/18, not a held-out test.
   - Speed: 0.3.0 is slower than 0.2.2. Served `POST /predict`, p50: 28.0 to 29.9 ms (`fast`), 28.4 to 29.8 ms (`accurate`).
+
+### Changed
+
+- `__version__` in `code/tt_rad_dino/__init__.py` is 0.3.1, equal to the release tag. It is the only file under `code/`
+  that changes. The container image
+  was not rebuilt; it was built from v0.3.0 and reports 0.3.0.
+
+### Fixed
+
+- `SERVING.md`: the `cpu_fp32` smoke test reads `cxr_normal.reference.json`, which this release does not ship, so the steps
+  as written stopped with `FileNotFoundError`. Section 1.1 now creates the file first with `code/scripts/make_samples.py`.
+  Both forms were run on 2026-12-31 on the test PC's CPU: without the step the error, with it `PASS`.
+- `SERVING.md`: `model.safetensors` is 346 MB (346,345,912 bytes), not 347 MB.
+- `SERVING.md`: it said the container build, smoke and publish steps had not been run. The v0.3.0 package was built and
+  published.
 
 ## [0.3.0] - 2026-12-26
 
